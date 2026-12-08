@@ -22,12 +22,15 @@ The referee MUST run in a fresh zero-history process or subagent and see ONLY th
    - **Preferred (external CLI/API configured):** check `autocrank doctor`; if a cross-family driver
      is available, run `autocrank referee run <thread> <claim> --driver <driver>`.
    - **Harness-native (Claude Code / Antigravity without separate CLI):**
-     a. Generate the blind prompt packet (automatically strips unhashed `## Notes` and route history):
-        `autocrank prompt referee <thread> <claim>`
+     a. Generate the blind prompt packet (automatically strips unhashed `## Notes` and route history,
+        and inlines bound check script sources with line numbers plus cross-thread upstream conventions):
+        `autocrank prompt referee <thread> <card>`
      b. Spawn a **fresh, zero-history, read-only subagent** and pass ONLY that prompt packet.
-        Instruct the subagent to return a bug-report-only audit ending with the fenced `autocrank-verdict` block
-        (`VERDICT: PASS`, `GAP`, or `FAIL`). Do not give it our scratch notes or chat history.
+        Instruct the subagent to audit BOTH the proof AND the inlined check scripts (non-trivial actions,
+        non-degenerate inputs, Lean satisfiability), returning a bug-report-only audit ending with the
+        fenced `autocrank-verdict` block (`VERDICT: PASS`, `GAP`, or `FAIL`). Do not give it our scratch
+        notes or chat history.
      c. Pipe the subagent's verdict output directly into:
-        `autocrank referee record <thread> <claim> --reviewer "<model-or-harness>"`
+        `autocrank referee record <thread> <card> --reviewer "<model-or-harness>"`
 3. Never rewrite the proof inside the referee step. If the verdict is `GAP` or `FAIL`, present the
    concrete defects so the author or a separate development turn can address them.

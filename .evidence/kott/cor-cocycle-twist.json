@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "cor_twist_and_loc": {
+      "check_id": "cor_twist_and_loc",
+      "kind": "falsification",
+      "claim_hash": "73ff277a4c1e3ac9a8b8597beed740da51c500fd184ff89c13bb16fe0fa63b46",
+      "file_hash": "e9717ba2a4d7af9c879cd76f80d00c5f63b4b881dd5901eecdf0980ee48bff84",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 2862,
+      "ran_at": "2026-12-08T01:08:11.116245Z",
+      "stdout_tail": "S3, M=F3[3 pts], T=F3(sign): |E|=162 negative control (no inner eta) broke cocycle: False; opposite-sign b broke (2): True\nS3, M=F3[3 pts], T=F3[3 pts]: |E|=162 negative control (no inner eta) broke cocycle: True; opposite-sign b broke (2): True\nV4, M=F2[4 pts], T=F2^2: |E|=64 negative control (no inner eta) broke cocycle: False; opposite-sign b broke (2): False\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "73ff277a4c1e3ac9a8b8597beed740da51c500fd184ff89c13bb16fe0fa63b46",
+    "reviewer": "driver:claude-code",
+    "notes": "Independently re-derived: (1) holds via a(e(g)) = iota(a)e(g) (since alpha(1,g)=alpha(1,1)), reindexing eta -> eta·sigma, and the 2-cocycle identity, with no equivariance needed for nu; (2) holds with the stated sign: i_beta is the identity on E^0 because ^beta alpha(1,1)=alpha(1,1)beta(1)^{-1}, and on e(sigma) both sides equal phi(e(sigma))·sigma(B)/B with B = prod eta^{-1}nu(beta(eta)); (3) is correct abstractly since ^{beta^{-1}}alpha^glob = alpha^loc and i_beta = (i_{beta^{-1}})^{-1}. The falsification check soundly covers (1) and (2), with negative and sign controls. Remaining issues are presentational and bookkeeping gaps (pushout and coefficient compatibilities in (3), reliance on an unstated cor_R), not errors.\nGaps: (a) Part (1) is not proved directly: it appeals to the general cor_R construction of §4 (defined on N_basic, with nu-bar) without stating its hypotheses, while the Statement generalises to an arbitrary homomorphism nu into an abelian Gamma-module; the \"alpha(eta,sigma)alpha(1,1)^{-1}-type\" description is imprecise (the element is iota(alpha(eta,sigma))); the extension of cor_alpha nu from E^0 and e(sigma) to a general element a e(sigma) is left implicit. (b) Part (3): E^glob,0 and E^loc,0 are different groups and beta takes values in T_{2,E}(A_D), so i_beta is only an isomorphism after pushout to T_{2,E}(A_D). The proof never states which nu part (2) is applied with (chi composed with T_{2,E}(A_D) -> T_{3,E}(A_D), valued in T(A_D)), never checks that cor_alpha commutes with pushout, never checks that the global nu (through T_{3,E}(D)) is compatible with chi∘pr after T(D) -> T(A_D), and never explains how loc_a passes between the E_3/E_2 and E^glob/E^loc domains; \"T_{2,E}(A_E)\" is a typo for A_D. (c) The bound check's Lemma 7.2 test uses a single module for both the global and local kernels, so it does not exercise the gap in (b).\nUnused hypotheses: \"T/F split by E\" in (3) is never used and is redundant, since the identity holds for any chi; Gamma finite is used only so the product over eta is defined.",
+    "recorded_at": "2026-12-08T01:18:18.915125Z"
+  },
+  "human_signoff": null
+}

@@ -1,0 +1,6 @@
+title = "Cocycles for Kottwitz cohomology"
+question = "Decompile Sempliner–Taylor kott5: canonical cocycles for Kottwitz algebraic cohomology via rigidification a+ in H(E/F)+, loc maps, Kottwitz maps, and Taniyama-group comparison; verify each load-bearing step."
+mode = "informal"
+tools = ["python"]
+
+[runners]

@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "ext_automorphisms": {
+      "check_id": "ext_automorphisms",
+      "kind": "falsification",
+      "claim_hash": "dd9758160b3321f130887fabcc52a6702005f71425a0f71a9002ef15a17518df",
+      "file_hash": "c390597b565d66513f645066728644e697a3ccb9abbc6ff0dd6653cfdc86174e",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 989,
+      "ran_at": "2026-12-08T06:36:32.678944Z",
+      "stdout_tail": "S3 on F3 trivial: |E|=18 |Aut(ext)|=|Z^1|=1 |inner|=|B^1|=1 H^1=0: True\nS3 on F3(sign): |E|=18 |Aut(ext)|=|Z^1|=9 |inner|=|B^1|=3 H^1=0: False\nV4 on F2^2 (Z[Z/2]-type): |E|=16 |Aut(ext)|=|Z^1|=4 |inner|=|B^1|=2 H^1=0: False\nC2 on F2[C2] (free): |E|=8 |Aut(ext)|=|Z^1|=2 |inner|=|B^1|=2 H^1=0: True\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": {
+    "verdict": "PASS",
+    "claim_hash": "dd9758160b3321f130887fabcc52a6702005f71425a0f71a9002ef15a17518df",
+    "reviewer": "claude-opus-5-5 blind subagent",
+    "notes": "All four parts check out by direct expansion: the cocycle normalization alpha(1,g)=c and alpha(g,1)=^g c, the identity and inverse, j_alpha as the extension, i_beta as an isomorphism with alpha'(1,1)=c beta(1)^{-1}, i_{^a beta}=conj_a∘i_beta, Z^1≅Aut(E_alpha) with inner automorphisms exactly B^1, and the section-based class with alpha_{s'}=alpha_s·dgamma and the uniqueness transport f'=conj_{j'(a)}∘f. Conventions match the kott5 §3.2 excerpt and the e_alpha/twist_beta conventions. The only blemish is cosmetic: (2) cites \"(0)–(1)\" for d(^a1)=1, which actually comes from the preamble. The check script genuinely brute-forces homomorphy, compares against in-group conjugation, and has H^1≠0 controls. Minor limitations: the helper module fincoh is not inlined, and the sign-flip control is sometimes skipped.\nUnused hypotheses: \"G finite\" is never used; it is genuinely redundant (all arguments hold for arbitrary groups) and does not indicate a gap.",
+    "recorded_at": "2026-12-08T06:38:04.171928Z",
+    "check_file_hashes": {
+      "ext_automorphisms": "c390597b565d66513f645066728644e697a3ccb9abbc6ff0dd6653cfdc86174e"
+    }
+  },
+  "human_signoff": null
+}

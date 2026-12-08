@@ -1,0 +1,6 @@
+title = "Formalism of Shimura varieties"
+question = "Decompile Sempliner–Taylor shim2: the classes phi_{G,Y,tau}, Theorem 3.5 (reformulation of Milne/Langlands conjugation), rational Shimura data and Theorem 4.3; verify each load-bearing step."
+mode = "informal"
+tools = ["python"]
+
+[runners]

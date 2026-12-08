@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "kappa_cubic": {
+      "check_id": "kappa_cubic",
+      "kind": "falsification",
+      "claim_hash": "d416b1405366dd136a2754183ff6168e2e0b938a395dfc5da959e67d0ee68c3f",
+      "file_hash": "9b1a713bfa714c90fec62e30fb870437b652ad551b65a2d6c1d419fc707b073b",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 3320,
+      "ran_at": "2026-12-08T06:08:48.923947Z",
+      "stdout_tail": "F = Q[x]/(x^3-4x+1): signature (3, 0)  |Gal(closure)| = 6\nconvention A: coinvariants (Lambda (x) Z[V_inf])_Gal ~ (0, 0, 0)\n   IND=True REF=True COC=True INF=True NEG(variant breaks COC)=True\nconvention B: coinvariants (Lambda (x) Z[V_inf])_Gal ~ (0, 0, 0)\n   IND=False REF=False COC=False INF=False NEG(variant breaks COC)=True\n   (convention B = right action on places; informational only, expected to fail)\nOK: kappa(phi_{G_i,Y_i,tau}) is rho-independent, vanishes exactly for tau fixing E(G_i,X_i)=tau_i F, is a cocycle in tau, and matches lambda-hat(Y - tau[Y]) at infinity (convention A).\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
+    "real_place_label": {
+      "check_id": "real_place_label",
+      "kind": "falsification",
+      "claim_hash": "d416b1405366dd136a2754183ff6168e2e0b938a395dfc5da959e67d0ee68c3f",
+      "file_hash": "a386530bb4f2a6aab223426ad4161ba3f45e5d51c813d3011e7ac186989fd7fb",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 110,
+      "ran_at": "2026-12-08T06:08:45.596261Z",
+      "stdout_tail": "[GL2 modular curve]\n   dim Lie H^der(R) = 3, H^ad(R) compact = True\n[GSp4 Siegel]\n   dim Lie H^der(R) = 10, H^ad(R) compact = True\n[U(2,1) mu=diag(z,z,1)]\n   dim Lie H^der(R) = 8, H^ad(R) compact = True\n[U(2,1) mu=diag(z,1,1) [neg: not compactifying]]\n   dim Lie H^der(R) = 8, H^ad(R) compact = False\n[H^x trivial mu]\n   dim Lie H^der(R) = 3, H^ad(R) compact = True\nOK: lambda-hat_G(Y - [Y]_G) is trivial, the (1,1) label group is G, and Y(C)_G = Y in all cases; non-compactifying control detected.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": {
+    "verdict": "FAIL",
+    "claim_hash": "fe527ef96c9217c7903d09cbaf24a9a022d0200060d842138ed8b051435aa56d",
+    "reviewer": "driver:claude-code",
+    "notes": "Statement is false as written (rational Sh variety is a finite union of copies of the canonical model, per source p.7); proof is a one-line sketch that checks only the kappa half of phi_{G,Y,tau}-triviality, skips the real-place condition and the Y(C)_G = Y identification (both resting on falsified Lemma 2.2), omits stability of the (1,1) piece, functoriality to special points and reciprocity normalisation, cites wrong pages, and has no attached checks.\nCritical errors: Statement asserts Sh(G,psi,C,U) over E(C) IS the canonical model of Sh(G,Y)_U, contradicting source p.7 (\"not exactly equal ... finite unions of isomorphic copies\"); only the Label piece Sh(G,psi,C,U)_{(1,1)} = Sh(G,Y(C)_G)_U can be canonical, and the statement's own \"onto a union of components\" clause conflicts with its first clause. Triviality of phi_{G,Y,tau} is inferred from kappa=0 alone, but the class is pinned down by kappa AND res_{C/R}loc = lambda-hat_G(Y - tau[Y]_G); the real condition is never checked and rests on Lemma 2.2 (upstream basic-compactifying-classes, FALSIFIED).\nGaps: (a) No verification that Y(C)_G (transport of Y(C)^{-1} from the compact form psi G, p.24) equals Y for the chosen psi_infty; \"psi = loc 1 twisted by lambda-hat(Y)\" fixes only a class, and C may contain several compactifying G(R)-classes; relies on falsified Lemma 2.2. (b) No proof that Phi(tau), tau in Aut(C/E(C)), preserves the (1,1) piece: needs (tau,1,1) in Conj plus choice-independence (conjugation-data-groupoid / Thm 3.5(6)), not in deps. (c) Passing to special points needs functoriality of Phi under (T,mu)->(G,Y) (thm35-conjugation-isomorphisms, uncited), restriction to tau in Aut(C/E(T,mu)), and a bridge from b=1 to the b-bar_{a+,infty,mu,tau} torus formula (Thm 4.3(14)/3.5(5) need b_tau lifting b-bar); reciprocity sign/Artin normalisation vs Deligne unchecked. (d) Effectivity via Cor 4.4 needs stability (b) first and is redundant given Thm 4.3(I)/(II) + galois-action-on-rsd. (e) Deligne uniqueness / Milne existence used without NCF (milne-without-ncf untested). (f) pi_{(1,1)} claim never proved; pi needs U sufficiently small (Thm 4.3(IV)), not assumed. (g) Citation \"§4.5 p.58-60\" wrong (pp.58-60 are Thm 4.3 tail, Cor 4.4, §4.4); no body statement of the claim; p.7 and p.24 excerpts missing. (h) checks=[] though Notes cite kappa_cubic; nothing tests the main claim.\nUnused hypotheses: \"pi_{(1,1)} is an isomorphism onto a union of components\" (asserted, never proved); U (smallness needed for pi but not assumed); choice of acceptable E and a+ (independence not invoked); explicit form of psi_infty (never used, though it determines Y(C)_G).",
+    "recorded_at": "2026-12-08T01:21:48.483332Z"
+  },
+  "human_signoff": null
+}

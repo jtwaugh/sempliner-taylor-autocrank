@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "cor_twist_loc_twist": {
+      "check_id": "cor_twist_loc_twist",
+      "kind": "falsification",
+      "claim_hash": "72506f1099c75263ad02e110036141d62c2a1204887fca65866b22920d16343b",
+      "file_hash": "e9717ba2a4d7af9c879cd76f80d00c5f63b4b881dd5901eecdf0980ee48bff84",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 2776,
+      "ran_at": "2026-12-08T01:09:11.708874Z",
+      "stdout_tail": "S3, M=F3[3 pts], T=F3(sign): |E|=162 negative control (no inner eta) broke cocycle: False; opposite-sign b broke (2): True\nS3, M=F3[3 pts], T=F3[3 pts]: |E|=162 negative control (no inner eta) broke cocycle: True; opposite-sign b broke (2): True\nV4, M=F2[4 pts], T=F2^2: |E|=64 negative control (no inner eta) broke cocycle: False; opposite-sign b broke (2): False\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
+    "torsor_model_zt": {
+      "check_id": "torsor_model_zt",
+      "kind": "falsification",
+      "claim_hash": "72506f1099c75263ad02e110036141d62c2a1204887fca65866b22920d16343b",
+      "file_hash": "d8d245987a9940570e29a1545f2d2601e125720c33710aafd0caad8c49e958a1",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 28508,
+      "ran_at": "2026-12-08T01:09:08.929903Z",
+      "stdout_tail": "C2, p=3, M=F_p[C2]^2, Gl=diag, L=first: transitive=True |Stab|=81 =|Gl+L+M^G| True #gamma=1\nC2, p=3, M=F_p[C2]^2, Gl=diag, L=first: printed variant 'c in E^glob' contradicted at least once: True\nC2, p=3, Gl = L (Lemma 6.4 fails): transitive=True |Stab|=27 =|Gl+L+M^G| True #gamma=3\nC2, p=3, M=F_p[C2]^3 (H has several points): transitive=True |Stab|=243 =|Gl+L+M^G| True #gamma=1\nC2, p=5, M=F_p[C2]^2, Gl=diag, L=first: transitive=True |Stab|=625 =|Gl+L+M^G| True #gamma=1\nC2, p=5, M=F_p[C2]^2, Gl=diag, L=first: printed variant 'c in E^glob' contradicted at least once: True\nC2, p=5, Gl = L (Lemma 6.4 fails): transitive=True |Stab|=125 =|Gl+L+M^G| True #gamma=5\nC2, p=2 trivial modules (H^1(M) not absorbed): transitive=False |Stab|=8 =|Gl+L+M^G| True #gamma=1\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "72506f1099c75263ad02e110036141d62c2a1204887fca65866b22920d16343b",
+    "reviewer": "driver:claude-code",
+    "notes": "Core computations verified by hand: (^t beta)^{-1} = ^{t^{-1}}(beta^{-1}); i_{^a beta}=conj_a∘i_beta; loc_{^t a}=conj_{t^{-1}}∘loc_a consistent with z_t∘loc=conj_t∘loc∘z_t; cocycle twist psi∘conj_t = ^{nu(t)}psi; stabilizer gamma=(^b1,^{c^{-1}}1) with z_t(phi)=phi∘i_gamma giving ^{nu(b)} (glob) / ^{nu(c^{-1})} (loc). No sign or logic errors found, but the iota_w case and item 1 are asserted not proved, the product rule lacks a hypothesis, the scope of item 3 is ambiguous, the c-in-E^loc correction is undeclared, and checks cover only C2/S3/V4 models without pushout structure or iota_w. Upstream dependencies remain referee-gap tainted.\nGaps: (G1) iota_w relation \"similarly via pi_w∘beta\" is unproved: no formula for iota^a_w in terms of beta, t_w undefined, side/sign of conj_{t_w} not derived; (G2) item 1 properties (basic, functoriality, equivariance, nu∘z_t=nu, z_{t1t2}=z_{t1}∘z_{t2}, multiplicativity) not argued — composition law across stabilizer elements needs commutation of B- and T-actions plus Cor 6.5 uniqueness; (G3) loc on H^1_alg(E_3) requires unstated factorization through inflation E^glob→E_3, and independence of a uses transitivity (h-torsor-stabilizer(1)) without citation; item 3 formula silently corrects printed source hypothesis \"c in E^glob\" to c in E^loc,0 (correct per check, but an undeclared convention deviation) and has no quoted excerpt for p.17/p.70-72; check scripts do not model the E_2/E_3 pushouts (cor_twist conflates E^glob,0=E^loc,0=T_2(A_D)) and never test the iota_w relation.\nUnused hypotheses: z_t(psi phi)=z_t(psi)z_t(phi) needs an unstated hypothesis (G commutative or a basic/central factor) for products of cocycles to be cocycles; the \"? in {...,W,...}\" range and \"other cocycle sets\" in item 3 is ambiguous — global Weil group W_{E/F,D,a} is a pushout of E^glob and would need ^{nu(b)}, not ^{nu(c^{-1})}.",
+    "recorded_at": "2026-12-08T05:34:25.500303Z",
+    "check_file_hashes": {
+      "cor_twist_loc_twist": "e9717ba2a4d7af9c879cd76f80d00c5f63b4b881dd5901eecdf0980ee48bff84",
+      "torsor_model_zt": "d8d245987a9940570e29a1545f2d2601e125720c33710aafd0caad8c49e958a1"
+    }
+  },
+  "human_signoff": null
+}

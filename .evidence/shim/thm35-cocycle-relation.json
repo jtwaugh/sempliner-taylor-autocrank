@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "thm35_toy": {
+      "check_id": "thm35_toy",
+      "kind": "falsification",
+      "claim_hash": "b6fd592303c403642d2a3698122a0dc164873699c8c85534b40a6b8337d07202",
+      "file_hash": "5d661187f5a1ab868ce9809a5240d6b65b8264a0515199e813a4e745856bfd3d",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 6126,
+      "ran_at": "2026-12-08T01:15:10.463957Z",
+      "stdout_tail": "|G(Q)| = 8  |G(A)| = 384\nConj_1 size 2304 = |G(E)||G(A)|/|Stab| = 2304\nP4 instances tested: 192  negative-control failures detected: {'b2b1': 192, 'phi2phi1': 48}\nOK: Thm 3.5 toy (tau=1) properties W,T,P1,P3,C,P4 hold; mis-ordered variants are rejected.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "f294678029eb37a72c93afe4ebeabc4faa92f5a640733fcf76a34a7a16f3759c",
+    "reviewer": "driver:claude-code",
+    "notes": "The statement matches shim2 Thm 3.5(4), with the paper's c2 misprint silently corrected to phi2. The proof is a two-line sketch: equivariance from (3), then a base-point reduction to Milne and a b-bar cocycle identity. It skips the groupoid-closure and typing facts that make the left-hand side meaningful, does not do the two-level equivariance computation, works with b-bar classes where the tilde representatives need an exact identity, and cites a kott5 identity absent from the verified excerpt. The toy check is stale and tests only the tau=1, trivial-class bookkeeping.\nGaps: (1) Missing closure/typing step: (tau1tau2, phi1phi2, b1b2) in Conj(G,Y) (phi1phi2 in phi_{G,Y,tau1tau2} via additivity of kappa and lambda-hat classes), (phi1phi2)G = phi1(phi2 G), and ^{tau1,phi1}(^{tau2,phi2}Y) = ^{tau1tau2,phi1phi2}Y are not proved or cited (upstream conjugation-data-groupoid is stale and not a listed dependency); (2) the \"transitive action\" reduction ignores that the second pair lives in Conj(phi2 G), whose group changes with (phi2,b2); it needs property (2) for conj_delta and an explicit equivariance computation for (phi1phi2, b1b2), which is not done; (3) the base-point reduction needs exact multiplicativity of phi-tilde and b-tilde (actual representatives, not the classes b-bar mod T(E)), that ^{tau2}mu is E-special in ^{tau2,phi2}Y inside phi2-tilde G, and that alpha1alpha2 (not alpha2alpha1) lifts tau1tau2 in the Taniyama extension; none of these is argued; (4) the cited b-bar tau-cocycle identity does not appear in the verified kott5 §2.3 excerpt (which only gives change-of-a+ and inflation formulas), so the load-bearing import is unverified, and its index conventions (a+, infinity) are dropped; (5) relies on Milne's cocycle relation without NCF (upstream untested); (6) the only check is STALE, tau=1 only, uses only coboundary (trivial-class) cocycles so the twists are inner-trivial, is close to a tautology given the base-point definition of Phi, and has weak negative controls (phi2phi1 control does not compare Phi maps; the b2b1 control mostly counts typing failures).\nUnused hypotheses: none (but the ambient hypotheses E acceptable, a+, U sufficiently small are only implicit, and membership of the composite datum in Conj(G,Y) is neither stated nor proved)",
+    "recorded_at": "2026-12-08T06:14:48.289693Z",
+    "check_file_hashes": {
+      "thm35_toy": "5d661187f5a1ab868ce9809a5240d6b65b8264a0515199e813a4e745856bfd3d"
+    }
+  },
+  "human_signoff": null
+}

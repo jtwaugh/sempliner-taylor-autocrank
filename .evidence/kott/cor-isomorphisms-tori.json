@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "f105fe72c91f17834fcf3fac34c318b2911765c12f88cd7fe93db4c47cf539ea",
+    "reviewer": "driver:claude-code",
+    "notes": "The statement matches kott5 §7.2 p.73 verbatim, and the cocycle-level warning is correctly sourced to Lemma 7.2. The proof is a citation sketch: bijectivity is outsourced to Kottwitz without the comparison steps that make his theorem apply to these specific extensions; descent to coinvariants is missing; the local reduction is unargued; independence of a/alpha uses an uncited torsor property and a misstated z_t step. Several load-bearing upstreams are untested or have referee gaps.\nGaps: (1) Descent of cor_alpha to Galois coinvariants (cor(^sigma chi) ~ cor(chi)) neither proved nor attributed to the quoted theorem. (2) Transfer of Kottwitz [K](9.1) from his extension (over F-bar, limit) to this paper's E_3(E/F)_a with T(E)-values needs ext-uniqueness (referee gap), halg-independent-of-extension and t2-t3-h1-vanishing (untested); none cited. (3) Local case \"reduces to local Tate-Nakayama\" is asserted with no argument: infinite product over V_E, Shapiro over Gal-orbits of places, restricted-product/integrality from algebraicity, archimedean Tate cohomology. (4) Independence of a assumes H(E/F) is a single T_{2,E}(A)-orbit (h-torsor-stabilizer, needs referee), not cited. (5) Independence within a class: not shown that the identification E_alpha ~ E_alpha' underlying E_a is i_g / i_l, nor how the beta-component is reconciled. (6) \"z_t acts trivially on cohomology\" is ill-typed (z_t goes between different H^1 sets); needed z_t∘cor_alpha ~ cor_{t.alpha} is not given by zt-transport-and-loc-twist. (7) loc compatibility depends on cor-cocycle-twist(3) (referee gap) and silently composes with Z[V_E]_0 -> Z[V_E] / T_2 -> T_3; \"loc∘cor^glob = cor^loc\" is a type mismatch without that map. (8) D suppressed: b lies in T(A_D) but target is T(A_E); D=E is implicit and should be stated.\nUnused hypotheses: \"T split by E\" used only implicitly (definability of Hom(T_{3,E},T) over E, T(E)-valued cocycles); never invoked by name; not redundant",
+    "recorded_at": "2026-12-08T01:19:29.366026Z"
+  },
+  "human_signoff": null
+}

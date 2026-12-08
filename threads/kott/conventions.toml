@@ -1,0 +1,134 @@
+[symbols.bbar]
+symbol = '$\bar b_{\mathfrak a^+,v,\mu,\tau}$'
+definition = "Special element of T(A_D)/T(D)T(D_v)closure(T(F)T(F_infty)_0) attached to a+ in H(E/F)+_D, T/F split by E, place v, mu in X_*(T)(F_v-bar), tau in Aut(F_v-bar/F)."
+source_notation = "kott5 §1 p.5 (b_{a+,v,mu,tau}); §2.3 p.20; §8.4 p.94"
+
+[symbols.cor]
+symbol = '$\mathrm{cor}_\alpha,\ \mathrm{cor}^{\mathrm{glob}}_\alpha,\ \mathrm{cor}^{\mathrm{loc}}_\alpha$'
+definition = "(cor_alpha nu)(e_alpha(sigma)) = prod_{eta in Gamma} eta^{-1} nu(alpha(eta,sigma)); for tori T split by E gives Z[V_E]_0 ⊗ X_*(T) -> Z^1_alg(E_3) and Z[V_E] ⊗ X_*(T) -> Z^1_alg(E^loc)."
+source_notation = "kott5 §4(E) p.42; §2.2 p.17-18; §7.2 p.73"
+
+[symbols.e2]
+symbol = '$\mathcal{E}_2(E/F)_{D,\mathfrak a}$'
+definition = "Pushout of E^loc(E/F)_{D,a} along E^loc(E/F)^0_D -> T_{2,E}(A_D)."
+source_notation = "kott5 §1 item (2); §2.1 item (2) p.9"
+
+[symbols.e3]
+symbol = '$\mathcal{E}_3(E/F)_{D,\mathfrak a}$'
+definition = "Pushout of E^glob(E/F)_{D,a} along E^glob(E/F)^0_D -> T_{3,E}(D); Kottwitz global extension."
+source_notation = "kott5 §1 item (5) p.3; §2.1 item (3) p.9"
+
+[symbols.e_alpha]
+symbol = '$\mathcal{E}_\alpha$'
+definition = "For a 2-cocycle alpha in Z^2(G,A): the group of symbols a e_alpha(g) with a1 e(g1) a2 e(g2) = a1 (g1 a2) alpha(g1,g2) e(g1 g2); identity alpha(1,1)^{-1} e(1)."
+source_notation = "kott5 §3.2 p.26, E_alpha, e_alpha(g)"
+
+[symbols.e_glob]
+symbol = '$\mathcal{E}^{\mathrm{glob}}(E/F)_{D,\mathfrak a}$'
+definition = "Extension of Gal(D/F) by E^glob(E/F)^0_D = {x in T_{2,E}(A_D): pi_w(x) mod D^x independent of w}; Nakayama-Tate class."
+source_notation = "kott5 §1 item (4) p.2; §2.1 p.8; Lemma 6.3(5)"
+
+[symbols.e_loc]
+symbol = '$\mathcal{E}^{\mathrm{loc}}(E/F)_{D,\mathfrak a}$'
+definition = "Extension of Gal(D/F) by E^loc(E/F)^0_D = prod_{w in V_E} D_w^x (inside T_{2,E}(A_D)); class restricts to the local fundamental classes."
+source_notation = "kott5 §1 item (1) p.2; §2.1 p.8-9; Lemma 6.3"
+
+[symbols.ext_e]
+symbol = '$\mathcal{E}(E/F)$'
+definition = "A Kottwitz-type extension 0 -> E(E/F)^0 -> E(E/F) -> Gal(E/F) -> 0 attached to a canonical class in H^2(Gal(E/F), E(E/F)^0); only canonical up to isomorphism, the isomorphism unique up to conjugation by E(E/F)^0 when H^1 vanishes."
+source_notation = "kott5 p.1 (§1), E(E/F) and E(E/F)^0"
+
+[symbols.hplus]
+symbol = '$\mathcal H(E/F)^+_D,\ \mathfrak a^+$'
+definition = "Pairs (a, {[Gamma_rho]}) with a in H(E/F)_D and complete rigidification data: for each v and F-linear rho: E^ab D -> F_v-bar, a D_{w(rho)}^x-conjugacy class of isomorphisms W_{E^ab/F,D}/closure(E^x(E_infty^x)^0) -> W_{E/F,D,a}/closure(...) compatible with local Weil groups and with Galois translation."
+source_notation = "kott5 §1 p.5; §2.3 p.19-20; §8.2 Lemma 8.4 p.85"
+
+[symbols.inf_t]
+symbol = '$\inf_{D/E,t}$'
+definition = "Comparison Z^1_alg(E*(E/F)_{a_E}) -> Z^1_alg(E*(D/F)_{a_D}) = eta^*_{D/E} ∘ z_t ∘ inf_{D/E}, for t in T_{2,E}(A_D) with eta_{D/E,*} a_D = ^t inf_{D/E} a_E."
+source_notation = "kott5 §2.2 p.17; §7.1 p.71-72"
+
+[symbols.iota_eta]
+symbol = '$\iota^0_{D/E},\ \eta^0_{D/E}$'
+definition = "iota^0: T_{2,E} -> T_{2,D} dual to Z[V_D] -> Z[V_E], u -> u|_E; eta^0 (often written eta_{D/E}): T_{2,D} -> T_{2,E} dual to w -> sum_{u|w} [D_u:E_w] u, acting as the norm on adelic points; eta∘iota = [D:E]."
+source_notation = "kott5 §2.1 p.7-8 (iota^0_{D/E}, eta^0_{D/E}); §6.1 p.49"
+
+[symbols.kappa]
+symbol = '$\kappa,\ \bar\kappa$'
+definition = "Kottwitz maps kappa: H^1_alg(E_3(E/F),G(E)) -> (Z[V_E]_0 ⊗ Lambda_G)_{Gal}, H^1_alg(E^loc,G(A_E)) -> (Z[V_E] ⊗ Lambda_G)_{Gal}; kappa-bar = kappa followed by sum: (Z[V_E] ⊗ Lambda_G)_Gal -> Lambda_{G,Gal}. NOT Kottwitz own kappa-bar."
+source_notation = "kott5 §1 p.4 (kappa_G); §2.2 p.18 (kappa-bar); §7.2 p.73-74"
+
+[symbols.ker1]
+symbol = '$\ker^1(\mathrm{Gal}(D/F),G(D))$'
+definition = "Kernel of H^1(Gal(D/F),G(D)) -> prod_v H^1(Gal(D_w/F_v),G(D_w))."
+source_notation = "kott5 §2.2 p.15; §3.1 p.25"
+
+[symbols.lambda_g]
+symbol = '$\Lambda_G$'
+definition = "Algebraic fundamental group X_*(T)/X_*(T^{SC}) (Borovoi), with canonical Galois action."
+source_notation = "kott5 §3.1 p.24 (called arithmetic fundamental group on p.18)"
+
+[symbols.loc_a]
+symbol = '$\mathrm{loc}_{\mathfrak a}$'
+definition = "Map of extensions E^glob(E/F)_{D,a} -> E_2(E/F)_{D,a}, e_glob(sigma) -> beta(sigma)^{-1} e_loc(sigma) (= i_{beta^{-1}}); on algebraic cocycles loc_a = (loc_a^*)^{-1}."
+source_notation = "kott5 §1 p.2; §6.2 p.55; §7.1 p.69"
+
+[symbols.nu]
+symbol = '$\boldsymbol\nu_\phi$'
+definition = "The (unique, Lemma 7.1) algebraic homomorphism with phi|_{E^0} = nu_phi."
+source_notation = "kott5 §2.2 p.13 bold nu_phi"
+
+[symbols.pi_w]
+symbol = '$\pi_w$'
+definition = "Character T_{2,E} -> G_m indexed by w in V_E."
+source_notation = "kott5 §2.1 p.7"
+
+[symbols.rho_mu]
+symbol = '${}^{\rho^{-1}}\mu,\ w(\rho)$'
+definition = "For F-linear rho: E -> F_v-bar, rho^{-1}mu is mu transported to X_*(T_E) via rho; w(rho) the place of E induced by rho; w(rho∘eta) = eta^{-1} w(rho)."
+source_notation = "kott5 §3.1 p.23; §8.4 p.94"
+
+[symbols.serre]
+symbol = '$S_{E,\mathbb C},\ \mu^{\mathrm{can}},\ \widetilde S_{E,\mathbb C}$'
+definition = "Serre torus with CHARACTER group {(phi,w): phi(sigma c tau)+phi(sigma tau)=w}; canonical cocharacter X^*(mu^can)(phi,w)=phi(1); Taniyama group extension of Gal(E^ab ∩ C/Q) by S_{E,C} with section sp."
+source_notation = "kott5 §2.3 p.21 (printed: cocharacter group — erratum); §9.1 p.99"
+
+[symbols.t2]
+symbol = "$T_{2,E}$"
+definition = "Protorus over F with CHARACTER group Z[V_E] (so T_{2,E}(A_D) = prod_{w in V_E} A_D^x via characters pi_w), Galois action sigma((x_w)) = (sigma x_{sigma^{-1} w})."
+source_notation = "kott5 p.2 (character group) vs p.7 §2.1 (printed: cocharacter group — erratum)"
+
+[symbols.t3]
+symbol = "$T_{3,E}$"
+definition = "Protorus over F with character group Z[V_E]_0; 0 -> G_m -> T_{2,E} -> T_{3,E} -> 0."
+source_notation = "kott5 p.3 item (5); §2.1 p.7"
+
+[symbols.twist_beta]
+symbol = '${}^{\beta}\alpha,\ i_\beta,\ {}^{a}\beta$'
+definition = "For beta: G -> A, ^beta alpha(g1,g2) = alpha(g1,g2) beta(g1g2) beta(g1)^{-1} (g1 beta(g2))^{-1}; i_beta: E_alpha -> E_{^beta alpha}, a e(g) -> a beta(g) e(g); ^a beta(g) = beta(g) a/(g a), so ^a 1 is the coboundary of a."
+source_notation = "kott5 §3.2 p.26"
+
+[symbols.weil_a]
+symbol = '$W_{E/F,D,\mathfrak a},\ W_{E_w/F_v,D,\mathfrak a},\ \iota^{\mathfrak a}_w$'
+definition = "Pushouts of E^glob_{D,a} to A_D^x/D^x and of E^loc_{D,a}|_{Gal(D/F)_w} to D_w^x; iota_w^a: local to global map of extensions."
+source_notation = "kott5 §2.1 items (4),(5),(7) p.9-10"
+
+[symbols.z_t]
+symbol = '$\mathfrak z_t,\ z_t$'
+definition = "For t in T_{2,E}(A_D): canonical isomorphism of extensions frak z_t: E*(E/F)_{D,a} -> E*(E/F)_{D,ta} and induced map on cocycles z_t = ((frak z_t)^{-1})^*."
+source_notation = "kott5 §2.1 p.11-12; §2.2 p.16; §7.1 p.70"
+
+[symbols.zalg]
+symbol = '$Z^1_{\mathrm{alg}},\ H^1_{\mathrm{alg}}$'
+definition = 'Algebraic 1-cocycles: phi in Z^1(E*,G(A)) whose restriction to E*^0 is an algebraic homomorphism nu_phi (from T_{2,E}, T_{3,E} or G_m); basic if nu_phi factors through Z(G). H^1_alg = G(A)\Z^1_alg under coboundary action ^g phi(e) = g phi(e) (e.g)^{-1}.'
+source_notation = "kott5 §2.2 p.13; §4 (pre-algebraicity conditions N, N_basic); §7.1 p.68"
+
+[symbols.zbh]
+symbol = '$\mathcal Z(E/F)_D,\ \mathcal B(E/F)_D,\ \mathcal H(E/F)_D$'
+definition = "Z: triples alpha=(alpha^glob, alpha^loc, beta), alpha^glob in [alpha^glob_{E/F,D}], alpha^loc in [alpha^loc_{E/F,D}], beta in C^1(Gal(D/F),T_{2,E}(A_D)) with ^beta alpha^loc = alpha^glob. B = C^1(Gal(D/F),E^glob_D^0) x C^1(Gal(D/F),E^loc_D^0) acting by (^{g}alpha^glob, ^{l}alpha^loc, g beta l^{-1}). H = Z/B. T_{2,E}(A_D) acts by t.alpha = (alpha^glob, alpha^loc, ^t beta)."
+source_notation = "kott5 §6.2 p.53 (fraktur a for elements of H, bold alpha for elements of Z)"
+
+[symbols.zv0]
+symbol = '$\mathbb Z[V_E]_0$'
+definition = "Degree-zero subgroup {sum m_w w : sum m_w = 0} of the free abelian group Z[V_E] on the places of E; sigma acts by sigma w."
+source_notation = "kott5 §2.1 p.7; §3.1 p.23"

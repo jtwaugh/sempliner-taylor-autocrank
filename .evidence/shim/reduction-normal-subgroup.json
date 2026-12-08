@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "6703ca7fd5f6d00a530fca26c2f4b8bdd93ca2f41b0208d031c774bf5f8e378f",
+    "reviewer": "driver:claude-code",
+    "notes": "The statement matches the verified excerpt and is plausibly true, but the proof is a sketch. Each of (1), (2) and (4)-(5) omits a non-formal step: real points of an isogeny product with a compact factor, non-surjectivity of G(Q)->(G/H)(Q) in the class-number argument, and conjugation-uniform smallness of U. The upstream dependency on milne-conjugation-ncf is not used and looks spurious. The card has no computational or Lean checks.\nGaps: (1) \"G(R)=H(R)·(compact)\" asserted without constructing the complementary normal subgroup H' or showing G(R)=H(R)H'(R); this needs H'(R) compact to kill the H^1(R,H∩H') obstruction, since otherwise H^ad(R)-elements outside Im H(R) can split Y into several H(R)-orbits (cf. U(1,1) vs PU(1,1)). The factorization of mu through H_C and the check that (H,Y) is minuscule and compactifying are omitted. (2) Finiteness argued only for (G/H)(Q)\\(G/H)(A^inf)/U-bar; it ignores that G(A^inf)->(G/H)(A^inf) is not surjective and that pi(G(Q)) can have infinite index in (G/H)(Q) (cokernel in ker H^1(Q,H)->H^1(Q,G)), so a Sha-finiteness or H'-based argument is missing. (4) The stabilizer step needs (G/H)(Q) ∩ pi(hUh^{-1}) = {1}, but (3) gives this only for U; for non-abelian G/H this does not transfer, and shrinking U per h is circular. A neatness argument is missing. (5) The passage from the set bijection (4) to an algebraic open-closed immersion via Sh(h^{-1},i) is unargued (matching stabilizers, local analytic iso, algebraicity).\nUnused hypotheses: none genuinely unused; compactness of (G/H)(R) is needed in (1) but not invoked there, and \"U sufficiently small\" is used in a form too weak for (4).",
+    "recorded_at": "2026-12-08T06:12:30.722645Z"
+  },
+  "human_signoff": null
+}

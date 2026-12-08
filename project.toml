@@ -7,7 +7,7 @@ pdf_compiler = [
     "-halt-on-error",
 ]
 default_dev_driver = "claude-code"
-default_referee_driver = "codex-cli"
+default_referee_driver = "claude-code"
 
 [runners]
 gp = [

@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "PASS",
+    "claim_hash": "1953908c963cb7fed266004e10406cf67af3dbaa4b47c3a2d3d798af3e0d0537",
+    "reviewer": "claude-opus-5-5 blind subagent",
+    "notes": "All four parts verified. The Shapiro/induced-module decomposition is correct, including the double induction G_{u(v)} ⊂ H_v ⊂ G for E^loc. (1) uses Hilbert 90 over K_v=D^{H_v}. (2) uses idelic Hilbert 90 and Tate's H^1(Gal(D/K),C_D)=0, and correctly fixes the source typo Gal(D/E)_{w(v)} -> Gal(D/F)_{w(v)}. (3) reduces to res^G_{H_v}, maps to Br(D_{u(v)}/F_v) ⊂ Br(F_v), and concludes by Albert–Brauer–Hasse–Noether. (4, global): the construction of p in sequence (6.1) is checked to be well defined, G-equivariant, exact and surjective; the Gal(D/E) case uses T_{3,E}(D) ≅ prod_{w≠w0} D^x. Non-blocking: the source excerpt's \"mod E^x\" in the definition of E^glob is a typo (the fibre product forces D^x; the proof uses D^x); S is left unquantified in the statement; no checks are present to audit.",
+    "recorded_at": "2026-12-08T06:38:02.035880Z"
+  },
+  "human_signoff": null
+}

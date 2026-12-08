@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "5e2f284e1a37559cb989e679f977865c5df91e1aadb230381232f9d6451bd6b6",
+    "reviewer": "driver:claude-code",
+    "notes": "The only proven content — Σ∘j=0 hence κ̄∘loc=0, and im j = ker Σ via right exactness of coinvariants on a Z-split exact sequence — is correct. Everything substantive (existence, uniqueness, functoriality, κ=cor^{-1} on tori, inflation and loc compatibility) is cited to Kottwitz without an excerpt and without verifying that ST's extensions, sign conventions and finite-level setup match Kottwitz's; several upstream dependencies carry referee-gap/untested taints. No checks or Lean test this claim.\nGaps: (a) Existence/uniqueness and properties (1)-(4) of kappa are delegated wholesale to [K] §9,§11 with no verified excerpt of [K]; transport of Kottwitz's theorem to ST's E_3(E/F)_{D,a}/E^loc(E/F)_{D,a} relies on unverified identification of extension classes (ext-uniqueness, halg-independent-of-extension both referee-gap); (b) sign/normalization compatibility between ST's local/global fundamental classes and Kottwitz's (needed for kappa = cor^{-1}, not -cor^{-1}) unchecked; (c) \"unique\" is ambiguous at fixed E: uniqueness is only for the compatible family over all D⊃E via (3), since not every class comes from an E-split torus at level E; (d) local construction omits Shapiro identification (Z[V_E]⊗Λ)_Γ ≅ ⊕_v Λ_{Γ_w} and global/local kappa compatibility for (4), and depends on untested local-global-restriction; (e) property (3) silently needs trivial Gal(D/E)-action on Λ_G (true since T splits over E) for place-lattice-coinvariants, and isomorphism direction unstated.\nUnused hypotheses: E totally complex (never used/explained; content delegated to [K]); G reductive containing a maximal F-torus split by E (not invoked in proof; needed for Kottwitz's construction, trivial Gal(D/E)-action on Λ_G, and direct-sum decomposition).",
+    "recorded_at": "2026-12-08T01:26:21.679681Z"
+  },
+  "human_signoff": null
+}

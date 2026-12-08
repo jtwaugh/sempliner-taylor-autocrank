@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "541da0cc5dffe85aa4765a12f04869951bbfb875f38ccb5e640fd94b394edc10",
+    "reviewer": "driver:claude-code",
+    "notes": "Statement items (1)-(6) match kott5 Lemma 8.12(1)-(5), Lemma 8.10(1)-(3) and the p.94 definition; the card fixes the source's Gal(E/Q) typo to Gal(E/F). No false implication found, but the proof is a citation sketch: the key object g is undefined in-thread, the beta \"cocycle\" step in (6) and the alpha-independence/closure steps are handwaved, and (4) has an embedding-typing slip. No mechanical checks present.\nGaps: (a) g_{a+,v,rho}(tau) and Delta_E used in the statement/defining formula but undefined in conventions or any upstream card (source §8.3, Lemmas 8.8-8.9 uncarded); (b) well-definedness: closure omitted in the norm argument, independence of g from alpha not shown, B-action change of beta into T(D)T(D_v) not argued; (c) (1) omits why the N_{E/F}(g)-factor in T(A_F) is Galois-fixed and hence a harmless twist, and inherits cor-cocycle-twist's referee gap; (d) (6) treats beta as a 1-cocycle \"modulo the relevant subgroup\"; beta is only a cochain with ^beta alpha^loc = alpha^glob, and the alpha^glob/alpha^loc defect landing in T(D)T(D_v) under pi_{w(tau rho)}/pi_{w(rho)} is unproved; (e) (2),(3) rely on rho-independence, Lemma 8.9(2),(3) and w(tau rho)=w(rho) for continuous tau without stating them; (f) (4) types rho as E -> Fv-bar but composes it with Art_E (needs rho-tilde on E^ab D); eta(rho^{-1}mu)(a) notation ambiguous; (g) (5) is a bare citation of Lemma 8.10 with underspecified hypotheses.\nUnused hypotheses: none (upstream cor-isomorphisms-tori listed but unused in proof)",
+    "recorded_at": "2026-12-08T01:15:42.526105Z"
+  },
+  "human_signoff": null
+}

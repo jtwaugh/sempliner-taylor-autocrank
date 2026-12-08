@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "PASS",
+    "claim_hash": "a629359c300540ede030e367dba726d3826f030e823c42b8d110919c280693e2",
+    "reviewer": "claude-opus-5-5 blind subagent",
+    "notes": "(1) is correct. Choose a place u0 of D lying above neither w1 nor w2; then d=a/b in D^x is 1 at u0, so d=1, and a=b=1 because every place of D misses w1 or w2. The glob/loc intersection is trivial because V_E has at least two places. The Galois-stability argument is correct (sigma: D_u -> D_{sigma u}, u|w iff sigma u|sigma w). (2) is correct: sigma(t)/t = s/sigma(s) lies in the glob/loc intersection, which is trivial, and fixed points equal A_F-points. This avoids the source's Hilbert 90 step. The statement and conventions match kott5 Lemma 6.4. There are no attached checks to audit.",
+    "recorded_at": "2026-12-08T06:37:31.255569Z"
+  },
+  "human_signoff": null
+}

@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "92a9f03039338d1d8223b9c9174c0447732b016831064afc7eb877f5f0f81ee0",
+    "reviewer": "driver:claude-code",
+    "notes": "The statement holds by definition (§4.1 p.51) together with Thm 4.3 (II) and (7), conditional on the Untested upstream rational-shimura-varieties claim. The proof's check that RSD(τ) is well defined has a wrong reason for the κ-bar condition, a confused step about compactness, an unchecked acceptability condition (4) for τC, and an omitted morphism check. The descent argument is a handwave where Thm 4.3(I) applies directly.\nGaps: (a) The reason given for λ(τC)=λ(C) is wrong: λ(C) is defined via an embedding ρ:L0→E and the Gal(E/Q)-orbit of ρC (p.50-51); the correct argument uses ρ∘τ^{-1} as the embedding for τC, not \"λ factors through coinvariants\". (b) Acceptability of E for (G,ψ,τC) is never checked; condition (4) of acceptability depends on C through λ-hat(Y(C)^{-1}). (c) Minuscule and defined-over-τL are not mentioned, and the morphism condition f(τC1)⊂τC2 (true because f is defined over Q) is omitted. (d) The \"compactifying condition via Lemma 2.2\" step is confused: object condition (2) involves only ψ, which is unchanged. (e) The descent-to-E(C) argument handwaves effectivity and is unnecessary: Thm 4.3(I) on RSD(E,a;L0) gives the model over L0 directly, and (II) compares it with the complex variety. E(C) also clashes with the acceptable field E.",
+    "recorded_at": "2026-12-08T01:25:10.920129Z"
+  },
+  "human_signoff": null
+}

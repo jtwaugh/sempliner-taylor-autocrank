@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "b202fff9ef68bd6b5288f64ec1241c3be9ce1e19591d3ce0ce47540e43c59964",
+    "reviewer": "driver:claude-code",
+    "notes": "The card closely follows the terse source proof of Lemma 9.3 and inherits its gaps. Step 1 skips the transitivity of the action on H^+, misattributes the vanishing (the Lemma 9.1(2) factor is exactly 1), and relies on a discreteness fact not in the cited upstream card. Step 2 only covers totally imaginary E and asserts, without computing, both the Gamma_0 normalization and the identification with Langlands' cocycle formula. Source typos (a vs a^+, \"Corollary 9.1\") are carried or silently fixed. No checks are attached.\nGaps: (a) Step 1 never states that H(E/Q)^+ is a single T_{2,E}(A_E)-orbit (rigidified-h-plus-torsor is used but not cited); (b) Step 1 gives the wrong mechanism: by Lemma 9.1(2) (not \"Corollary 9.1\"; Lemma 8.12 is irrelevant, the transport is Lemma 8.10(4)) the correction factor is identically 1, not merely in a closure; (c) identifying T(A_E)/T(E)T(E_inf)closure(T(Q)T(R)_0) with S(A_E^inf)/S(E) needs S(Q) discrete in S(A^inf) (Milne-Shih), which is not in the cited serre-torus-structure card; (d) Step 2 uses the base point of §8.5, which requires E totally imaginary, so totally real E (including E=Q) is not covered and no reduction via Cor 8.11 / Lemma 9.4 / Taniyama norm compatibility is given; (e) the choice Gamma_{0,rho0}(w_eta)=e^glob(eta^{rho0}) is not shown to satisfy Langlands' normalizations w_1=1 and w_{eta c}=w_eta theta(j) (depends on alpha_0 normalization, Delta_E ambiguity, lift tilde-Gamma); (f) the match between the §8.5 end formula and §9.2 item (2) is asserted with no index dictionary (eta vs rho eta, tau^rho vs alpha-bar^{-1}, rho_0 vs rho); (g) the claim alpha^{-1}sp(tau) in S(E)S(A^inf) is not proved.",
+    "recorded_at": "2026-12-08T05:32:36.951276Z"
+  },
+  "human_signoff": null
+}

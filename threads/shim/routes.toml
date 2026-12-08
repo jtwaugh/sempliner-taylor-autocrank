@@ -1,0 +1,114 @@
+# Thread route board & dead-end log (outside the claim Merkle hash).
+# status: active | parked | dead_end | succeeded
+
+[routes.errata-section5-minor]
+title = "Minor errata in section 5 (p.78-80)"
+status = "succeeded"
+summary = "p.78 'acceptable for E' should be 'for G'; p.79 duplicated Fil^1Fil^1 and inconsistent Fil^0/Fil^1; p.80 broken reference 'lemma 4.2 of [?]'."
+obstacle = ""
+revisit_when = ""
+claims = ["pel-moduli-comparison"]
+updated_at = "2026-12-08T01:17:47.328483Z"
+
+[routes.erratum-p45-thm35]
+title = "Erratum p.45/p.48: Thm 3.5 notation slips"
+status = "succeeded"
+summary = "p.45 Thm 3.5(4) Conj^{(tau2,c2,b2)}: c2 should be phi2; p.45 proof b~_{K,a+,...}: K should be E; p.48 proof of (4) writes first entry tau for tau1/tau2. Order (phi1phi2,b1b2) confirmed by checks/thm35_toy_cocycle_relation.py."
+obstacle = ""
+revisit_when = ""
+claims = [
+    "thm35-cocycle-relation",
+    "thm35-conjugation-isomorphisms",
+]
+updated_at = "2026-12-08T01:17:47.299363Z"
+
+[routes.erratum-p53-lemma41]
+title = "Erratum p.53: Lemma 4.1 base field"
+status = "succeeded"
+summary = "H^1(Gal(E/F),...) should be Gal(E/Q)."
+obstacle = ""
+revisit_when = ""
+claims = ["gtilde-exact-sequence"]
+updated_at = "2026-12-08T01:17:47.314465Z"
+
+[routes.erratum-p60-composition]
+title = "Erratum p.60: composition of Sh(1,f)"
+status = "succeeded"
+summary = "p.60 Sh(1,f2)∘Sh(1,f1)=Sh(1,f1f2) should be f2f1; (g2 f(g1))^{-1} should be (g2 f2(g1))^{-1}."
+obstacle = ""
+revisit_when = ""
+claims = [
+    "rsd-category-composition",
+    "rational-shimura-varieties",
+]
+updated_at = "2026-12-08T01:17:47.306953Z"
+
+[routes.erratum-p7-p8-gtilde]
+title = "Erratum p.7-8: intro statement of G-tilde"
+status = "succeeded"
+summary = "p.7 calls G~_{E,psi}(A) 'the abelian group' but it contains psiG(A) (non-abelian in general). p.8 writes the right-hand term of the exact sequence as ker(H^1(Gal(E/Q),Z(G)(E)) -> H^1(...)); p.52 has Z^1, and with H^1 the sequence is not exact in the middle ((^z1,z^{-1}) for z not in Z(G)(Q) maps to 0 but has zeta != 1). p.52 is correct."
+obstacle = ""
+revisit_when = ""
+claims = ["gtilde-exact-sequence"]
+updated_at = "2026-12-08T05:47:02.232057Z"
+
+[routes.erratum-p8-composition]
+title = "Erratum p.8: RSD composition law index slip"
+status = "succeeded"
+summary = "Intro p.8 prints Sh(phi1,g1,f1)∘Sh(phi1,g2,f2)=Sh(f1(phi2)phi1,g1f1(g2),f1∘f2); second phi1 should be phi2 (p.51 correct). Literal reading rejected by checks/rsd_composition_toy.py."
+obstacle = ""
+revisit_when = ""
+claims = ["rsd-category-composition"]
+updated_at = "2026-12-08T01:17:47.290705Z"
+
+[routes.gap-intro-descent]
+title = "Gap: intro descent claim needs effectivity"
+status = "parked"
+summary = "Intro p.6 deduces the canonical model from Phi(tau,1,1) for tau fixing E(G,Y); effectivity of descent is only supplied in section 4.5 via Cor 4.4 and Milne [Mi2] Cor 1.2."
+obstacle = ""
+revisit_when = ""
+claims = [
+    "canonical-model-descent",
+    "density-finite-orbit-points",
+]
+updated_at = "2026-12-08T01:17:47.335359Z"
+
+[routes.imported-st-milne]
+title = "Imported hypotheses from [ST]/Milne"
+status = "parked"
+summary = "Kottwitz kappa / cartesian square (9), loc onto ker kappa-bar, properties of b_{a,v,mu,tau} ([ST]=kott5) and Milne's Thm 3.2 + [Mi2] descent criterion are imported, not re-derived."
+obstacle = ""
+revisit_when = ""
+claims = [
+    "phi-gytau-class",
+    "milne-conjugation-ncf",
+    "thm35-conjugation-isomorphisms",
+]
+updated_at = "2026-12-08T01:17:47.342409Z"
+
+[routes.imprecision-p54-label-action]
+title = "Imprecision p.54: Label action of G~(A^inf)"
+status = "succeeded"
+summary = "p.54 lets G(E) x G~_{E,psi}(A^inf) act on Label via (gamma,(zeta,g))(phi,b)=(^gamma phi zeta, gamma b (g^inf)^{-1}). But (1,z^{-1}) for z in Z(G)(Q) lies in the quotiented subgroup closure(Z(G)(Q) psiG(R)) yet sends (phi,b) to (phi,bz) != (phi,b). So on Label itself the acting group is G(E) x G~(A) (trivial on psiG(R)); only on Label/~ does the action descend to G~(A^inf). Transitivity and Lemma 4.2(5) unaffected."
+obstacle = ""
+revisit_when = ""
+claims = ["label-transitivity"]
+updated_at = "2026-12-08T05:50:11.984122Z"
+
+[routes.pel-sign-mu-h]
+title = "Section 5 sign: C=[mu_h] (p.78) vs [mu_h^{-1}] (Thm 5.1, Cor 5.4)"
+status = "parked"
+summary = "p.76 wt = mu_h c-mu_h, so p.78 psi = lambda-hat(mu_h) and kappa-bar(psi)=lambda(mu_h); Thm 5.1/Cor 5.4 print [mu_h^{-1}], natural for the H^1 = V^vee moduli of p.80-81. Proposed fix (A): psi|E^x = wt^{-1} on p.78 (C=[mu_h^{-1}]); alt (B): theorems use [mu_h] with H_1 moduli. See notes/pel-sign-mu-h-proposal.md. Lean RH library (GU(1,n-1) PEL, H_1-based) has no mu_h/psi/kappa: cannot decide."
+obstacle = "Evidence is from pdftotext; signs/superscripts on p.76-81 not visually confirmed; Label (1,1) under fix (A) unchecked."
+revisit_when = "pp.76-81 rendered and read visually, or author clarification"
+claims = ["pel-moduli-comparison"]
+updated_at = "2026-12-08T05:55:50.326784Z"
+
+[routes.question-p59-kappa-adjustment]
+title = "Question p.59: kappa adjustment of psi_T at the split place v0"
+status = "parked"
+summary = "Cor 4.4 proof alters psi_T only at v0 (G split, T_{v0} split, [res_{v0} psi]=1) to change kappa-bar(psi_T) by any element of im X_*(T^sc). For split T_{v0}, B(Q_{v0},T)=X_*(T) with Newton point = the class itself, so a G-basic T-class is central and one with trivial G-image is 0; unclear how [i o psi_T]=inf[psi] and G-basicness survive."
+obstacle = "Possible fix: adjust at a place where T is elliptic using ker(H^1(Q_v,T)->H^1(Q_v,G)); not checked."
+revisit_when = "re-read of [ST]/kott5 definition of E^loc and G-basic local classes"
+claims = ["density-finite-orbit-points"]
+updated_at = "2026-12-08T05:57:18.587190Z"

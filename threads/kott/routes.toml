@@ -1,0 +1,128 @@
+# Thread route board & dead-end log (outside the claim Merkle hash).
+# status: active | parked | dead_end | succeeded
+
+[routes.check-b-sign]
+title = "Sign check of b-transport formulas (p.5-6, p.21, Cor 8.11)"
+status = "succeeded"
+summary = "Suspected sign inconsistency between p.6 (b_D = b_E prod(rho^-1 mu)(t_w(rho)/t_w(tau rho))) and p.21/Cor 8.11 (b_E = b_D prod(rho^-1 mu)(t_w(tau rho)/t_w(rho))). Resolved: they are inverse statements of the same identity; b_transport.py verifies all forms and the 8.10(4) chain on finite models."
+obstacle = "None — dead suspicion."
+revisit_when = ""
+claims = ["b-element-transport"]
+updated_at = "2026-12-08T01:09:51.586309Z"
+
+[routes.erratum-c-in-eloc]
+title = "Erratum: c should lie in E^loc in the z_abct / inf_abct formulas (p.17, p.70, p.72)"
+status = "succeeded"
+summary = "Printed: a in T_{2,E}(A_F), b in E^glob(E/F)^0_D and c in E^glob(E/F)^0_D. Correct: c in E^loc(E/F)^0_D (stabilizer is E^loc E^glob T_{2,E}(A_F)). Finite model torsor_model.py confirms z_{abct}=^{nu(b)} z_t (glob) and ^{nu(c^{-1})} z_t (loc) with c in E^loc, and exhibits failure of the glob formula when c is taken in E^glob."
+obstacle = "Typo repeated three times; PNG p.17 verified."
+revisit_when = ""
+claims = [
+    "zt-transport-and-loc-twist",
+    "inflation-comparison-maps",
+]
+updated_at = "2026-12-08T01:09:51.520263Z"
+
+[routes.erratum-character-group]
+title = "Erratum: character vs cocharacter group (T2,E p.7; Serre torus p.21)"
+status = "succeeded"
+summary = "kott5 p.7 §2.1 line 3 says T_{2,E} (resp. T_{3,E}) has cocharacter group Z[V_E] (resp. Z[V_E]_0); p.2-3, pi_w, T_{2,E}(A_D)=prod A_D^x, Hom(T_{3,E},T)=Z[V_E]_0 (x) X_*(T) all require CHARACTER group. Same slip p.21 for the Serre torus ('cocharacter group X^*(S_E)'); p.99 is correct."
+obstacle = "Printed typo, verified on rendered PNGs p.7, p.21."
+revisit_when = ""
+claims = [
+    "t2-t3-h1-vanishing",
+    "serre-torus-structure",
+]
+updated_at = "2026-12-08T01:09:51.510827Z"
+
+[routes.erratum-intro-basic]
+title = "Erratum: basic cocycle conditions in the introduction (p.2-3)"
+status = "succeeded"
+summary = "p.2 item (4): basic cocycles of E^glob defined via restriction to 'E_2(E/F)^0' — should be E^glob(E/F)^0; p.3 item (5): restriction to T_{3,E}(E) 'come from nu: T_{2,E} -> Z(G)' — should be T_{3,E} (cf. p.13). PNG verified."
+obstacle = "Printed typos."
+revisit_when = ""
+claims = ["halg-independent-of-extension"]
+updated_at = "2026-12-08T01:09:51.545265Z"
+
+[routes.erratum-lemma-7-3]
+title = "Typos in Lemma 7.3 proof (p.75)"
+status = "succeeded"
+summary = "'kappa-bar(psi)=1' (means trivial), 'B^(F,G)', and 'res^inf loc phi = kappa res^inf psi' (spurious kappa). Proof also silently uses injectivity of kappa on B(F_v,G)_basic at finite v."
+obstacle = "Printed typos, PNG verified."
+revisit_when = ""
+claims = ["loc-onto-ker-kappabar"]
+updated_at = "2026-12-08T01:09:51.569102Z"
+
+[routes.erratum-lemma61-decomposition-group]
+title = "Erratum: Lemma 6.1 proof cites H^1(Gal(D/E)_{w(v)},-) instead of Gal(D/F)_{w(v)} (p.49)"
+status = "succeeded"
+summary = "Shapiro reduces parts 2-3 of Lemma 6.1 to H^1(Gal(D/F)_{w(v)}, A_D^x) and H^1(Gal(D/F)_{w(v)}, A_D^x/D^x), i.e. H^1 over the decomposition field K_v=D^{Gal(D/F)_{w(v)}}. Printed proof says Gal(D/E)_{w(v)}; vanishing on that subgroup does not imply vanishing on Gal(D/F)_{w(v)} (inflation-restriction). Correct inputs: idelic Hilbert 90 and Tate's H^1(Gal(D/K),C_D)=0, valid for every K with D/K Galois. Also p.50 prints 'pi_w(a) mod E^x' in the description of E^glob; the fibre-product definition gives 'mod D^x'."
+obstacle = "Printed typo, verified on rendered PNG p.49-50; harmless once corrected."
+revisit_when = ""
+claims = ["t2-t3-h1-vanishing"]
+updated_at = "2026-12-08T06:32:51.364823Z"
+
+[routes.erratum-minor-b]
+title = "Minor slips in §2.3/§8.4/§9"
+status = "succeeded"
+summary = "p.20: tau in Aut(Fbar_v/F_v) 'fixing F' vs §8.4 Aut(Fbar_v/F); Lemma 8.12(2) p.97: product over Gal(E/Q) should be Gal(E/F); p.22: 'a in H(E/Q)' should be a+ in H(E/Q)+; Lemma 9.3 proof cites 'corollary 9.1' (only Lemma 9.1 exists); p.15 res_{E_v^0/Q_v} should be /F_v; p.18 calls Lambda_G 'arithmetic' fundamental group."
+obstacle = "Cosmetic."
+revisit_when = ""
+claims = [
+    "b-element-properties",
+    "taniyama-b-relation",
+]
+updated_at = "2026-12-08T01:09:51.578841Z"
+
+[routes.erratum-nu-product]
+title = "Erratum: nu_{psi phi} = nu_psi nu_psi (p.16)"
+status = "succeeded"
+summary = "kott5 p.16 line 'We also have nu_{psi phi} = nu_psi nu_psi' should read nu_psi nu_phi (PNG verified)."
+obstacle = "Printed typo."
+revisit_when = ""
+claims = ["zt-transport-and-loc-twist"]
+updated_at = "2026-12-08T01:09:51.528747Z"
+
+[routes.erratum-p27-akizuki-witt-inclusion]
+title = "Erratum p.27-28: Akizuki-Witt identity omits the inclusion of A^H in A"
+status = "succeeded"
+summary = "kott5 p.27-28 prints inf o nak = #H : H^2(G,A) -> H^2(G,A), but inf o nak lands in H^2(G,A^H); the inclusion of A^H in A must be composed: incl_* o inf o nak = #H. Verified in checks/nakayama_akizuki_witt.py incl. coprime cases."
+obstacle = ""
+revisit_when = ""
+claims = ["nakayama-map"]
+updated_at = "2026-12-08T06:05:47.546217Z"
+
+[routes.erratum-z-definition]
+title = "Erratum: definition of Z(E/F)_D on p.53"
+status = "succeeded"
+summary = "p.53: alpha=(alpha^glob,alpha^loc,beta) in [alpha^loc]x[alpha^glob]xC^1(Gal(D/F),T_2(A_D))xC^1(Gal(D/E),E^glob) — classes swapped and a spurious 4th factor; also 'B x T_{2,E}(A_E)_D' should be T_{2,E}(A_D); gamma^loc valued in 'E(E/F)^loc_D' means E^loc(E/F)^0_D."
+obstacle = "Printed typos, PNG verified."
+revisit_when = ""
+claims = ["h-torsor-stabilizer"]
+updated_at = "2026-12-08T01:09:51.536883Z"
+
+[routes.gap-eta-injective]
+title = "Gap: injectivity of eta^*_{D/E} on cohomology asserted 'from its definition' (p.72)"
+status = "parked"
+summary = "inf_{D/E,t} = eta^* o z_t o inf is claimed injective on H^1_alg; the paper justifies the third factor only by 'from its definition'. Not verified here."
+obstacle = "Needs an argument using eta o iota = [D:E] and that eta^* comes from a map of extensions inducing identity on Gal(D/F)."
+revisit_when = "Referee pass on inflation-comparison-maps."
+claims = ["inflation-comparison-maps"]
+updated_at = "2026-12-08T01:09:51.560955Z"
+
+[routes.gap-hplus-stabilizer]
+title = "Gap: stabilizer of H(E/F)+_D stated in §2.3 vs Lemma 8.5"
+status = "parked"
+summary = "p.20 asserts stabilizer = E^loc E^glob T_{2,F}(A_F) prod_w closure(E^x(E_inf^x)^0) (E totally imaginary). Lemma 8.5 (p.86) only proves the inclusion stabilizer ⊂ E^loc E^glob T_{2,F}(A_F) (T_{2,E}(A_F) ∩ prod_w Delta_E). The bare product prod_w Delta_E is not inside T_{2,E}(A_F); equality and the intersection should be stated."
+obstacle = "Need reverse inclusion: elements of T_{2,E}(A_F) ∩ prod Delta_E fix complete rigidification data."
+revisit_when = "A referee or the authors confirm the intended formula."
+claims = ["rigidified-h-plus-torsor"]
+updated_at = "2026-12-08T01:09:51.553545Z"
+
+[routes.note-lemma-6-2-chebotarev]
+title = "Lemma 6.2 needs Chebotarev (implicit)"
+status = "succeeded"
+summary = "The surjectivity of (+)_w Gal(D_u/E_w)^ab -> Gal(D/E)^ab in the proof of Lemma 6.2 uses that every element is a Frobenius (Chebotarev); coinvariants_place_lattices.py shows the iso fails for place sets missing decomposition groups (torsion = predicted cokernel). So Lemma 6.2 is about the full place set; for finite S only the degree-free version should be used."
+obstacle = "Not an error, an implicit input."
+revisit_when = ""
+claims = ["place-lattice-coinvariants"]
+updated_at = "2026-12-08T01:09:51.595583Z"

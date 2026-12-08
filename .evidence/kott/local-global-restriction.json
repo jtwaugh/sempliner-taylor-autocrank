@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "b1bacee393bfbb361b1d94a70a3adae8ba662339437b9f2c81d5772ebbcbe6f5",
+    "reviewer": "driver:claude-code",
+    "notes": "Decomposition and Shapiro skeleton plausible but every load-bearing step (integrality almost everywhere, Shapiro at cocycle level for extensions, basic-preservation, choice-independence in u, tau, a, and Kottwitz-localization compatibility) is asserted rather than proved, with several dependent on referee-gap upstream cards; no checks present.\nGaps: (1) restricted-product claim unproved: needs nu_phi,v trivial for almost all v (finite-type factorization of T_{2,E}->G) and integrality of phi(e(sigma)) depending on choice of alpha^loc representative (local fundamental classes nontrivial at unramified v); surjectivity onto restricted product not argued; integral model of G unspecified; (2) direct-sum for connected G: Lang kills only Gal-cohomology in G(O), not H^1_alg ~ B(G_v), so needs (1) plus reductive model hypotheses; (3) Shapiro step collapses two inductions (w then u), conflicts with weil_a convention (D_w^x, Gal(D/F)_w vs D_u), and cocycle-level restriction compatibility of alpha^loc with local class unstated; [K] 12.10 hypotheses not matched to zalg; (4) preservation of basic subsets never argued; (5) res_{sigma u}=sigma_* res_u asserted only; (6) tau-independence 'inner action' requires identification of transported extension up to D_u^x-conjugation (upstream ext-uniqueness, tainted) plus Hilbert 90, not given; (7) a-independence relies on tainted upstream halg-independent-of-extension / zt-transport-and-loc-twist, not invoked; (8) compatibility with Kottwitz localization 'by construction' ignores beta^{-1} twist in loc_a and conj_{t_w} discrepancy for iota_w; (9) notation slip res_{D'_v/F_v} vs res_{E'_v/F_v}\nUnused hypotheses: S undefined/unquantified (archimedean places, finiteness); integral model of G implicit; a in H(E/F)_D used only implicitly; non-connected G case not handled beyond restricted-product wording",
+    "recorded_at": "2026-12-08T06:26:01.812502Z"
+  },
+  "human_signoff": null
+}

@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "pel_sign": {
+      "check_id": "pel_sign",
+      "kind": "sanity",
+      "claim_hash": "16f225b7bc0c0c2fcd15e17a1107a13ab599ae00815ff82dcff7abf99be8065a",
+      "file_hash": "7b6ae057d634e9872ccd117c92681a1de3ff8ea0ad3d3d308b823a5f0addc751",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 67,
+      "ran_at": "2026-12-08T01:14:48.921005Z",
+      "stdout_tail": "nu(mu_h(z)) = (1.37+0.4j)  => lambda(mu_h) = 1.0 , lambda(mu_h^{-1}) = -1.0\nRSD condition kappa-bar(psi) = lambda(C):  C=[mu_h] -> True ;  C=[mu_h^{-1}] -> False\nOK (sanity): with the paper's psi, only C=[mu_h] satisfies the RSD condition; Thm 5.1/Cor 5.4 print [mu_h^{-1}].\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": null,
+  "human_signoff": null
+}

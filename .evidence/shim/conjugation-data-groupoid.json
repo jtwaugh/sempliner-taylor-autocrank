@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "thm35_toy": {
+      "check_id": "thm35_toy",
+      "kind": "falsification",
+      "claim_hash": "8d37208f1ac5c3c4de72e99cbaab0893f42bac450d18a94642edd08403fed52e",
+      "file_hash": "5d661187f5a1ab868ce9809a5240d6b65b8264a0515199e813a4e745856bfd3d",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 6178,
+      "ran_at": "2026-12-08T01:14:58.061368Z",
+      "stdout_tail": "|G(Q)| = 8  |G(A)| = 384\nConj_1 size 2304 = |G(E)||G(A)|/|Stab| = 2304\nP4 instances tested: 192  negative-control failures detected: {'b2b1': 192, 'phi2phi1': 48}\nOK: Thm 3.5 toy (tau=1) properties W,T,P1,P3,C,P4 hold; mis-ordered variants are rejected.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "8d37208f1ac5c3c4de72e99cbaab0893f42bac450d18a94642edd08403fed52e",
+    "reviewer": "driver:claude-code",
+    "notes": "The local closure (b1 b2), the cocycle algebra and the transitivity/stabilizer calculations are right and match the source p.25-26; the toy check confirms this bookkeeping only for tau = 1. The key step, that the composite cocycle lies in phi_{G,Y,tau1tau2}, cites \"uniqueness + kappa additivity\" but never checks the archimedean local condition and does not justify kappa on twisted products. Associativity is asserted without proof or the needed Y-compatibility. There are minor action-convention slips. No false claim found, but the proof is incomplete.\nGaps: (a) Class identification [phi1 phi2] = phi_{G,Y,tau1tau2} is only asserted. It needs the non-abelian twisting identity kappa_G(phi1 phi2) = kappa_{phi2 G}(phi1) + kappa_G(phi2), which is not cited; the upstream COC is only a numerical check of the kappa-formula. The bridge lambda(^{tau2,phi2}Y) = tau2 lambda(Y) with the re-choice rho1 = tau2 rho is unstated. (b) The archimedean condition res_{C/R} loc[phi1 phi2] = lambda-hat_G(Y - tau1tau2[Y]) is never verified, but uniqueness needs both kappa and loc_infty; it rests on the falsified basic-compactifying-classes. (c) Associativity is claimed but not proved, and is ill-typed without the omitted identity ^{tau2,phi2}(^{tau3,phi3}Y) = ^{tau2tau3,phi2phi3}Y (stated in the source p.26, missing from the card). (d) Missing checks: the twisted product is algebraic and basic on the gerb kernel; _{phi1phi2}G = _{phi1}(_{phi2}G); the action preserves Conj; b^{-1}delta b lies in G(A^infty). (e) In (1), \"twisted local action\" should be the untwisted action; G(A_E^infty)^Gal = G(A^infty) is used silently; the stabilizer step silently uses that phi|_D is central. (f) Acceptability of E for phi2 G is never addressed.\nUnused hypotheses: basic (used only implicitly in the stabilizer and closure steps); E acceptable, including for the inner form phi2 G (never invoked); (phi2 G, ^{tau2,phi2}Y) being a Shimura datum (implicit, upstream Untested)",
+    "recorded_at": "2026-12-08T01:23:23.154018Z"
+  },
+  "human_signoff": null
+}

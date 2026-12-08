@@ -31,10 +31,14 @@ atomic, Merkle-tracked claim cards with refactored notation and machine-checked 
      EOF
      ```
    - Once visually checked against the rendered PNGs, mark it verified: `autocrank source verify-excerpt <slug> <excerpt-slug>`.
-4. **Split into atomic, prose-titled claim cards:**
-   - Create one card per logical lemma or sub-step: `autocrank new-claim <thread> "<clean prose title>"`.
-   - Keep titles readable in plain prose (no raw ASCII TeX clutter in titles); put exact formulas in `## Statement` and `## Proof`.
-   - Wire dependencies, excerpts, and conventions using `autocrank link <thread> <claim> --dep ... --source <slug>#<excerpt> --conv ...`.
+4. **Split into atomic, prose-titled cards:**
+   - Create one card per logical definition, lemma, or worked example:
+     - `autocrank new-card <thread> "<clean prose title>" --kind definition` for multi-paragraph setups/constructions
+     - `autocrank new-card <thread> "<clean prose title>"` (default `claim`) for theorems/lemmas
+     - `autocrank new-card <thread> "<clean prose title>" --kind example` for worked computations/toy models
+   - Keep titles readable in plain prose (no raw ASCII TeX clutter in titles); put exact formulas in `## Statement` / `## Definition` / `## Example` and `## Proof`.
+   - Wire local or cross-thread dependencies (`other-thread/card`), excerpts, and conventions using `autocrank link <thread> <card> --dep ... --source <slug>#<excerpt> --conv ...`.
+   - Lock fixed theorem statements against silent drift with `autocrank lock-statement <thread> <card>`.
 5. **Bind computational falsification and/or formal Lean 4 checks:**
    - Write a fast Python script under `threads/<thread>/checks/` (`kind = "falsification"`) that tests the exact formula on
      non-trivial finite/non-abelian cases and explicitly checks any suspected paper typo.

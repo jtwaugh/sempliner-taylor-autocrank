@@ -1,0 +1,99 @@
+[symbols.acceptable]
+symbol = "$E$ acceptable"
+definition = "E/Q finite Galois, splits G, totally imaginary, and B(Q,G)_{{infty},basic} lies in the image of H^1_alg(E_3(E/Q),G(E))_basic (§2.5); for (G,psi,C) additional conditions (§4.1 p.50)."
+source_notation = "shim2 §2.5 p.25, §4.1 p.50"
+
+[symbols.basic_cochar]
+symbol = '$\mu$ basic; $\boldsymbol\nu_Y=\mu\,{}^{c}\mu$'
+definition = "mu in X_*(G)(C), G/R reductive, is basic if mu * (c mu) factors through Z(G); nu_Y := mu (c mu) in X_*(Z(G)) for any mu in a basic G(R)-class Y."
+source_notation = "shim2 §2.4 p.22; written mu^c mu"
+
+[symbols.compactifying]
+symbol = '$\mu$ compactifying'
+definition = "mu basic and ad mu(-1) in G^ad(R) is a Cartan involution, i.e. the fixed points of conj_{mu(-1)} o c on G^ad(C) form a compact group. Equivalent (Lie-algebra test used in checks): Killing form B(X, Ad mu(-1) X) negative definite on Lie G^ad(R)."
+source_notation = "shim2 §1.2 p.4, §2.4 p.22"
+
+[symbols.conj_data]
+symbol = '$\mathrm{Conj}_{E,\mathfrak a}(G,Y)\ni(\tau,\phi,b)$'
+definition = "Conjugation data: tau in Aut(C), phi in phi_{G,Y,tau} a cocycle, b in G(A_E^infty) with res^infty loc_a phi = ^b 1. conj_b: G x A^infty -> phi G x A^infty."
+source_notation = "shim2 §2.5 p.25"
+
+[symbols.gtilde]
+symbol = '$\widetilde G_{E,\psi}(\mathbb A),\ \widetilde G_{E,\psi}(\mathbb A^\infty)$'
+definition = "Group of pairs (zeta,g), zeta in Z^1(Gal(E/Q),Z(G)(E)), g in G(A_E), with (loc_a zeta)(^g psi) = psi, componentwise product; A^infty version = quotient by closure of Z(G)(Q) psi G(R). Not the points of an algebraic group."
+source_notation = "shim2 §1.4 p.7-8, §4.1 p.52"
+
+[symbols.h_mu]
+symbol = '$h_\mu,\ \mu_h$'
+definition = "h_mu: S=Res_{C/R}G_m -> G_R is the descent of (mu, c-mu): G_m^2 -> G_C, using S_C = G_m^2 with z(x)w -> (zw, zbar w); on R-points h_mu(z) = mu(z) (c mu)(zbar). Conversely h_C = (mu_h, c mu_h)."
+source_notation = "shim2 §3.1 p.31-32"
+
+[symbols.kottwitz_kappa]
+symbol = '$\kappa$'
+definition = "Kottwitz map H^1_alg(E_3(E/Q),G(E))_basic -> (Lambda_G (x) Z[V_E]^0)_{Gal(E/Q)} (coinvariants); local/adelic versions; kappa-bar = sum-of-coefficients composite into Lambda_{G,Gal(E/Q)}. Imported from [ST]/Kottwitz [K2]."
+source_notation = "shim2 §1.1 p.3-4, §2.3 p.20; ST = kott5"
+
+[symbols.label]
+symbol = '$(\phi,b)\in\mathrm{Label}_{\mathfrak a}(G,\psi,C)$'
+definition = "phi in Z^1_alg(E_3(E/Q)_a,G(E))_basic with loc[phi] = lambda-hat_{res psi G}(Y(C)^{-1})[psi], and b in G(A_E^infty) with res^infty loc_a phi = ^b res^infty psi. Gives the Deligne datum (phi G, Y(C)_{phi G}); action (gamma,(zeta,g))(phi,b) = (^gamma phi zeta, gamma b (g^infty)^{-1})."
+source_notation = "shim2 §4.2 p.53-54"
+
+[symbols.lambda_g]
+symbol = '$\lambda_G(Y)\in\Lambda_G$'
+definition = "Image of any mu in Y in the algebraic fundamental group Lambda_G = X_*(T)/X_*(T^sc) (Borovoi), which carries a canonical Galois action."
+source_notation = "shim2 §2.2 p.12"
+
+[symbols.lambda_hat]
+symbol = '$\widehat\lambda_G(\mu)=(\mu{}^c\mu,\ \mu(-1))$'
+definition = "For basic mu: the algebraic 1-cocycle of W_{C/R} = <C^x, j : j^2=-1, jzj^{-1}=cz> sending z to (mu c-mu)(z) and j to mu(-1); a cocycle is a pair (nu,J) with J (cJ) = nu(-1). Bold lambda-hat_G(Y) is its class in H^1_alg(W_{C/R},G(C))_basic; kappa(lambda-hat_G(mu)) = lambda_G(mu)."
+source_notation = 'shim2 §1.2 p.4, §2.4 p.23; bold \hat\lambda_G(Y)'
+
+[symbols.lambda_hat_diff]
+symbol = '$\widehat{\boldsymbol\lambda}_G(Y-{}^{\tau}[Y]_G)$'
+definition = "Class in H^1_alg(W_{C/R},G) := lambda-hat_{phi G}(Y(tau[Y]_{phi G})^{-1}) [phi] for phi in lambda-hat_G(Y); built from the unique basic class Y(C) in a G-conjugacy class C of a group compact mod centre (Lemma 2.2)."
+source_notation = "shim2 §1.2 p.5, §2.4 p.24 (bold lambda-hat_G(Y - C))"
+
+[symbols.phi_conj]
+symbol = '$\Phi_{E,\mathfrak a^+}(\tau,\phi,b)$'
+definition = "Isomorphism tau Sh(G,Y)_U -> Sh(phi G, tau,phi Y)_{bUb^{-1}} of Thm 3.5; Phi(tau,mu,alpha) denotes the Milne/Langlands conjugation map (Thm 3.2/3.4) attached to an E-special mu and alpha in S-tilde_{E,C}(E) over tau."
+source_notation = "shim2 Thm 3.5 p.45; intro p.6 writes Phi_{a+}(tau,phi,b)"
+
+[symbols.phi_gytau]
+symbol = '$\boldsymbol\phi_{G,Y,\tau}$'
+definition = "Unique class in H^1_alg(E_3(E/Q),G(E))_basic (E acceptable) with kappa = rho^{-1}lambda_G(Y) (x) (v(rho) - v(tau o rho)) for any rho: E -> C, and res_{C/R} loc = lambda-hat_G(Y - tau[Y]_G). Bold = class; phi in bold-phi = cocycle."
+source_notation = "shim2 §1.2 p.5, §2.5 p.25"
+
+[symbols.rational_sh]
+symbol = '$\mathrm{Sh}(G,\psi,C,U)$'
+definition = "Rational Shimura variety: over C, disjoint union over Label/~ of Deligne varieties Sh(phi G, Y(C)_{phi G})_{bUb^{-1}}; descends to L via Phi(tau)."
+source_notation = "shim2 Thm 4.3 p.57, §4.4 p.59-60"
+
+[symbols.rsd]
+symbol = '$(G,\psi,C,U)\in\mathrm{RSD}(E,\mathfrak a;L)$'
+definition = "Rational Shimura datum over L: G/Q reductive; psi in Z^1_alg(E^loc(E/Q)_a, G(A_E))_basic with res_{C/R}psi G^ad(R) compact; C an L-rational G-conjugacy class of minuscule cocharacters with kappa-bar(psi) = lambda(C) in Lambda_{G,Gal(E/Q)}; U open compact in psi G(A^infty)."
+source_notation = "shim2 §1.4 p.7, §4.1 p.51"
+
+[symbols.rsd_morphism]
+symbol = '$(\phi,g,f)$, $\mathrm{Sh}(\phi,g,f)$'
+definition = "Morphism of rational Shimura data: phi in Z^1_alg(E_3(E/Q)_a,G2(E))_basic, g in G2(A_E), f: G1 -> phi G2 over Q with f o psi1 = (^{g^{-1}}psi2) loc_a phi^{-1}, f(C1) in C2, conj_g f(U1) in U2. Composite (phi2,g2,f2) o (phi1,g1,f1) = (f2(phi1) phi2, g2 f2(g1), f2 o f1)."
+source_notation = "shim2 §4.1 p.51; intro p.8 (with a misprinted index)"
+
+[symbols.sh_gf]
+symbol = '$\mathrm{Sh}(g,f)$'
+definition = "Deligne functoriality: for f:(G1,Y1)->(G2,Y2), g in G2(A^infty) with g f(U1) g^{-1} in U2, the map [(h,x)] -> [(f(h) g^{-1}, f(x))]; Sh(g3,f2) o Sh(g2,f1) = Sh(g3 f2(g2), f2 o f1)."
+source_notation = "shim2 §3.3 p.38"
+
+[symbols.shimura_datum]
+symbol = "$(G,Y)$"
+definition = "Deligne Shimura datum in cocharacter form: G/Q connected reductive, Y a compactifying G(R)-conjugacy class of minuscule cocharacters mu: G_m -> G_C. NCF condition (no Q-simple adjoint factor on which mu is trivial) is NOT imposed."
+source_notation = "shim2 §3.1 p.31; equivalent to Deligne (G,X), X a G(R)-class of h: S -> G_R"
+
+[symbols.twisted_product]
+symbol = '$\psi\phi,\ {}^{g}\phi$'
+definition = "Twisted product: for phi a cocycle in G and psi a cocycle in phi G (Galois acting by sigma*g = ad phi(sigma)(sigma g)), (psi phi)(sigma) = psi(sigma) phi(sigma) is a cocycle in G. Coboundary action ^g phi(sigma) = g phi(sigma) sigma(g)^{-1}. phi^{-1} := sigma -> phi(sigma)^{-1}, a cocycle in phi G."
+source_notation = "shim2 §2.3 p.18-19 (no special symbol)"
+
+[symbols.twisted_y]
+symbol = '${}^{\tau,\phi}Y$'
+definition = "For phi in phi_{G,Y,tau}: the compactifying ({}^phi G)(R)-class Y(tau[Y]_G)_{phi G} in the inner form phi G; (phi G, tau,phi Y) is again a Shimura datum, written ^{(tau,phi,b)}(G,Y)."
+source_notation = "shim2 §1.2 p.5 (tau,psi Y), §2.5 p.25"

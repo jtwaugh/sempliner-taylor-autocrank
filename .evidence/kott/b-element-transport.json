@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "b_transport": {
+      "check_id": "b_transport",
+      "kind": "falsification",
+      "claim_hash": "0e86ec8355b7cc787cca6698a9d2edafca901d7b677004fe983e9500e00614c1",
+      "file_hash": "9dbb7693501e3a3c563367f2f65d8a7e2759412e765796f5de4362548ea6e54d",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 88,
+      "ran_at": "2026-12-08T01:09:11.813452Z",
+      "stdout_tail": "S3, Dv=<(01)>: |G|=6 |Dv|=2 places=3; nonzero corrections seen 4/6; wrong Galois-action convention detected: True\nS3, Dv=1: |G|=6 |Dv|=1 places=6; nonzero corrections seen 5/6; wrong Galois-action convention detected: True\nD4, Dv=<r>: |G|=8 |Dv|=4 places=2; nonzero corrections seen 5/6; wrong Galois-action convention detected: False\nD4, Dv=<s>: |G|=8 |Dv|=2 places=4; nonzero corrections seen 4/6; wrong Galois-action convention detected: True\nC4, Dv=1: |G|=4 |Dv|=1 places=4; nonzero corrections seen 5/6; wrong Galois-action convention detected: True\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "0e86ec8355b7cc787cca6698a9d2edafca901d7b677004fe983e9500e00614c1",
+    "reviewer": "driver:claude-code",
+    "notes": "The algebra is correct: t-term combination, reindexing by rho*eta using (^eta t)_w = eta(t_{eta^{-1}w}) and w(rho eta) = eta^{-1}w(rho), the tau-reindexing to the second form, and the sign/inversion in Cor. 8.11 all check out and match kott5 8.10(4)/8.11; the bound check confirms them in finite models. The one load-bearing input, the transport rule for g_{a+,v,rho}(tau) under t, is unsupported and untested. Nit: tilde-eta^{-1}(rho^{-1}mu)(...) must be read as Galois action on the element of T(A_D), not on the cocharacter alone, for the reindexing step to hold; state this in the bbar convention.\nGaps: (a) Part (1) asserts g_{^t a+,v,rho}(tau) = g_{a+,v,rho}(tau) t_{w(rho)}/t_{w(tau rho)} with no proof and no citation; it comes from kott5 Lemma 8.8 / the definition of ^t[Gamma_rho], neither of which is a dependency or excerpt, and the claim's Notes admit it is unchecked; the whole t-term computation depends on it. (b) Existence of t in (2) needs transitivity on H(E/F)_D (h-torsor-stabilizer) and membership of inf_{D/E} a+_E and eta_{D/E,*} a+_D in H(E/F)^+_D; neither is cited or checked in the proof. (c) The identification of the E-level and D-level quotient groups T(A_E)/..., T(A_D)/... in which bbar_{a_E} and bbar_{a_D} live is left implicit, through b-element-properties(5), which is itself in referee-gap status.",
+    "recorded_at": "2026-12-08T01:16:56.246294Z"
+  },
+  "human_signoff": null
+}

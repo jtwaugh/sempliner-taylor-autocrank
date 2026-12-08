@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "torsor_model": {
+      "check_id": "torsor_model",
+      "kind": "falsification",
+      "claim_hash": "e9fef14c1d4169c9a08131d9674b32d56164ef085f688c4998c32c40d32ee9c3",
+      "file_hash": "d8d245987a9940570e29a1545f2d2601e125720c33710aafd0caad8c49e958a1",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 29208,
+      "ran_at": "2026-12-08T01:08:40.395986Z",
+      "stdout_tail": "C2, p=3, M=F_p[C2]^2, Gl=diag, L=first: transitive=True |Stab|=81 =|Gl+L+M^G| True #gamma=1\nC2, p=3, M=F_p[C2]^2, Gl=diag, L=first: printed variant 'c in E^glob' contradicted at least once: True\nC2, p=3, Gl = L (Lemma 6.4 fails): transitive=True |Stab|=27 =|Gl+L+M^G| True #gamma=3\nC2, p=3, M=F_p[C2]^3 (H has several points): transitive=True |Stab|=243 =|Gl+L+M^G| True #gamma=1\nC2, p=5, M=F_p[C2]^2, Gl=diag, L=first: transitive=True |Stab|=625 =|Gl+L+M^G| True #gamma=1\nC2, p=5, M=F_p[C2]^2, Gl=diag, L=first: printed variant 'c in E^glob' contradicted at least once: True\nC2, p=5, Gl = L (Lemma 6.4 fails): transitive=True |Stab|=125 =|Gl+L+M^G| True #gamma=5\nC2, p=2 trivial modules (H^1(M) not absorbed): transitive=False |Stab|=8 =|Gl+L+M^G| True #gamma=1\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "e9fef14c1d4169c9a08131d9674b32d56164ef085f688c4998c32c40d32ee9c3",
+    "reviewer": "driver:claude-code",
+    "notes": "All three parts are logically sound modulo upstream taints. Transitivity: twisting is multiplicative, so the discrepancy is a 1-cocycle in Z^1(Gal, T_{2,E}(A_D)) = B^1. Stabilizer: d(gamma^g) = d(gamma^l) = 1 gives ^a1, ^b1, and ^{ta/b}1 = 1 gives t = bc/a. Uniqueness: Lemma 6.4(2) with (s, t) = (b, a^{-1}) is applied correctly. The remaining issues are an unstated coefficient convention, an unjustified Galois-invariants identification, and the S-subscripted upstream H^1 vanishing not literally covering E^loc,0_D. torsor_model.py faithfully models the statement on C2 with free F_p[C2]-modules and includes negative controls, but checks only the T-projection of the stabilizer and samples uniqueness once per model.\nGaps: (a) Statement never fixes the coefficients of the classes [alpha^glob_{E/F,D}], [alpha^loc_{E/F,D}]; step (1) needs them to be classes in H^2 with coefficients E^glob,0_D and E^loc,0_D respectively (not T_{2,E}(A_D)) so that gamma^g, gamma^l exist in C^1 of those subgroups. (b) Part (2) uses T_{2,E}(A_D)^{Gal(D/F)} = T_{2,E}(A_F) without justification (Galois descent, torus split by E ⊂ D), and the 'in particular' clause silently uses that the B- and T-actions commute and that Stab_T(frak a) is the projection of Stab_{BxT}(alpha). (c) Citation mismatch: part (2) needs H^1(Gal(D/F), E^loc(E/F)^0_D) = 0 (full product over V_E), but upstream t2-t3-h1-vanishing(4) states it only for E^loc,0_{D,S} = prod_{w in V_{E,S}} D_w^x; the specialization S = all places is not justified (true via Shapiro + local Hilbert 90, but not covered by the cited statement as written). Source-excerpt typos (extra C^1(Gal(D/E),...) factor, swapped tuple order, gamma^loc valued in 'E(E/F)^loc_D', 'T_{2,E}(A_E)_D') are silently corrected without recording errata.",
+    "recorded_at": "2026-12-08T01:21:42.197790Z"
+  },
+  "human_signoff": null
+}

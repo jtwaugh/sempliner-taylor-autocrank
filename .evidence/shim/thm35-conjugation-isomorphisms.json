@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "thm35_toy": {
+      "check_id": "thm35_toy",
+      "kind": "falsification",
+      "claim_hash": "adbebbada68debef0304c10ceb325bdae690dc19dd7a225c67892a37eba6219a",
+      "file_hash": "5d661187f5a1ab868ce9809a5240d6b65b8264a0515199e813a4e745856bfd3d",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 6244,
+      "ran_at": "2026-12-08T01:15:04.321946Z",
+      "stdout_tail": "|G(Q)| = 8  |G(A)| = 384\nConj_1 size 2304 = |G(E)||G(A)|/|Stab| = 2304\nP4 instances tested: 192  negative-control failures detected: {'b2b1': 192, 'phi2phi1': 48}\nOK: Thm 3.5 toy (tau=1) properties W,T,P1,P3,C,P4 hold; mis-ordered variants are rejected.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
+  "referee": null,
+  "human_signoff": null
+}

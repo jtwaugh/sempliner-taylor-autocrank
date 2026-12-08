@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "b1c58808448fb942bc0645a3bf0cc3c8348e5d2a464fd235c538efeb0e840d37",
+    "reviewer": "driver:claude-code",
+    "notes": "The proof outline matches kott5 Lemma 7.3 and the card correctly fixes the source typo \"res^∞ loc φ = κ res^∞ ψ\". However, both halves rest on uncited or unproved comparisons between the paper's κ, B and loc and Kottwitz's local and global theory (Prop. 15.1, finite-place injectivity of κ_v), on an unproved twisting/inner-form argument, and on missing hypotheses on G. Surjectivity and finite fibres are plausible but not established from the stated dependencies.\nGaps: (a) Kottwitz Prop. 15.1 [K] is cited with no excerpt and its hypotheses are unchecked; applying it needs an unproved comparison identifying the paper's B(F,G)_basic, κ and res_∞∘loc with Kottwitz's, including sign/normalization (conventions say κ̄ is not Kottwitz's). (b) The step from global κ to local κ_v (needed to use Kottwitz's finite-place injectivity) requires that the v-component of κ equals Kottwitz κ_v∘res_v; no upstream card proves this, since local-global-restriction only identifies res∘loc with Kottwitz's localization map. (c) Concluding loc φ = ψ from equality at every place needs local-global-restriction (Untested, fixed level) to be compatible with the inf_{D/E,t}/z_t transition maps in the colimit. (d) Finite fibres: the twisting bijection B(F,G)_basic ≅ B(F,^φG)_basic and its compatibility with loc are unjustified; triviality of ν_{φ'φ^{-1}} (centrality, T2→T3 surjective) is unstated; going from finite-level ker^1(Gal(D/F),·) to ker^1(Gal(F̄/F),·) is not argued; finiteness of ker^1 (Borel–Serre) is uncited. (e) Every load-bearing upstream (kottwitz-kappa-properties, kernel-of-loc-is-ker1, local-global-restriction) is a referee gap or Untested.\nUnused hypotheses: none stated. The Statement omits hypotheses the proof uses: G connected reductive, F a number field, E totally complex and splitting a maximal torus of G (with E enlarged in the colimit).",
+    "recorded_at": "2026-12-08T01:27:24.715954Z"
+  },
+  "human_signoff": null
+}
