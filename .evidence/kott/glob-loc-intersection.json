@@ -2,10 +2,10 @@
   "checks": {},
   "referee": {
     "verdict": "GAP",
-    "claim_hash": "87db6097ad2be13da09c49804b784df652a57de69ea101b884282883134a62b0",
-    "reviewer": "driver:claude-code",
-    "notes": "The statement is faithful to kott5 Lemma 6.4 and true. Part (1) is correct, with the last step skipped. Part (2) is correct in outline but uses Hilbert 90 without saying so, leaves the Galois-stability of the local kernel implicit, and misindexes the components in the key identity. No checks are attached. Downgrade to GAP; repair by stating the stability facts and either citing Hilbert 90 or replacing the detour with the direct argument via (1).\nGaps: (a) Part (2) asserts \"bar t in (A_D^x/D^x)^Gal, i.e. bar t in A_F^x/F^x\" and lifts to t_0 in A_F^x without justification; this needs surjectivity A_F^x -> C_D^{Gal(D/F)}, i.e. Hilbert 90 H^1(Gal(D/F),D^x)=0, which is neither cited nor proved. (b) Galois-stability of E^loc(E/F)^0_D (sigma(D_{sigma^{-1}w}) = D_w), needed to get \"sigma t_{sigma^{-1}w} ≡ t_w mod D_w^x\", is used but never stated. (c) Component-index slip: \"^sigma(t'_w)/(t'_w) = (s_w)/^sigma(s_w)\" should read sigma(t'_{sigma^{-1}w})/t'_w = s_w/sigma(s_{sigma^{-1}w}) under the convention sigma((x_w)) = (sigma x_{sigma^{-1}w}). (d) Part (1)'s \"hence\" skips the final step x_w in D^x ∩ D_w^x = {1}, and never defines D_w = D ⊗_E E_w. Note: once E^glob,0 and E^loc,0 are shown Galois-stable, (2) follows in one line from (1), since ^sigma t/t = s/^sigma s lies in their trivial intersection; the gaps are in the write-up, not the result.",
-    "recorded_at": "2026-12-08T06:44:32.837376Z"
+    "claim_hash": "608de0f9e36b536772fd899b0984e655f660cb2f380be9dbca0837153fa37e41",
+    "reviewer": "claude-opus-5-5 blind subagent",
+    "notes": "The core logic is sound: disjoint supports plus D^×∩(finite-support subgroup)=1 gives (1), and Galois-stability of both subgroups with σ(t)/t=s/σ(s) gives (2) without Hilbert 90. The one substantive defect is the misstated model of T_{2,E}(A_D) (restricted product of D_w^× instead of ∏_w A_D^×), which contradicts convention t2 and would make the statement false if read literally. No checks were present to audit.\nGaps: The Conventions paragraph misdefines the ambient group: it says T_{2,E}(A_D) is the restricted product ∏'_w D_w^× with π_w(x)=x_w ∈ D_w^×. By convention t2 (character group Z[V_E]), T_{2,E}(A_D)=∏_{w∈V_E} A_D^× with π_w(x) ∈ A_D^×. Under the stated model, E^loc,0=∏_w D_w^× is the whole group and part (1) would force E^glob,0={1}, which is false (diagonal D^× is in E^glob,0). The later steps implicitly use the correct model, so the argument survives once this is fixed, but as written the setting is wrong and inconsistent with the proof's own use. Minor: Lemma A's justification \"d_v=1 means v(d-1)>0\" is a non sequitur; D→D_v is injective, so the conclusion is immediate.",
+    "recorded_at": "2026-12-08T06:55:58.662950Z"
   },
   "human_signoff": null
 }

@@ -3,13 +3,13 @@
     "serre_torus": {
       "check_id": "serre_torus",
       "kind": "falsification",
-      "claim_hash": "ce07c2a5bc66b88c07e85d7a6dba2bf8c9e652b83888c411d39dd01eebf8c6db",
-      "file_hash": "9e250db49fcfcd6c3f83249f7b78dc8f0c1a8f70f407d9732f2a866e06e60b9b",
+      "claim_hash": "4e654cf19ac5b511501fb837a51164820a28ccc786c8a44b3e1a2c03c48b6531",
+      "file_hash": "7b8ee9dcc4409ad809f54c9823b50b5d84d0c14342908b9d1323ec45a7dacc03",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 50,
-      "ran_at": "2026-12-08T06:44:32.801040Z",
-      "stdout_tail": "imag. quadratic: |G|=2 rank X^*(S_E)=2 [E0:Q]=2 c central mod N: True N_E/E0 iso: True\nQ(2^(1/3), zeta3): S3, c transposition (E0 = Q(sqrt-3)): |G|=6 rank X^*(S_E)=2 [E0:Q]=2 c central mod N: True N_E/E0 iso: True\ncyclic quartic CM: C4, c = r^2: |G|=4 rank X^*(S_E)=3 [E0:Q]=4 c central mod N: True N_E/E0 iso: True\nQ(2^(1/4), i): D4, c reflection (E0 = Q(zeta8), CM quartic): |G|=8 rank X^*(S_E)=3 [E0:Q]=4 c central mod N: True N_E/E0 iso: True\nD4 CM octic: c = r^2 central: |G|=8 rank X^*(S_E)=5 [E0:Q]=8 c central mod N: True N_E/E0 iso: True\ntotally real: c = 1: |G|=6 rank X^*(S_E)=1 [E0:Q]=6 c central mod N: True N_E/E0 iso: True\nRESULT: PASS\n",
+      "duration_ms": 67,
+      "ran_at": "2026-12-08T06:57:50.897052Z",
+      "stdout_tail": "imag. quadratic: |G|=2 rank X^*(S_E)=2 |G/N|=2 c central mod N=True, CM/TR subgroups=2, E0 CM-or-TR=True, sign-control discriminates=False\nQ(2^(1/3), zeta3): S3, c transposition (E0 = Q(sqrt-3)): |G|=6 rank X^*(S_E)=2 |G/N|=2 c central mod N=True, CM/TR subgroups=2, E0 CM-or-TR=True, sign-control discriminates=False\ncyclic quartic CM: C4, c = r^2: |G|=4 rank X^*(S_E)=3 |G/N|=4 c central mod N=True, CM/TR subgroups=3, E0 CM-or-TR=True, sign-control discriminates=True\nQ(2^(1/4), i): D4, c reflection (E0 = Q(i,sqrt2)): |G|=8 rank X^*(S_E)=3 |G/N|=4 c central mod N=True, CM/TR subgroups=5, E0 CM-or-TR=True, sign-control discriminates=False\nD4 CM octic: c = r^2 central: |G|=8 rank X^*(S_E)=5 |G/N|=8 c central mod N=True, CM/TR subgroups=10, E0 CM-or-TR=True, sign-control discriminates=True\ntotally real: c = 1: |G|=6 rank X^*(S_E)=1 |G/N|=6 c central mod N=True, CM/TR subgroups=6, E0 CM-or-TR=True, sign-control discriminates=False\nRESULT: PASS\n",
       "stderr_tail": "",
       "lean_axioms": null,
       "lean_signature": null
@@ -17,12 +17,12 @@
   },
   "referee": {
     "verdict": "GAP",
-    "claim_hash": "ce07c2a5bc66b88c07e85d7a6dba2bf8c9e652b83888c411d39dd01eebf8c6db",
-    "reviewer": "driver:claude-code",
-    "notes": "All three claims are true and the core calculations check out: translation-invariance of the conjugate-stable condition, the contravariant composition law, the pairing <[tau]mu^can,chi> = phi(tau^{-1}), wt as an instance of the condition with c' = tau^{-1} c tau, and N-invariance via phi(c'c''y) = phi(y). The proof leaves wt undefined, never computes the norm map on characters, and does not prove maximality of E0. One check in the script is tautological.\nGaps: (a) wt is used in Statement (2) but never defined; the proof silently assumes <wt,(phi,w)> = w (source p.100: X^*(wt)(phi,w)=w). (b) Part (3) never states X^*(N_{E/E0})(phi0,w) = (phi0∘pr, w), nor checks that pulled-back functions satisfy the S_{E0} condition with the image of c, that the pullback is injective, or that N is normal so E0/Q is Galois and N_{E/E0} is defined; \"which is the condition defining X^*(S_{E0})\" is asserted without proof. (c) The identification \"maximal CM (or totally real) subfield = fixed field of N\" is proved in one direction only (c central mod N => CM or totally real); maximality (any CM/TR subfield E^H has N ⊆ H) is not argued. (d) Check script: the sigma mu^can = [sigma^{-1}] mu^can test (lines 78-82) compares v[s] with v[s] and so tests nothing; part (4) checks only rational rank and N-invariance, not the integral lattice map induced by the norm.",
-    "recorded_at": "2026-12-08T06:44:32.892168Z",
+    "claim_hash": "4e654cf19ac5b511501fb837a51164820a28ccc786c8a44b3e1a2c03c48b6531",
+    "reviewer": "claude-opus-5-5 blind subagent",
+    "notes": "Parts (1) and (2), the normality and centrality of N, Lemma T, the CM/totally-real classification and maximality of E0=F^N, and the integral bijectivity and Galois-equivariance of the pullback on character lattices are all correct; I checked every index and sign convention. The check script is non-trivial, using non-abelian S3 and D4 among other groups, and exercises the stated formulas. The only deficiency is that the norm map in statement (3) is replaced by an ad hoc definition, with no argument tying it to the field norm.\nGaps: (3) proves the isomorphism for a map N_{E/E0} that the proof itself defines as the pullback (phi0,w) -> (phi0∘pr, w). It never shows that this map is the norm map S_E -> S_{E0} induced by Res_{E/Q}G_m -> Res_{E0/Q}G_m, and never identifies X^*(S_E) with a sublattice of Z[G] so that this could be checked. The identification is routine but missing. Minor: the wt convention and the norm are cited to §9.1 p.99-100, which no verified excerpt covers.",
+    "recorded_at": "2026-12-08T06:59:28.856189Z",
     "check_file_hashes": {
-      "serre_torus": "9e250db49fcfcd6c3f83249f7b78dc8f0c1a8f70f407d9732f2a866e06e60b9b"
+      "serre_torus": "7b8ee9dcc4409ad809f54c9823b50b5d84d0c14342908b9d1323ec45a7dacc03"
     }
   },
   "human_signoff": null

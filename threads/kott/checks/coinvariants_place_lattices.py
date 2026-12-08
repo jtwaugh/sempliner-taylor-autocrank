@@ -7,11 +7,15 @@ Compute with integer Smith normal form:
   (Z[V_D])_H              -- should be free of rank |V_E|           (first assertion)
   (Z[V_D]_0)_H            -- paper: = Z[V_E]_0 (free, rank |V_E|-1)  (second assertion)
 and compare the torsion of (Z[V_D]_0)_H with the obstruction predicted by the proof:
-  coker( (+)_u (H cap D_u)^ab -> H^ab ).
+  coker( (+)_u (H cap D_u)^ab -> H^ab ) =: K.
 For the real V_D (Chebotarev: every cyclic subgroup is a decomposition group) the obstruction
 vanishes; finite place sets missing decomposition groups must show nonzero torsion. A = Z throughout.
+Extension to A = Z/m (m = 2, 3, 4): right-exactness gives coker(f tensor A) = coker(f) tensor A, so the
+kernel of (Z[V_D]_0 tensor Z/m)_H -> Z[V_E]_0 tensor Z/m has order prod gcd(t_i, m) over the torsion
+invariants t_i. The expected value gcd(|K|, m) holds for the test cases, where K is cyclic (checked by
+hand: K = Z/3, Z/2, Z/4 in the negative cases, trivial in the positive cases).
 """
-import os, sys
+import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fincoh import *
 
@@ -95,6 +99,11 @@ def run(name, Gam, H, decomp, expect_iso):
     check(tors == pred, f"{name}: torsion {t0} matches predicted coker order {pred}")
     iso = (t0 == [])
     check(iso == expect_iso, f"{name}: iso={iso}, expected {expect_iso}")
+    for m in (2, 3, 4):
+        km = 1
+        for x in t0:
+            km *= math.gcd(x, m)
+        check(km == math.gcd(pred, m), f"{name}: kernel tensor Z/{m} has order {km}, expected gcd(|K|,{m})={math.gcd(pred, m)}")
     print(f"{name}: |V_D|={len(VD)} |V_E|={nE}  (Z[V_D]_0)_H = Z^{r0} + torsion {t0}  predicted |coker|={pred}  iso={iso}")
 
 S3 = gen_group([(1, 0, 2), (1, 2, 0)])

@@ -117,3 +117,14 @@ obstacle = "Not an error, an implicit input."
 revisit_when = ""
 claims = ["place-lattice-coinvariants"]
 updated_at = "2026-12-08T01:09:51.595583Z"
+
+[routes.source-typo-kott5-gal-de-w]
+title = "Source typo: Gal(D/E)_w should be Gal(D/F)_w in kott5 Lemma 6.1 (p.49)"
+status = "succeeded"
+summary = "kott5 p.49 writes H^1(Gal(D/E)_{w(v)}, A_D^x) and H^1(Gal(D/E)_{w(v)}, A_D^x/D^x) in Lemma 6.1 proof; the Shapiro stabiliser is Gal(D/F)_{w(v)}. Vanishing holds: H^1(Gal(D/F)_w, C_D)=0 by Tate (decomposition field K_v); p.50 also prints D^x_{u(w)} for D^x_{u(v)}."
+obstacle = "Printed typo in source; corrected in the card Proof, logged in Notes."
+revisit_when = ""
+claims = [
+    "t2-t3-h1-vanishing",
+]
+updated_at = "2026-12-08T06:55:50.742218Z"

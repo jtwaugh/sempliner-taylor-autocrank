@@ -1,0 +1,43 @@
+
+## ext  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=53,608 cache_read=110,779 output=8,555  weighted_units=115,330
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,632      68,369        0  28.8%
+  reasoning (thinking)                              0          0           0    6,136  26.8%
+  orientation/reading                               1     21,756      28,399       32  25.1%
+  writing notes/other files                         1         77           0    2,122   9.3%
+  (prior output re-ingested)                        0      8,149         120        0   8.9%
+  tool:SubagentHandback                             1          0           0      265   1.2%
+
+## glob  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=43,242 cache_read=104,052 output=5,037  weighted_units=84,446
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,571      69,464        0  39.3%
+  orientation/reading                               1     15,150      20,570       34  24.0%
+  reasoning (thinking)                              0          0           0    2,988  17.8%
+  writing notes/other files                         1         78           0    1,601   9.7%
+  (prior output re-ingested)                        0      4,449         126        0   6.6%
+  tool:SubagentHandback                             1          0           0      414   2.5%
+
+## place  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=45,602 cache_read=106,319 output=5,070  weighted_units=87,674
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,575      69,009        0  37.8%
+  orientation/reading                               1     17,407      23,292       35  26.6%
+  reasoning (thinking)                              0          0           0    2,867  16.5%
+  writing notes/other files                         1         80           0    1,803  10.5%
+  (prior output re-ingested)                        0      4,546         127        0   6.5%
+  tool:SubagentHandback                             1          0           0      364   2.1%
+
+## ALL AGENTS
+  system+prompt                                     0     70,778     206,842        0  34.6%
+  orientation/reading                               3     54,313      72,261      101  25.2%
+  reasoning (thinking)                              0          0           0   11,991  21.0%
+  writing notes/other files                         3        235           0    5,527   9.8%
+  (prior output re-ingested)                        0     17,144         373        0   7.5%
+  tool:SubagentHandback                             3          0           0    1,043   1.8%
+
+## per-agent totals
+  ext                          req=  3 in=   164,393 out=  8,555 units=  115,330  $ 0.461
+  glob                         req=  3 in=   147,300 out=  5,037 units=   84,446  $ 0.338
+  place                        req=  3 in=   151,927 out=  5,070 units=   87,674  $ 0.351
