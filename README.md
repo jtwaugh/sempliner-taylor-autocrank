@@ -59,3 +59,5 @@ approval. Claude Code skills live in `.claude/skills/`: `/autocrank-orient`,
 - `exp-sonnet`: a model comparison. It restores the pre-fix baseline for five `kott` gap cards,
   has Sonnet fix them, and has Opus referee the fixes blind. `experiments/` holds token-attribution
   reports and the script that produced them.
+- `exp-haiku`: the same pre-fix baseline for the five `kott` gap cards, reserved for a Haiku fix run
+  to compare with the Opus and Sonnet results. No Haiku work has been committed yet.
