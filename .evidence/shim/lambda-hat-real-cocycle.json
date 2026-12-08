@@ -3,13 +3,27 @@
     "full_cocycle": {
       "check_id": "full_cocycle",
       "kind": "falsification",
-      "claim_hash": "d06c4ba2cc4454120c59e1e3ec3a8de73748b17cb783176b4b4e5f340093254d",
-      "file_hash": "3ec45640096e3def578ce0cb30d514eec1ee4b697b514240f7e97e72005f0db7",
+      "claim_hash": "ffa1d28a69f9f29981cade5344033f386843f69054c5aa0dcaa04f124c93bae4",
+      "file_hash": "1afcd2cf46e9b734bb363680c216c944cbe88cda6e0a0c3907af538e663266eb",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 96,
-      "ran_at": "2026-12-08T07:15:08.279675Z",
-      "stdout_tail": "[GL2 elliptic]\n[PU(2,1)->U(2,1) diag(z,z,1)]\n[H^x diag(z,z^-1)]\n[U(3) diag(z,1,z^-1)]\n[GL2: plain product of two basic cocycles is not a cocycle]\n   K sigma(K) = [[(0.25-0j), -0j], [(-0-0j), (4+0j)]]\nOK: lambda-hat is a W_{C/R}-cocycle, G(R)-invariant; the plain-product difference class is not a cocycle.\n",
+      "duration_ms": 114,
+      "ran_at": "2026-12-08T07:32:19.420844Z",
+      "stdout_tail": "[GL2 elliptic]\n[GL4 elliptic (z,z,1,1)]\n[GSp4 Siegel (z,z,1,1)]\n[H^x (z,1)]\n[PU(2,1)->U(2,1) diag(z,z,1)]\n[H^x diag(z,z^-1)]\n[U(3) diag(z,1,z^-1)]\n[GL2: plain product of two basic cocycles is not a cocycle]\n   K sigma(K) = [[(0.25-0j), -0j], [(-0-0j), (4+0j)]]\n[twisted product in the inner form phi G]\nOK: lambda-hat is a W_{C/R}-cocycle (non-trivial nu on GL2, GL4, GSp4, H^x), G(R)-invariant; plain product is not a cocycle; twisted product is.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
+    "kappa_torus": {
+      "check_id": "kappa_torus",
+      "kind": "falsification",
+      "claim_hash": "ffa1d28a69f9f29981cade5344033f386843f69054c5aa0dcaa04f124c93bae4",
+      "file_hash": "5f8edb94420152266eba322daa1cb8b0dae7279f9e2af705e64e4755da9f51fa",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 451,
+      "ran_at": "2026-12-08T07:32:19.879201Z",
+      "stdout_tail": "[G_m]  C = [[1]]\n   classes of X_Gamma met in box: 5;  mu with [mu] != [-mu]: 4\n[U(1)]  C = [[-1]]\n   classes of X_Gamma met in box: 2;  mu with [mu] != [-mu]: 0\n[R_{C/R}G_m]  C = [[0, 1], [1, 0]]\n   classes of X_Gamma met in box: 9;  mu with [mu] != [-mu]: 20\n[U(1)^2]  C = [[-1, 0], [0, -1]]\n   classes of X_Gamma met in box: 4;  mu with [mu] != [-mu]: 0\n[R_{C/R}G_m x U(1)]  C = [[0, 1, 0], [1, 0, 0], [0, 0, -1]]\n   classes of X_Gamma met in box: 18;  mu with [mu] != [-mu]: 100\n[rank3 non-diagonal]  C = [[1, 0, 0], [1, -1, 0], [0, 0, -1]]\n   classes of X_Gamma met in box: 10;  mu with [mu] != [-mu]: 100\n[reduction to G]\nOK: torus-level kappa(lambda-hat(mu)) = [mu] (via literal cor_alpha0 and an exact class invariant), sign +, injective on X_Gamma; reduction to GL2/SU2 consistent.\n",
       "stderr_tail": "",
       "lean_axioms": null,
       "lean_signature": null
@@ -17,12 +31,12 @@
     "real_groups": {
       "check_id": "real_groups",
       "kind": "falsification",
-      "claim_hash": "d06c4ba2cc4454120c59e1e3ec3a8de73748b17cb783176b4b4e5f340093254d",
+      "claim_hash": "ffa1d28a69f9f29981cade5344033f386843f69054c5aa0dcaa04f124c93bae4",
       "file_hash": "2e067602adb3d95fff0d1bdd35a05fe16c51bb2a952f9e1204a0d27348cdcd98",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 167,
-      "ran_at": "2026-12-08T07:15:08.176342Z",
+      "duration_ms": 159,
+      "ran_at": "2026-12-08T07:32:19.298549Z",
       "stdout_tail": "m Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, -1, -2): [U(3) diag(1, -1, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, -1, -1): [U(3) diag(1, -1, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (1, 0, -2): [U(3) diag(1, 0, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 0, -1): [U(3) diag(1, 0, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 0, 0): [U(3) diag(1, 0, 0)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 1, -2): [U(3) diag(1, 1, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 1, -1): [U(3) diag(1, 1, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (1, 1, 0): [U(3) diag(1, 1, 0)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 1, 1): [U(3) diag(1, 1, 1)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, -2, -2): [U(3) diag(2, -2, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, -1, -2): [U(3) diag(2, -1, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, -1, -1): [U(3) diag(2, -1, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 0, -2): [U(3) diag(2, 0, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, 0, -1): [U(3) diag(2, 0, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 0, 0): [U(3) diag(2, 0, 0)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, 1, -2): [U(3) diag(2, 1, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 1, -1): [U(3) diag(2, 1, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 1, 0): [U(3) diag(2, 1, 0)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 1, 1): [U(3) diag(2, 1, 1)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 2, -2): [U(3) diag(2, 2, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, 2, -1): [U(3) diag(2, 2, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 2, 0): [U(3) diag(2, 2, 0)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, 2, 1): [U(3) diag(2, 2, 1)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 2, 2): [U(3) diag(2, 2, 2)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   non-central compactifying classes in U(3) with |weights|<=2: 9\nOK: all expected (non)properties confirmed; mu <-> h dictionary and lambda-hat cocycle condition hold.\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -30,13 +44,14 @@
     }
   },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "d06c4ba2cc4454120c59e1e3ec3a8de73748b17cb783176b4b4e5f340093254d",
+    "verdict": "PASS",
+    "claim_hash": "ffa1d28a69f9f29981cade5344033f386843f69054c5aa0dcaa04f124c93bae4",
     "reviewer": "driver:claude-code",
-    "notes": "The cocycle part is correct and complete: nu central, a homomorphism, real; J cJ = nu(-1); both W_{C/R} relations checked directly; G(R)-invariance via the excerpt's coboundary criterion. The Kottwitz-invariant clause is imported from the paper being verified, with no independent derivation or sign check, and the E^loc equivalence is unsupported. Numerical checks are sound but light (nontrivial nu only for GL2) and one docstring claim is unimplemented.\nGaps: (1) The Statement's clause kappa_R(lambda-hat_G(mu)) = lambda_G(mu) in Lambda_{G,Gal(C/R)} is supported only by citing the shim2 sentence under audit (circular for a decompilation whose goal is to verify load-bearing steps); no archimedean kappa is available in any excerpt, and the sign/normalization (±mu^natural) is unverified. Viable route: reduce to an R-torus via upstream basic-compactifying-classes (a), use functoriality plus kappa_T = cor^{-1}, and compute cor for T/R explicitly. This needs an archimedean analogue of the kott5 §2.2 properties. (2) The parenthetical \"equivalently of E^loc(C/R)\" in the Statement is never justified; only W_{C/R,alpha^0} is treated. (3) The full_cocycle docstring item (5) (twisted-product check) is not implemented in the code; nontrivial nu is exercised only for GL2.\nUnused hypotheses: The upstream dependency basic-compactifying-classes is never used in the Proof. Its part (a) (basic mu factors through a maximal R-torus) is exactly what the missing kappa reduction would need.",
-    "recorded_at": "2026-12-08T07:16:39.886714Z",
+    "notes": "Steps 1-2 (centrality of nu, reality sigma nu(z)=nu(zbar), W_{C/R} cocycle via G(C) x| Gamma homomorphism on generators/relations, pre-algebraicity) verified by hand. Step 4 coboundary J'=gJ sigma(g)^{-1} correct. Step 5: recomputed kott5 §4(E) cor_R literally with R={1,j}; it gives (nu, c-mu(-1)), cohomologous to lambda-hat via g=nu(i) (nu(i)nu(-i)^{-1}=nu(-1), mu(-1)^2=1); sign argument sound (nu is a class invariant on tori; nu=1 forces [mu]=[-mu]). Step 6 functoriality (A) hypotheses hold; upstream (a) is Refereed pass; SU(2) non-injectivity example correct. Draft kott5 excerpts §4(E) p.42, §5.2 p.46, §5.3 p.47 match the cached PDF text. kappa_torus class invariant (1-C)Re(a)-nu/2 is coboundary-invariant and complete mod (1-C)Z^n, so (3b)/(3c) are non-tautological. Nits: (i) p.73 of kott5 is about global/adelic cor and presupposes the local result, so the import of Kottwitz-cor = [cor_{alpha0}] effectively rests on kott5 p.46-47 (declared as imported); (ii) kappa_torus section (4) GL2 'Newton compatibility' asserts identities that are always true, so its docstring claim that it 'pins the sign' is overstated (the sign actually comes from (3c)); (iii) the Step 3 remark's attribution of E(C/R)=W_{C/R,alpha0} to kott5 p.47 is loose, but the remark is unused.",
+    "recorded_at": "2026-12-08T07:34:24.178031Z",
     "check_file_hashes": {
-      "full_cocycle": "3ec45640096e3def578ce0cb30d514eec1ee4b697b514240f7e97e72005f0db7",
+      "full_cocycle": "1afcd2cf46e9b734bb363680c216c944cbe88cda6e0a0c3907af538e663266eb",
+      "kappa_torus": "5f8edb94420152266eba322daa1cb8b0dae7279f9e2af705e64e4755da9f51fa",
       "real_groups": "2e067602adb3d95fff0d1bdd35a05fe16c51bb2a952f9e1204a0d27348cdcd98"
     }
   },

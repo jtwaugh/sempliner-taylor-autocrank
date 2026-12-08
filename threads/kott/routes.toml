@@ -91,6 +91,18 @@ revisit_when = ""
 claims = ["nakayama-map"]
 updated_at = "2026-12-08T06:05:47.546217Z"
 
+[routes.erratum-w-glob-in-other-groups]
+title = "Erratum: W_{E/F,D,a} wrongly grouped with the E^loc-built cocycle sets in the abct twist (p.17, p.70-72)"
+status = "succeeded"
+summary = "Printed (p.17/p.72, repeated on p.70-71): z_abct / inf_abct(phi) = ^{nu(b)} for E_3 and E^glob, ^{nu(c^-1)} for 'any of the other groups', which includes W_{E/F,D,a}. But W_{E/F,D,a} is the pushout of E^glob and i_gamma = i_{gamma^glob} on it (p.56), so the twist is ^{nu(b)}; e.g. t = c in E^loc, b = 1 acts as the identity on W_{E/F,D,a} while ^{nu(c^-1)} would be a nontrivial twist. Correct partition: glob-built {E_3, E^glob, W_{E/F,D}} get ^{nu(b)}; loc-built {E^loc, E^loc_S, E_2, W_{E_w/F_v,D}, W_{E_w/F_v,D_u}} get ^{nu(c^-1)}."
+obstacle = "Printed overstatement; Statement (3) of the zt card repeats it (proposed replacement in the card Notes, awaiting user approval)."
+revisit_when = ""
+claims = [
+    "zt-transport-and-loc-twist",
+    "inflation-comparison-maps",
+]
+updated_at = "2026-12-08T07:35:01.424562Z"
+
 [routes.erratum-z-definition]
 title = "Erratum: definition of Z(E/F)_D on p.53"
 status = "succeeded"

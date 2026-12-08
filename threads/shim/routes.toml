@@ -22,6 +22,15 @@ claims = [
 ]
 updated_at = "2026-12-08T01:17:47.299363Z"
 
+[routes.erratum-p51-rsd-composition-basic]
+title = "Erratum p.51: RSD composition need not preserve basic"
+status = "succeeded"
+summary = "shim2 p.51 (and p.8): composite phi-part f2(phi1)phi2 is basic iff f2 o nu_phi1 is central in G3; fails for m1=(phi1,1,id):(U(1),loc phi1^{-1},0,U)->(U(1),1,0,U) (an isomorphism, nu_phi1 != 1) followed by m2=(1,1,t->diag(t,1)) into definite U(2); all object conditions incl. kappa-bar, compactness, acceptability (after inflation, p.50) hold. Root cause: 'functorial in G' (p.3(1), p.17, p.19, p.20(2)) for basic cocycles holds only for maps keeping nu central (cf. kott5 sec.4 (A); authors' own G-tilde_f on p.53). Repairs: (H) nu_phi = 1 for all morphisms, or (A) f(Z(G1)^0) in Z(G2). Check: checks/rsd_composition_basic.py."
+obstacle = "Paper's RSD(E,a;L) is not closed under its composition law; needs extra hypothesis (choice between (H) and (A) requires user/author intent)."
+revisit_when = ""
+claims = ["rsd-category-composition"]
+updated_at = "2026-12-08T07:33:27.668238Z"
+
 [routes.erratum-p53-lemma41]
 title = "Erratum p.53: Lemma 4.1 base field"
 status = "succeeded"

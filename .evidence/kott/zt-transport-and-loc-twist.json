@@ -3,13 +3,27 @@
     "cor_twist_loc_twist": {
       "check_id": "cor_twist_loc_twist",
       "kind": "falsification",
-      "claim_hash": "72506f1099c75263ad02e110036141d62c2a1204887fca65866b22920d16343b",
+      "claim_hash": "cc76957820b0fc9bd5dbf4f22ae6371b9abfb74f0b5e709dc27f0fd7c2c8c53c",
       "file_hash": "e9717ba2a4d7af9c879cd76f80d00c5f63b4b881dd5901eecdf0980ee48bff84",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 2776,
-      "ran_at": "2026-12-08T01:09:11.708874Z",
+      "duration_ms": 2740,
+      "ran_at": "2026-12-08T07:39:12.483616Z",
       "stdout_tail": "S3, M=F3[3 pts], T=F3(sign): |E|=162 negative control (no inner eta) broke cocycle: False; opposite-sign b broke (2): True\nS3, M=F3[3 pts], T=F3[3 pts]: |E|=162 negative control (no inner eta) broke cocycle: True; opposite-sign b broke (2): True\nV4, M=F2[4 pts], T=F2^2: |E|=64 negative control (no inner eta) broke cocycle: False; opposite-sign b broke (2): False\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
+    "iota_w_twist": {
+      "check_id": "iota_w_twist",
+      "kind": "falsification",
+      "claim_hash": "cc76957820b0fc9bd5dbf4f22ae6371b9abfb74f0b5e709dc27f0fd7c2c8c53c",
+      "file_hash": "4ef3de573988c374ffb4fd901f13411e07be345b9b8bb9e5d682bfec3197f2e1",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 29605,
+      "ran_at": "2026-12-08T07:39:42.099157Z",
+      "stdout_tail": "C3 trivial, X={x0,x1}, p=3: |G|=3 |G_w|=3 M=F_3^2;  sign control differed in 0/6 trials, t_w non-invariant in 0/6\nC2 sign, X=pt, p=5: |G|=2 |G_w|=2 M=F_5^1;  sign control differed in 3/6 trials, t_w non-invariant in 3/6\nS3 on 3 points, chi=sign, p=5: |G|=6 |G_w|=2 M=F_5^3;  sign control differed in 2/3 trials, t_w non-invariant in 2/3\nRESULT: PASS\n",
       "stderr_tail": "",
       "lean_axioms": null,
       "lean_signature": null
@@ -17,12 +31,12 @@
     "torsor_model_zt": {
       "check_id": "torsor_model_zt",
       "kind": "falsification",
-      "claim_hash": "72506f1099c75263ad02e110036141d62c2a1204887fca65866b22920d16343b",
-      "file_hash": "d8d245987a9940570e29a1545f2d2601e125720c33710aafd0caad8c49e958a1",
+      "claim_hash": "cc76957820b0fc9bd5dbf4f22ae6371b9abfb74f0b5e709dc27f0fd7c2c8c53c",
+      "file_hash": "c660873d946df98afaa059d6377960eb3d07d50a9020aa0e4bd6ec77e57660ed",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 28508,
-      "ran_at": "2026-12-08T01:09:08.929903Z",
+      "duration_ms": 69933,
+      "ran_at": "2026-12-08T07:39:09.734721Z",
       "stdout_tail": "C2, p=3, M=F_p[C2]^2, Gl=diag, L=first: transitive=True |Stab|=81 =|Gl+L+M^G| True #gamma=1\nC2, p=3, M=F_p[C2]^2, Gl=diag, L=first: printed variant 'c in E^glob' contradicted at least once: True\nC2, p=3, Gl = L (Lemma 6.4 fails): transitive=True |Stab|=27 =|Gl+L+M^G| True #gamma=3\nC2, p=3, M=F_p[C2]^3 (H has several points): transitive=True |Stab|=243 =|Gl+L+M^G| True #gamma=1\nC2, p=5, M=F_p[C2]^2, Gl=diag, L=first: transitive=True |Stab|=625 =|Gl+L+M^G| True #gamma=1\nC2, p=5, M=F_p[C2]^2, Gl=diag, L=first: printed variant 'c in E^glob' contradicted at least once: True\nC2, p=5, Gl = L (Lemma 6.4 fails): transitive=True |Stab|=125 =|Gl+L+M^G| True #gamma=5\nC2, p=2 trivial modules (H^1(M) not absorbed): transitive=False |Stab|=8 =|Gl+L+M^G| True #gamma=1\nRESULT: PASS\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -30,14 +44,15 @@
     }
   },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "72506f1099c75263ad02e110036141d62c2a1204887fca65866b22920d16343b",
+    "verdict": "PASS",
+    "claim_hash": "cc76957820b0fc9bd5dbf4f22ae6371b9abfb74f0b5e709dc27f0fd7c2c8c53c",
     "reviewer": "driver:claude-code",
-    "notes": "Core computations verified by hand: (^t beta)^{-1} = ^{t^{-1}}(beta^{-1}); i_{^a beta}=conj_a∘i_beta; loc_{^t a}=conj_{t^{-1}}∘loc_a consistent with z_t∘loc=conj_t∘loc∘z_t; cocycle twist psi∘conj_t = ^{nu(t)}psi; stabilizer gamma=(^b1,^{c^{-1}}1) with z_t(phi)=phi∘i_gamma giving ^{nu(b)} (glob) / ^{nu(c^{-1})} (loc). No sign or logic errors found, but the iota_w case and item 1 are asserted not proved, the product rule lacks a hypothesis, the scope of item 3 is ambiguous, the c-in-E^loc correction is undeclared, and checks cover only C2/S3/V4 models without pushout structure or iota_w. Upstream dependencies remain referee-gap tainted.\nGaps: (G1) iota_w relation \"similarly via pi_w∘beta\" is unproved: no formula for iota^a_w in terms of beta, t_w undefined, side/sign of conj_{t_w} not derived; (G2) item 1 properties (basic, functoriality, equivariance, nu∘z_t=nu, z_{t1t2}=z_{t1}∘z_{t2}, multiplicativity) not argued — composition law across stabilizer elements needs commutation of B- and T-actions plus Cor 6.5 uniqueness; (G3) loc on H^1_alg(E_3) requires unstated factorization through inflation E^glob→E_3, and independence of a uses transitivity (h-torsor-stabilizer(1)) without citation; item 3 formula silently corrects printed source hypothesis \"c in E^glob\" to c in E^loc,0 (correct per check, but an undeclared convention deviation) and has no quoted excerpt for p.17/p.70-72; check scripts do not model the E_2/E_3 pushouts (cor_twist conflates E^glob,0=E^loc,0=T_2(A_D)) and never test the iota_w relation.\nUnused hypotheses: z_t(psi phi)=z_t(psi)z_t(phi) needs an unstated hypothesis (G commutative or a basic/central factor) for products of cocycles to be cocycles; the \"? in {...,W,...}\" range and \"other cocycle sets\" in item 3 is ambiguous — global Weil group W_{E/F,D,a} is a pushout of E^glob and would need ^{nu(b)}, not ^{nu(c^{-1})}.",
-    "recorded_at": "2026-12-08T05:34:25.500303Z",
+    "notes": "All load-bearing identities re-derived and confirmed: (^tβ)^{-1}=^{t^{-1}}(β^{-1}) giving loc_{^tα}=conj_{t^{-1}}∘loc_α; π_w(^tβ)=π_wβ·t_w/σt_w giving ι^{^tα}_w=conj_{t_w}∘ι^α_w (target side, placement-independent); φ∘conj_a=^{φ(a)}φ without H^1 hypotheses; stabilizer γ=(^b1,^{c^{-1}}1) so z_{abc}=^{ν(b)} on E^glob-built sets (incl. W_{E/F,D}) and ^{ν(c^{-1})} on E^loc-built sets; the erratum c∈E^loc is justified. Checks are non-degenerate with sign and placement controls. Non-blocking: dangling \"see Notes\" reference; c-reading for E^loc_S implicit; §6.2 and p.17/p.72 excerpts still draft and should be marked verified to clear the taints.",
+    "recorded_at": "2026-12-08T07:41:26.193052Z",
     "check_file_hashes": {
       "cor_twist_loc_twist": "e9717ba2a4d7af9c879cd76f80d00c5f63b4b881dd5901eecdf0980ee48bff84",
-      "torsor_model_zt": "d8d245987a9940570e29a1545f2d2601e125720c33710aafd0caad8c49e958a1"
+      "iota_w_twist": "4ef3de573988c374ffb4fd901f13411e07be345b9b8bb9e5d682bfec3197f2e1",
+      "torsor_model_zt": "c660873d946df98afaa059d6377960eb3d07d50a9020aa0e4bd6ec77e57660ed"
     }
   },
   "human_signoff": null

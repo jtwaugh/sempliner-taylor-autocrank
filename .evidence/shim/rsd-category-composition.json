@@ -3,13 +3,41 @@
     "rsd_composition": {
       "check_id": "rsd_composition",
       "kind": "falsification",
-      "claim_hash": "e4a566e5c3e8bcb990fafe8156a755030f69ff80bbb6ab72b380e8419f0a66f1",
+      "claim_hash": "3b00ff4f49b87176d6e9781979a1eb320372dd4555823ac81c5b7414a6391948",
       "file_hash": "4b60032810cedcea0b81a70e781864171a516375f1060a8794b34331019be1a5",
       "passed": true,
       "exit_code": 0,
       "duration_ms": 566,
-      "ran_at": "2026-12-08T07:14:42.828322Z",
+      "ran_at": "2026-12-08T07:42:15.979282Z",
       "stdout_tail": "negative controls rejected: {'g-order': 39, 'intro-literal': 33, 'phi-order': 7}\nOK: RSD composition law (p.51) closes, is associative and unital; Label map is functorial and equivariant; reordered/intro-literal variants fail.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
+    "rsd_composition_basic": {
+      "check_id": "rsd_composition_basic",
+      "kind": "falsification",
+      "claim_hash": "3b00ff4f49b87176d6e9781979a1eb320372dd4555823ac81c5b7414a6391948",
+      "file_hash": "3b6078d5963a7ac4e005c8926f3da95db80d599f2c42b40a50d91a481810ec67",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 346,
+      "ran_at": "2026-12-08T07:42:16.438966Z",
+      "stdout_tail": "nu of composite phi-part f2(phi1)phi2: {'inf': (0, 0), 'u': (0, 0), 'w0': (2, 0), 'w0b': (-2, 0)}\nsweep: {'trials': 2124, 'nonbasic': 13, 'nonbasic_H': 0, 'nonbasic_A': 0}\nOK: paper's RSD composition is not closed (U(1) -> definite U(2) counterexample); closed under (H) nu_phi = 1 and under (A) centre-preserving f.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
+    "rsd_composition_loc": {
+      "check_id": "rsd_composition_loc",
+      "kind": "falsification",
+      "claim_hash": "3b00ff4f49b87176d6e9781979a1eb320372dd4555823ac81c5b7414a6391948",
+      "file_hash": "b358a4524a3807fee13d271529f0fe0833a7ca03bde14b5a46cd677d580f80fb",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 994,
+      "ran_at": "2026-12-08T07:42:17.441246Z",
+      "stdout_tail": "OK rsd_composition_loc: Lemma L (loc commutes with f2 and twisted products under centrality; nu_chi = nu_phi o q; non-trivial loc) verified; negative controls (non-central f2 o nu, wrong nu) fail as expected\n",
       "stderr_tail": "",
       "lean_axioms": null,
       "lean_signature": null
@@ -17,12 +45,12 @@
     "rsd_composition_twisted": {
       "check_id": "rsd_composition_twisted",
       "kind": "falsification",
-      "claim_hash": "e4a566e5c3e8bcb990fafe8156a755030f69ff80bbb6ab72b380e8419f0a66f1",
+      "claim_hash": "3b00ff4f49b87176d6e9781979a1eb320372dd4555823ac81c5b7414a6391948",
       "file_hash": "6d3d8bb63efdd5ff4ca5fe0519ce9e0633dc52fe51cebb7bb5445e35e7b73729",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 101,
-      "ran_at": "2026-12-08T07:14:42.936058Z",
+      "duration_ms": 97,
+      "ran_at": "2026-12-08T07:42:16.084402Z",
       "stdout_tail": "negative controls rejected: {'phi-order': 4} of 60\nOK: twisted-product composition with non-trivial inner form, non-surjective non-central f2.\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -30,15 +58,18 @@
     }
   },
   "referee": {
-    "verdict": "FAIL",
-    "claim_hash": "e4a566e5c3e8bcb990fafe8156a755030f69ff80bbb6ab72b380e8419f0a66f1",
+    "verdict": "PASS",
+    "claim_hash": "3b00ff4f49b87176d6e9781979a1eb320372dd4555823ac81c5b7414a6391948",
     "reviewer": "driver:claude-code",
-    "notes": "Cocycle/twisted-product algebra (Steps 1-cocycle, 2, 3, 4), the C/U conditions, unit and associativity are correct for the weakened category in the card's Statement. The claim that the composite stays alg/basic, needed for the paper's RSD, rests on a false general functoriality assertion and appears to fail for non-centre-preserving f2. Statement deviates from conventions; Step 3 depends on a draft excerpt; checks cannot detect the basicness issue.\nCritical errors: Step 1 (alg/basic branch) asserts Z^1_alg(.)_basic is functorial for arbitrary Q-homomorphisms and that \"no assumption that f2 maps Z(G2) into Z(G3) is ... needed\"; false in general since nu_{f(phi)} = f o nu_phi need not be central (e.g. G_m -> GL2, t -> diag(t,1)). Sketch inside RSD: m1=(phi1,1,id):(U(1),loc phi1^{-1},0,U)->(U(1),1,0,U), m2=(1,1,diag(t,1)):(U(1),1,0,U)->(U(2)_definite,1,0,U') gives composite cocycle f2(phi1) with nu=diag(nu_phi1,1) non-central, so not basic. Acceptability not checked. Either the source's composition needs an extra hypothesis or the source has an erratum; the card's reliance on p.3 \"functorial in G\" does not justify it.\nGaps: Statement silently weakens the rsd/rsd_morphism conventions (drops alg/basic on psi and phi, drops acceptability, uses f(C1)=C2 instead of f(C1) subset C2, omits U open compact), so the proved category is not the paper's RSD(E,a;L). Step 3 relies on loc commuting with f2 and with twisted products, cited only to a DRAFT excerpt (sec 2.3, which has the nu_{psi phi}=nu_psi nu_psi typo). Checks are finite Z/2 Galois toys with no band, nu, basic, kappa, or object conditions, so they cannot test the disputed basicness closure.\nUnused hypotheses: Object conditions (kappa-bar(psi)=lambda(C), minuscule C, compactness of res psi G^ad(R)); harmless for the weakened Statement, but possibly what the source category would need for basicness of f2(phi1)phi2, and never discussed.",
-    "recorded_at": "2026-12-08T07:17:50.259223Z",
+    "notes": "Steps 1-6 recomputed and correct. Twisted-product cocycle identity; basicness of the composite iff f2∘nu_phi1 is central (Z(^phi G3)=Z(G3) as Q-groups; the converse via density); closure under (H) and (A) (protorus image lies in Z(G2)°); Q-rationality of f2∘f1 via the iterated twist; the Step 3 algebra (Phi2 factors cancel) plus Lemma L; Step 4 fixed-point transport; C/U, unit and associativity. Lemma L (nu_chi = nu_phi∘q_alg by density; uniqueness via injectivity of loc*) is sound. Minor, non-blocking: Lemma L is stated for one-input Θ but used for the two-input twisted product; ad chi2 = inflation of ad phi2 on all of E_2 is implicit (same G^ad argument); q_alg is derived, not printed (flagged); S4/S5 rest on draft excerpts (tracked taints); the paper-level counterexample is in Notes, not shown here, and not load-bearing. Checks: rsd_composition_loc is a genuine test with non-trivial loc and negative controls but uses split finite extensions; rsd_composition_toy and _twisted do not model basicness; rsd_composition_basic is lattice-level only; line 201 is a tautological check(...,True) and there is dead code. Scripts not re-run here (needed approval); receipts show exit 0.\nUnused hypotheses: Object conditions (compactness of res psi G^ad(R), E acceptable, kappa-bar(psi)=lambda(C), minuscule/L-rational C) are unused; genuinely redundant for composition of morphisms, and the proof states this explicitly.",
+    "recorded_at": "2026-12-08T07:44:20.459354Z",
     "check_file_hashes": {
       "rsd_composition": "4b60032810cedcea0b81a70e781864171a516375f1060a8794b34331019be1a5",
+      "rsd_composition_basic": "3b6078d5963a7ac4e005c8926f3da95db80d599f2c42b40a50d91a481810ec67",
+      "rsd_composition_loc": "b358a4524a3807fee13d271529f0fe0833a7ca03bde14b5a46cd677d580f80fb",
       "rsd_composition_twisted": "6d3d8bb63efdd5ff4ca5fe0519ce9e0633dc52fe51cebb7bb5445e35e7b73729"
     }
   },
-  "human_signoff": null
+  "human_signoff": null,
+  "locked_statement_hash": "75dfc6b42fe48d51439098bd2d923f61c2f42a4b269d469bd8a6db66591aa886"
 }
