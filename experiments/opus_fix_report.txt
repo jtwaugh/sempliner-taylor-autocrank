@@ -1,0 +1,84 @@
+
+## ext  (claude-opus-5-5, 9 requests)
+  totals: uncached_in=18 cache_write=70,613 cache_read=454,226 output=14,809  weighted_units=185,041
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     37,770     302,115        0  33.7%
+  reasoning (thinking)                              0          0           0    9,382  25.4%
+  orientation/reading                               2     14,455      95,965       94  12.6%
+  (prior output re-ingested)                        0     13,758      34,850        0  10.2%
+  writing proof text (card edits)                   1         29          29    2,666   7.2%
+  writing check code                                2        488       1,447    1,675   4.9%
+  reading check code                                1      3,600      17,997       31   3.0%
+  tool:SubagentHandback                             1          0           0      840   2.3%
+  running check code                                1        456       1,824       55   0.5%
+  CLI gates (check/run-check/precheck/link)         1         75           0       60   0.2%
+  final report / prose                              0          0           0        6   0.0%
+
+## glob  (claude-opus-5-5, 6 requests)
+  totals: uncached_in=12 cache_write=64,732 cache_read=255,299 output=7,061  weighted_units=128,997
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     37,808     189,019        0  44.0%
+  orientation/reading                               3     16,357      55,163      136  18.5%
+  reasoning (thinking)                              0          0           0    4,231  16.4%
+  writing proof text (card edits)                   2      4,631       4,547    1,828  11.7%
+  (prior output re-ingested)                        0      5,948       6,570        0   6.0%
+  tool:SubagentHandback                             1          0           0      866   3.4%
+
+## t2t3  (claude-opus-5-5, 15 requests)
+  totals: uncached_in=30 cache_write=97,106 cache_read=978,194 output=23,092  weighted_units=285,782
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     38,013     532,077        0  25.9%
+  reasoning (thinking)                              0          0           0   14,567  25.5%
+  source/PDF excerpting                            14     22,518     191,588    3,815  19.9%
+  (prior output re-ingested)                        0     21,658      79,968        0  10.9%
+  orientation/reading                               2     14,878     174,561       73   9.7%
+  writing proof text (card edits)                   1         69           0    3,699   6.5%
+  tool:SubagentHandback                             1          0           0      882   1.5%
+  final report / prose                              0          0           0       55   0.1%
+
+## place  (claude-opus-5-5, 7 requests)
+  totals: uncached_in=14 cache_write=59,680 cache_read=311,474 output=6,676  weighted_units=123,568
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     37,727     226,333        0  47.3%
+  orientation/reading                               2     14,914      71,372      122  18.5%
+  reasoning (thinking)                              0          0           0    3,400  13.8%
+  writing proof text (card edits)                   2         62          79    2,112   8.6%
+  (prior output re-ingested)                        0      5,484       9,977        0   6.0%
+  tool:SubagentHandback                             1          0           0      901   3.6%
+  running check code                                1      1,238       3,713       64   1.7%
+  CLI gates (check/run-check/precheck/link)         1        269           0       77   0.6%
+
+## serre  (claude-opus-5-5, 8 requests)
+  totals: uncached_in=16 cache_write=68,437 cache_read=391,464 output=12,552  weighted_units=167,895
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     37,737     264,124        0  36.0%
+  reasoning (thinking)                              0          0           0    7,491  22.3%
+  orientation/reading                               2     14,577      82,345      101  13.6%
+  (prior output re-ingested)                        0     11,489      30,197        0   9.5%
+  writing proof text (card edits)                   2        113          51    2,479   7.5%
+  writing check code                                1        593       1,186    1,356   4.5%
+  reading check code                                1      3,207      12,826       29   2.9%
+  tool:SubagentHandback                             1          0           0      817   2.4%
+  running check code                                1        737         737      218   1.2%
+  final report / prose                              0          0           0       60   0.2%
+
+## ALL AGENTS
+  system+prompt                                     0    189,055   1,513,667        0  35.0%
+  reasoning (thinking)                              0          0           0   39,072  21.9%
+  orientation/reading                              11     75,181     479,405      527  13.5%
+  (prior output re-ingested)                        0     58,337     161,561        0   9.1%
+  writing proof text (card edits)                   8      4,904       4,706   12,784   7.9%
+  source/PDF excerpting                            14     22,518     191,588    3,815   6.4%
+  tool:SubagentHandback                             5          0           0    4,306   2.4%
+  writing check code                                3      1,081       2,632    3,031   1.9%
+  reading check code                                2      6,807      30,822       59   1.2%
+  running check code                                3      2,431       6,274      338   0.6%
+  CLI gates (check/run-check/precheck/link)         2        344           0      137   0.1%
+  final report / prose                              0          0           0      121   0.1%
+
+## per-agent totals
+  ext                          req=  9 in=   524,857 out= 14,809 units=  185,041  $ 0.740
+  glob                         req=  6 in=   320,043 out=  7,061 units=  128,997  $ 0.516
+  t2t3                         req= 15 in= 1,075,330 out= 23,092 units=  285,782  $ 1.143
+  place                        req=  7 in=   371,168 out=  6,676 units=  123,568  $ 0.494
+  serre                        req=  8 in=   459,917 out= 12,552 units=  167,895  $ 0.672

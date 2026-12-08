@@ -1,11 +1,11 @@
 {
   "checks": {},
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "87db6097ad2be13da09c49804b784df652a57de69ea101b884282883134a62b0",
-    "reviewer": "driver:claude-code",
-    "notes": "The statement is faithful to kott5 Lemma 6.4 and true. Part (1) is correct, with the last step skipped. Part (2) is correct in outline but uses Hilbert 90 without saying so, leaves the Galois-stability of the local kernel implicit, and misindexes the components in the key identity. No checks are attached. Downgrade to GAP; repair by stating the stability facts and either citing Hilbert 90 or replacing the detour with the direct argument via (1).\nGaps: (a) Part (2) asserts \"bar t in (A_D^x/D^x)^Gal, i.e. bar t in A_F^x/F^x\" and lifts to t_0 in A_F^x without justification; this needs surjectivity A_F^x -> C_D^{Gal(D/F)}, i.e. Hilbert 90 H^1(Gal(D/F),D^x)=0, which is neither cited nor proved. (b) Galois-stability of E^loc(E/F)^0_D (sigma(D_{sigma^{-1}w}) = D_w), needed to get \"sigma t_{sigma^{-1}w} ≡ t_w mod D_w^x\", is used but never stated. (c) Component-index slip: \"^sigma(t'_w)/(t'_w) = (s_w)/^sigma(s_w)\" should read sigma(t'_{sigma^{-1}w})/t'_w = s_w/sigma(s_{sigma^{-1}w}) under the convention sigma((x_w)) = (sigma x_{sigma^{-1}w}). (d) Part (1)'s \"hence\" skips the final step x_w in D^x ∩ D_w^x = {1}, and never defines D_w = D ⊗_E E_w. Note: once E^glob,0 and E^loc,0 are shown Galois-stable, (2) follows in one line from (1), since ^sigma t/t = s/^sigma s lies in their trivial intersection; the gaps are in the write-up, not the result.",
-    "recorded_at": "2026-12-08T06:44:32.837376Z"
+    "verdict": "PASS",
+    "claim_hash": "cd9a3a8ff355f2e3312bb92cb111f2e56bc141a1b1fec85e75116d61c75eb3da",
+    "reviewer": "claude-opus-5-5 blind subagent",
+    "notes": "Proof of kott5 Lemma 6.4 is correct. (1): the quotient of local units at two distinct places of E is a global element equal to 1 at some third place, so it is 1, and disjoint supports then force triviality; the intersection follows by comparing the common class at two places and using D^x ∩ D_w^x = 1. (2): Galois-stability of both subgroups plus commutativity gives sigma(t)/t = s/sigma(s), which lies in the trivial intersection. The only unproved background is the standard descent T_{2,E}(A_F) = T_{2,E}(A_D)^{Gal(D/F)}. The excerpt's source typos in the definition of Z(E/F)_D are not used. No checks are attached (informal mode).",
+    "recorded_at": "2026-12-08T06:48:24.527716Z"
   },
   "human_signoff": null
 }

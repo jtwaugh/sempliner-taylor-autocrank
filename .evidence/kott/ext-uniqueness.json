@@ -3,12 +3,12 @@
     "ext_automorphisms": {
       "check_id": "ext_automorphisms",
       "kind": "falsification",
-      "claim_hash": "7f417c92913098ed6091d3af6e21195d43f7c19b0a013b2df256c339f8455b3e",
-      "file_hash": "5905194e9cbf39b0523803bda57611908d9e4a3bb3436813886fea3421da949a",
+      "claim_hash": "453f6959439d51331759072be3a005c1ec04cc0d66cd2aba005239bd9e80c436",
+      "file_hash": "6573f98bf65c8c16160af60f78f7ba93c2520eb8ecef5b479042148816e72922",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 630,
-      "ran_at": "2026-12-08T06:44:32.677992Z",
+      "duration_ms": 656,
+      "ran_at": "2026-12-08T06:47:31.691421Z",
       "stdout_tail": "S3 on F3 trivial: |E|=18 |Aut(ext)|=|Z^1|=1 |inner|=|B^1|=1 H^1=0: True\nS3 on F3(sign): |E|=18 |Aut(ext)|=|Z^1|=9 |inner|=|B^1|=3 H^1=0: False\nV4 on F2^2 (Z[Z/2]-type): |E|=16 |Aut(ext)|=|Z^1|=4 |inner|=|B^1|=2 H^1=0: False\nC2 on F2[C2] (free): |E|=8 |Aut(ext)|=|Z^1|=2 |inner|=|B^1|=2 H^1=0: True\nRESULT: PASS\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -16,13 +16,13 @@
     }
   },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "7f417c92913098ed6091d3af6e21195d43f7c19b0a013b2df256c339f8455b3e",
-    "reviewer": "driver:claude-code",
-    "notes": "All formulas are mathematically correct and agree with the verified kott5 §3.2 excerpt: ^beta alpha = alpha·(d beta)^{-1}, i_beta is a hom and the identity on A, i_{^a beta}=conj_a∘i_beta, Aut(ext)=Z^1 with Inn=B^1. Proof sketches are sound but (4) skips the standard reduction of an arbitrary extension to a cocycle model, (3) omits multiplicativity of beta -> i_beta, and the trailing H^1=0 claim for E(E/F)^0 is unsupported here. The check script uses non-trivial actions, non-normalized random cocycles, a sign-flip negative control and exhaustive Z^1/B^1 counts with correct H^1 expectations; weaknesses: the line-93 hom test is near-tautological, the inner<->B^1 count (line 101) is weak, and composition and part (4) for non-cocycle-model extensions are untested. Receipt says passed; could not rerun in this session.\nGaps: (4) asserts 'two extensions with the same class are E_alpha and E_{^beta alpha}' without (a) the section argument identifying an arbitrary extension with a cocycle model E_{alpha'} (with class-orientation convention fixed and same induced G-module structure on A) and (b) the observation that alpha' = alpha·d(gamma0) equals ^{gamma0^{-1}}alpha; (3) calls beta -> i_beta a group isomorphism but never verifies i_beta ∘ i_beta' = i_{beta beta'}; (2) silently uses alpha(1,g)=alpha(1,1), alpha(g,1)=^g alpha(1,1) to treat a in A as the symbol a·alpha(1,1)^{-1}e(1); closing application to E(E/F) asserts H^1(Gal(E/F),E(E/F)^0)=0 via 'Hilbert 90 / Lemma 6.1, 6.3' without argument (clear for prod_w D_w^x by Shapiro+Hilbert 90, not for E^glob^0 / T_{3,E}); this should be a separate card or a citation, not part of this proof.\nUnused hypotheses: 'G finite' is never used (all statements hold for arbitrary abstract groups); genuinely redundant here, though continuity issues would arise for profinite G.",
-    "recorded_at": "2026-12-08T06:44:32.819338Z",
+    "verdict": "PASS",
+    "claim_hash": "453f6959439d51331759072be3a005c1ec04cc0d66cd2aba005239bd9e80c436",
+    "reviewer": "claude-opus-5-5 blind subagent",
+    "notes": "Every identity re-derived and correct: normalization (alpha(1,g)=alpha(1,1), alpha(g,1)=^g alpha(1,1)), the identity element, iota_alpha and (N), the i_beta homomorphism and iota-compatibility (alpha'(1,1)=alpha(1,1)beta(1)^{-1}), the composition law, d(^a 1)=1, Aut(E_alpha)=Z^1 with inner automorphisms = B^1, and the section-cocycle reduction including s(1)=j(alpha'(1,1)) and the section change by dc. The cited excerpt (kott5 §3.2) matches the card's conventions. The check script is a non-trivial falsification test with negative controls. Two minor caveats: the fincoh helpers are not inlined, and two of the four test modules have H^2=0, so they exercise only split classes.\nUnused hypotheses: G finite (genuinely redundant; all arguments hold for arbitrary groups)",
+    "recorded_at": "2026-12-08T06:48:47.420098Z",
     "check_file_hashes": {
-      "ext_automorphisms": "5905194e9cbf39b0523803bda57611908d9e4a3bb3436813886fea3421da949a"
+      "ext_automorphisms": "6573f98bf65c8c16160af60f78f7ba93c2520eb8ecef5b479042148816e72922"
     }
   },
   "human_signoff": null

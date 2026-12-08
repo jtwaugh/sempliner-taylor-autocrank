@@ -65,9 +65,27 @@ def run_case(name, M, p, expect_H1_zero):
         al2 = twist2(M, al, beta)
         check(is_2cocycle(M, al2), f"{name}: ^beta alpha is a 2-cocycle")
         ib = lambda x: (M.add(x[0], beta[x[1]]), x[1])
-        check(all(ib(mul(M, al, x, y)) == mul(M, al2, ib(x), ib(y)) for x in E for y in rng.sample(E, min(12, len(E)))),
+        check(all(ib(mul(M, al, x, y)) == mul(M, al2, ib(x), ib(y)) for x in E for y in E),
               f"{name}: i_beta homomorphism")
         check(all(ib(embedA(M, al, a)) == embedA(M, al2, a) for a in A), f"{name}: i_beta restricts to id on A")
+        # composition law: i_{beta'} o i_beta = i_{beta beta'}  (additively beta+beta')
+        beta2 = {g: M.rand(rng) for g in G}
+        al3 = twist2(M, al2, beta2)
+        check(al3 == twist2(M, al, {g: M.add(beta[g], beta2[g]) for g in G}), f"{name}: ^b'(^b alpha) = ^(b b') alpha")
+        check(all((M.add(M.add(x[0], beta[x[1]]), beta2[x[1]]), x[1]) == (M.add(x[0], M.add(beta[x[1]], beta2[x[1]])), x[1]) for x in E),
+              f"{name}: i_b' o i_b = i_(b b')")
+        # part (4) reduction: arbitrary section s(g)=(b0(g),g) of E_alpha gives alpha'=^{b0^-1}alpha, a cocycle
+        b0 = {g: M.rand(rng) for g in G}
+        sec = {g: (b0[g], g) for g in G}
+        alp = {}
+        # direct: iota(c)(x,k)=(c' + x + al(1,k), k) with c'=c-al(1,1) and al(1,k)=al(1,1) => (c + x, k)
+        for g in G:
+            for h in G:
+                k = pmul(g, h)
+                x = mul(M, al, sec[g], sec[h])
+                alp[(g, h)] = M.sub(x[0], b0[k])
+        check(is_2cocycle(M, alp), f"{name}: section cocycle is a cocycle")
+        check(alp == twist2(M, al, {g: M.neg(b0[g]) for g in G}), f"{name}: section cocycle = ^(b0^-1) alpha")
         # i_{^a beta} = conj_a o i_beta  with (^a beta)(g) = beta(g) + a - g.a
         a0 = M.rand(rng)
         abeta = {g: M.sub(M.add(beta[g], a0), M.act(g, a0)) for g in G}
@@ -88,6 +106,10 @@ def run_case(name, M, p, expect_H1_zero):
         inner_set = set()
         for a in A:
             inner_set.add(tuple(M.sub(a, M.act(g, a)) for g in G))
+        conj_of = {}
+        for a in A:
+            Aa = embedA(M, al, a); Aai = inv(M, al, Aa)
+            conj_of[a] = tuple(mul(M, al, mul(M, al, Aa, (M.zero, g)), Aai) for g in G)
         for vals in allbeta:
             b = dict(zip(G, vals))
             is_hom = twist2(M, al, b) == al  # iff i_b maps E_alpha to itself homomorphically
@@ -95,7 +117,11 @@ def run_case(name, M, p, expect_H1_zero):
             check(is_hom == cyc, f"{name}: ^beta alpha = alpha iff beta in Z^1")
             if is_hom:
                 n_aut += 1
-                if tuple(b[g] for g in G) in inner_set:
+                # genuine inner test: i_b equals conj_a on all e(g) for some a (compare images, not B^1 membership)
+                img = tuple((b[g], g) for g in G)
+                is_inner = any(conj_of[a] == img for a in A)
+                check(is_inner == (tuple(b[g] for g in G) in inner_set), f"{name}: inner iff B^1 (per beta)")
+                if is_inner:
                     n_inner += 1
         n_B1 = len(inner_set)
         check(n_inner == n_B1, f"{name}: inner automorphisms <-> B^1")

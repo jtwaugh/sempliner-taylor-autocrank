@@ -117,3 +117,12 @@ obstacle = "Not an error, an implicit input."
 revisit_when = ""
 claims = ["place-lattice-coinvariants"]
 updated_at = "2026-12-08T01:09:51.595583Z"
+
+[routes.typo-h1-vanishing-gal-d-e-w]
+title = "Source typo: Gal(D/E)_w vs Gal(D/F)_w in Lemma 6.1 proof"
+status = "succeeded"
+summary = "kott5 p.49 proof of Lemma 6.1(2),(3) cites H^1 of Gal(D/E)_{w(v)}; Shapiro needs Gal(D/F)_{w(v)}."
+obstacle = "Printed typo; fixed via Tate H^1(Gal(D/K),C_D)=0 for K the fixed field of Gal(D/F)_{w(v)}."
+revisit_when = ""
+claims = ["t2-t3-h1-vanishing"]
+updated_at = "2026-12-08T06:49:25.193968Z"

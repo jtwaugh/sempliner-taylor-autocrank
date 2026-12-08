@@ -1,0 +1,76 @@
+
+## ext  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=53,553 cache_read=111,139 output=7,883  weighted_units=111,919
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,258      67,394        0  29.2%
+  orientation/reading                               1     22,868      29,740       30  27.2%
+  reasoning (thinking)                              0          0           0    5,371  24.1%
+  writing notes/other files                         1         73           0    2,140   9.7%
+  (prior output re-ingested)                        0      7,360         114        0   8.3%
+  tool:SubagentHandback                             1          0           0      342   1.5%
+
+## glob  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=42,040 cache_read=103,584 output=3,757  weighted_units=76,520
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,247      68,731        0  42.9%
+  orientation/reading                               1     15,334      20,841       32  26.9%
+  reasoning (thinking)                              0          0           0    2,304  15.2%
+  writing notes/other files                         1         74           0    1,197   8.0%
+  (prior output re-ingested)                        0      3,391         121        0   5.6%
+  tool:SubagentHandback                             1          0           0      224   1.5%
+
+## t2t3  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=52,367 cache_read=109,877 output=7,949  weighted_units=110,704
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,255      67,583        0  29.5%
+  orientation/reading                               1     21,607      28,282       31  26.0%
+  reasoning (thinking)                              0          0           0    5,556  25.3%
+  writing notes/other files                         1         78           0    2,060   9.5%
+  (prior output re-ingested)                        0      7,433         122        0   8.5%
+  tool:SubagentHandback                             1          0           0      302   1.4%
+
+## place-v1  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=45,460 cache_read=105,956 output=5,025  weighted_units=87,254
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,251      68,259        0  37.5%
+  orientation/reading                               1     17,696      23,684       33  27.1%
+  reasoning (thinking)                              0          0           0    2,777  16.0%
+  writing notes/other files                         1         76           0    1,801  10.5%
+  (prior output re-ingested)                        0      4,443         122        0   6.4%
+  tool:SubagentHandback                             1          0           0      414   2.4%
+
+## place-v2  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=60,025 cache_read=92,155 output=5,698  weighted_units=108,135
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     37,296      74,587        0  46.6%
+  orientation/reading                               1     17,475      17,474       34  21.2%
+  reasoning (thinking)                              0          0           0    3,248  15.0%
+  writing notes/other files                         1         79           0    2,033   9.5%
+  (prior output re-ingested)                        0      5,181          94        0   6.0%
+  tool:SubagentHandback                             1          0           0      382   1.8%
+
+## serre  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=54,894 cache_read=110,952 output=9,266  weighted_units=120,501
+  category                                      calls  ctx_added  ctx_reread   output  share
+  reasoning (thinking)                              0          0           0    7,163  29.9%
+  system+prompt                                     0     23,245      67,390        0  27.1%
+  orientation/reading                               1     22,707      29,556       32  25.1%
+  (prior output re-ingested)                        0      8,875         115        0   9.3%
+  writing notes/other files                         1         73           0    1,782   7.5%
+  tool:SubagentHandback                             1          0           0      289   1.2%
+
+## ALL AGENTS
+  system+prompt                                     0    153,552     413,945        0  34.8%
+  orientation/reading                               6    117,687     149,576      192  25.4%
+  reasoning (thinking)                              0          0           0   26,419  21.6%
+  writing notes/other files                         6        453           0   11,014   9.1%
+  (prior output re-ingested)                        0     36,683         687        0   7.5%
+  tool:SubagentHandback                             6          0           0    1,953   1.6%
+
+## per-agent totals
+  ext                          req=  3 in=   164,698 out=  7,883 units=  111,919  $ 0.448
+  glob                         req=  3 in=   145,630 out=  3,757 units=   76,520  $ 0.306
+  t2t3                         req=  3 in=   162,250 out=  7,949 units=  110,704  $ 0.443
+  place-v1                     req=  3 in=   151,422 out=  5,025 units=   87,254  $ 0.349
+  place-v2                     req=  3 in=   152,186 out=  5,698 units=  108,135  $ 0.433
+  serre                        req=  3 in=   165,852 out=  9,266 units=  120,501  $ 0.482

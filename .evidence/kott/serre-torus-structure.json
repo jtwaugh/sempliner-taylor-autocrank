@@ -3,12 +3,12 @@
     "serre_torus": {
       "check_id": "serre_torus",
       "kind": "falsification",
-      "claim_hash": "ce07c2a5bc66b88c07e85d7a6dba2bf8c9e652b83888c411d39dd01eebf8c6db",
-      "file_hash": "9e250db49fcfcd6c3f83249f7b78dc8f0c1a8f70f407d9732f2a866e06e60b9b",
+      "claim_hash": "a9cfad2d2dea8df72cb50f68428a69506fd8cd2c6895ea47a4f771b4581e53fe",
+      "file_hash": "70e7a340dea880a28121e85459214f6f792056f4067cbbd48a5de5bfab46a21a",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 50,
-      "ran_at": "2026-12-08T06:44:32.801040Z",
+      "duration_ms": 56,
+      "ran_at": "2026-12-08T06:47:31.971194Z",
       "stdout_tail": "imag. quadratic: |G|=2 rank X^*(S_E)=2 [E0:Q]=2 c central mod N: True N_E/E0 iso: True\nQ(2^(1/3), zeta3): S3, c transposition (E0 = Q(sqrt-3)): |G|=6 rank X^*(S_E)=2 [E0:Q]=2 c central mod N: True N_E/E0 iso: True\ncyclic quartic CM: C4, c = r^2: |G|=4 rank X^*(S_E)=3 [E0:Q]=4 c central mod N: True N_E/E0 iso: True\nQ(2^(1/4), i): D4, c reflection (E0 = Q(zeta8), CM quartic): |G|=8 rank X^*(S_E)=3 [E0:Q]=4 c central mod N: True N_E/E0 iso: True\nD4 CM octic: c = r^2 central: |G|=8 rank X^*(S_E)=5 [E0:Q]=8 c central mod N: True N_E/E0 iso: True\ntotally real: c = 1: |G|=6 rank X^*(S_E)=1 [E0:Q]=6 c central mod N: True N_E/E0 iso: True\nRESULT: PASS\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -17,12 +17,12 @@
   },
   "referee": {
     "verdict": "GAP",
-    "claim_hash": "ce07c2a5bc66b88c07e85d7a6dba2bf8c9e652b83888c411d39dd01eebf8c6db",
-    "reviewer": "driver:claude-code",
-    "notes": "All three claims are true and the core calculations check out: translation-invariance of the conjugate-stable condition, the contravariant composition law, the pairing <[tau]mu^can,chi> = phi(tau^{-1}), wt as an instance of the condition with c' = tau^{-1} c tau, and N-invariance via phi(c'c''y) = phi(y). The proof leaves wt undefined, never computes the norm map on characters, and does not prove maximality of E0. One check in the script is tautological.\nGaps: (a) wt is used in Statement (2) but never defined; the proof silently assumes <wt,(phi,w)> = w (source p.100: X^*(wt)(phi,w)=w). (b) Part (3) never states X^*(N_{E/E0})(phi0,w) = (phi0∘pr, w), nor checks that pulled-back functions satisfy the S_{E0} condition with the image of c, that the pullback is injective, or that N is normal so E0/Q is Galois and N_{E/E0} is defined; \"which is the condition defining X^*(S_{E0})\" is asserted without proof. (c) The identification \"maximal CM (or totally real) subfield = fixed field of N\" is proved in one direction only (c central mod N => CM or totally real); maximality (any CM/TR subfield E^H has N ⊆ H) is not argued. (d) Check script: the sigma mu^can = [sigma^{-1}] mu^can test (lines 78-82) compares v[s] with v[s] and so tests nothing; part (4) checks only rational rank and N-invariance, not the integral lattice map induced by the norm.",
-    "recorded_at": "2026-12-08T06:44:32.892168Z",
+    "claim_hash": "a9cfad2d2dea8df72cb50f68428a69506fd8cd2c6895ea47a4f771b4581e53fe",
+    "reviewer": "claude-opus-5-5 blind subagent",
+    "notes": "The core lattice arguments are correct and verified by hand: the actions preserve X^*, [t1t2]=[t1][t2], the pairing computations for mu^can, normality of N, the descent showing phi is N-invariant (so pullback along G->G/N is a bijection X^*(S_E0)->X^*(S_E)), centrality of c-bar (so E0 is CM or totally real), and maximality via cc'|_F=rho^2=1. The remaining gaps are about normalization and identification. wt and N_{E/E0} come from uncited/unexcerpted p.99-100 material: the wt sign convention is load-bearing for claim (2), and N_{E/E0} is defined rather than shown to be the norm (or Q-rational).\nGaps: (a) wt is used in Statement (2) without definition; its normalization X^*(wt)(phi,w)=w rests on \"source p.100\", which is not among the verified excerpts (only p.21-22 are), and the wt identity fails under the opposite sign convention. (b) N_{E/E0} is defined ad hoc in the proof as pullback along pr on characters; it is never identified with the norm map named in the Statement or with the source's definition (§9.1 p.99-100, not excerpted). (c) Galois-equivariance of the pullback map, needed for a morphism of tori over Q, is not verified (it is trivial). Minor: the totally-real claim for the fixed field of c-bar is asserted rather than derived; the check script's mu^can test is near-tautological, \"cc' in N\" is tautological, and CM-ness/maximality of E0 are not actually checked.",
+    "recorded_at": "2026-12-08T06:48:53.352395Z",
     "check_file_hashes": {
-      "serre_torus": "9e250db49fcfcd6c3f83249f7b78dc8f0c1a8f70f407d9732f2a866e06e60b9b"
+      "serre_torus": "70e7a340dea880a28121e85459214f6f792056f4067cbbd48a5de5bfab46a21a"
     }
   },
   "human_signoff": null

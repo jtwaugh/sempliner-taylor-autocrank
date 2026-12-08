@@ -1,0 +1,54 @@
+
+## ext  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=52,607 cache_read=111,142 output=7,219  weighted_units=107,417
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,632      68,312        0  30.9%
+  orientation/reading                               1     22,118      28,818       32  27.4%
+  reasoning (thinking)                              0          0           0    5,074  23.8%
+  writing notes/other files                         1         78           0    1,838   8.7%
+  (prior output re-ingested)                        0      6,785         121        0   8.0%
+  tool:SubagentHandback                             1          0           0      275   1.3%
+
+## glob  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=42,184 cache_read=103,554 output=4,263  weighted_units=79,229
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,634      69,737        0  42.1%
+  orientation/reading                               1     14,525      19,798       34  24.6%
+  reasoning (thinking)                              0          0           0    2,626  16.7%
+  writing notes/other files                         1        133           0    1,363   8.9%
+  (prior output re-ingested)                        0      3,898         128        0   6.2%
+  tool:SubagentHandback                             1          0           0      240   1.5%
+
+## place  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=45,349 cache_read=105,554 output=5,650  weighted_units=90,220
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,638      69,321        0  36.9%
+  orientation/reading                               1     16,515      22,213       36  24.5%
+  reasoning (thinking)                              0          0           0    3,324  18.6%
+  writing notes/other files                         1         81           0    1,904  10.7%
+  (prior output re-ingested)                        0      5,121         129        0   7.2%
+  tool:SubagentHandback                             1          0           0      386   2.2%
+
+## serre  (claude-opus-5-5, 3 requests)
+  totals: uncached_in=6 cache_write=50,351 cache_read=108,902 output=7,413  weighted_units=105,455
+  category                                      calls  ctx_added  ctx_reread   output  share
+  system+prompt                                     0     23,632      68,679        0  31.5%
+  orientation/reading                               1     19,878      26,209       34  25.1%
+  reasoning (thinking)                              0          0           0    4,700  22.4%
+  writing notes/other files                         1         78           0    2,205  10.6%
+  (prior output re-ingested)                        0      6,769         123        0   8.1%
+  tool:SubagentHandback                             1          0           0      474   2.3%
+
+## ALL AGENTS
+  system+prompt                                     0     94,536     276,049        0  34.8%
+  orientation/reading                               4     73,036      97,038      136  25.5%
+  reasoning (thinking)                              0          0           0   15,724  20.7%
+  writing notes/other files                         4        370           0    7,311   9.8%
+  (prior output re-ingested)                        0     22,573         501        0   7.4%
+  tool:SubagentHandback                             4          0           0    1,374   1.8%
+
+## per-agent totals
+  ext                          req=  3 in=   163,755 out=  7,219 units=  107,417  $ 0.430
+  glob                         req=  3 in=   145,744 out=  4,263 units=   79,229  $ 0.317
+  place                        req=  3 in=   150,909 out=  5,650 units=   90,220  $ 0.361
+  serre                        req=  3 in=   159,259 out=  7,413 units=  105,455  $ 0.422
