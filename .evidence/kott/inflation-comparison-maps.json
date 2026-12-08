@@ -3,26 +3,26 @@
     "inflation_eta_tower": {
       "check_id": "inflation_eta_tower",
       "kind": "falsification",
-      "claim_hash": "3dba88e91b6f616a41537d3bacf530cb0fed30928c67a658b62cf5610184a48a",
-      "file_hash": "643482599e18e9578bfa11fb38689541ae419a658a5c36f66516e2bca3f182a8",
+      "claim_hash": "4c16b2c992ca15fa597bad8c0ac3138db245207aede0fb4f5a6267dbc8d4774f",
+      "file_hash": "35531c1d050e42521b108e084d1e9522009a06b52ce5ceae4e2154e85d1f5b80",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 256,
-      "ran_at": "2026-12-08T15:49:46.368345Z",
-      "stdout_tail": "fails: 0\n",
+      "duration_ms": 49666,
+      "ran_at": "2026-12-08T16:17:30.503629Z",
+      "stdout_tail": "seeds: 60  seeds with S(t) != Sx(t): 39\nfails: 0\n",
       "stderr_tail": "",
       "lean_axioms": null,
       "lean_signature": null
     }
   },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "3dba88e91b6f616a41537d3bacf530cb0fed30928c67a658b62cf5610184a48a",
+    "verdict": "PASS",
+    "claim_hash": "4c16b2c992ca15fa597bad8c0ac3138db245207aede0fb4f5a6267dbc8d4774f",
     "reviewer": "driver:claude-code",
-    "notes": "Lemma P, the η^*/inf constructions, the explicit formula (*), the 3a–3f identities, independence of t/𝔞_D/𝔞_E, injectivity (Galois descent for inf; η^0 faithfully flat because the lattice map is injective; Lemma 7.1 cancellation), the loc rule and the composition law all check out at the level of pairs, with correct signs and errata (c∈E^loc, [D_u:E_w], A_C). One minor gap: pointwise products are not covered. Taints: six of seven cited excerpts are drafts. Check-script weaknesses (non-blocking): γ is always 1 because α_D is built through the section, so the ν(γ)^{-1} term of (*) is never exercised; the ν(t) twist in T5 is a central, Galois-fixed coboundary that acts trivially and S kills the t-term, so the loc-rule twist is untested; the η^* injectivity test is the trivial a↦ae on Z/3.\nGaps: \"Commutes with products\" is proved only as G1×G2 (componentwise, §4), but in this thread (zt-transport card, kott5 p.16) it means the pointwise product of cocycles (ψφ)(e)=ψ(e)φ(e). That version is not argued for inf_{D/E,t}. It follows from (*) when ψ is Z(G)-valued, but the card does not state the hypothesis, the one-line reordering argument, or the twisted-group compatibility.",
-    "recorded_at": "2026-12-08T15:52:41.618669Z",
+    "notes": "Hand re-derivation confirms Lemma P (incl. extension of (R) to larger rings via Galois-conjugate algebraic homs + Lemma 7.1), Lemma L (needs only abelian image of nu-hat), formula (*) as inf∘z_t∘i_gamma∘eta^*, the loc rule both abstractly and at pair level (extended (R) moves sigma(nu(t))^{-1} past f_g), independence via upstream abct rule/(3a)/(3b), injectivity (N-invariance forces g in G(A_E); eta^0 faithfully flat since the character map Z[V_E](_0)->Z[V_D](_0) is injective, plus Lemma 7.1 and X=jX·K), composition with gamma''=eta(gamma')·gamma∘rho (abelian twists, Cor. 6.5), and pointwise products under the stated central-psi hypothesis. Scope {3,glob,2} matches the Statement. Check script is non-tautological (nontrivial t, gamma, non-Galois-fixed nu(t), negative controls N1–N11, exhaustive non-central toy); the loc rule is tested only with central nu, but its prose proof does not rely on centrality. Nits: dangling 'see Notes' references (content given inline); script not re-run in this session (receipt shows pass).",
+    "recorded_at": "2026-12-08T16:19:51.004366Z",
     "check_file_hashes": {
-      "inflation_eta_tower": "643482599e18e9578bfa11fb38689541ae419a658a5c36f66516e2bca3f182a8"
+      "inflation_eta_tower": "35531c1d050e42521b108e084d1e9522009a06b52ce5ceae4e2154e85d1f5b80"
     }
   },
   "human_signoff": null
