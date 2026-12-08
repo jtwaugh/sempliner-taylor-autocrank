@@ -1,0 +1,20 @@
+name = "sempliner"
+description = "autocrank mathematics research workspace for sempliner"
+pdf_compiler = [
+    "pdflatex",
+    "-no-shell-escape",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+]
+default_dev_driver = "claude-code"
+default_referee_driver = "codex-cli"
+
+[runners]
+gp = [
+    "gp",
+    "-q",
+]
+lean = ["lean"]
+py = ["python3"]
+sage = ["sage"]
+sh = ["bash"]

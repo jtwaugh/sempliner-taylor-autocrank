@@ -1,0 +1,11 @@
+.direnv/
+.autocrank-worktrees/
+library/blobs/
+library/cache/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+__pycache__/
+.lake/

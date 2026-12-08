@@ -1,0 +1,17 @@
+[sources.kott5]
+citation = "J. Sempliner & R. Taylor, Cocycles for Kottwitz Cohomology (kott5.pdf, 110pp) [cited as ST in shim2]"
+provenance = "local_pdf"
+url = "https://virtualmath1.stanford.edu/~rltaylor/kott5.pdf"
+ref_note = "Direct PDF downloaded & indexed by page; visually verify dense math pages via `source render-page`."
+pdf_blob = "blobs/kott5.pdf"
+text_cache = "cache/kott5.pages.txt"
+sha256 = "ad1aea79546a761c13eea4f772914b2045901ed8738c7daac1f5c82c85cf0631"
+
+[sources.shim2]
+citation = "J. Sempliner & R. Taylor, On the Formalism of Shimura Varieties (shim2.pdf, 83pp)"
+provenance = "local_pdf"
+url = "https://virtualmath1.stanford.edu/~rltaylor/shim2.pdf"
+ref_note = "Direct PDF downloaded & indexed by page; visually verify dense math pages via `source render-page`."
+pdf_blob = "blobs/shim2.pdf"
+text_cache = "cache/shim2.pages.txt"
+sha256 = "3376c89894e9dbca2d84f2983923eaa8f7ff5e1d4e52b41727d8f5350bffb5de"

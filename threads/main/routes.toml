@@ -1,0 +1,5 @@
+# Thread route board & dead-end log (outside the claim Merkle hash).
+# status: active | parked | dead_end | succeeded
+# Entries here are auto-injected into scout/falsify/develop prompts so failed paths are not re-walked.
+
+[routes]

@@ -1,0 +1,16 @@
+{
+  "autocrank-check": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file|replace_file_content|multi_replace_file_content|write_to_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'PATH=\"$HOME/.nix-profile/bin:$HOME/.cargo/bin:$PATH\"; if command -v autocrank >/dev/null 2>&1; then exec autocrank hook agy-post-edit; elif [ -d ../.direnv ] && command -v direnv >/dev/null 2>&1; then exec direnv exec .. autocrank hook agy-post-edit; elif [ -d .direnv ] && command -v direnv >/dev/null 2>&1; then exec direnv exec . autocrank hook agy-post-edit; else printf \"%s\\n\" \"{}\"; fi'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

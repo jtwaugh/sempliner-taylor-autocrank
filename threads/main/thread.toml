@@ -1,0 +1,6 @@
+title = "main research thread"
+question = "State the main research question for this thread here."
+mode = "informal"
+tools = ["python"]
+
+[runners]

@@ -1,0 +1,9 @@
+# Thread-scoped notation and conventions. Duplicate symbol keys fail parsing.
+# Use single-quoted TOML literal strings ('...') for raw LaTeX backslashes.
+# Example:
+# [symbols.q_param]
+# symbol = '$q$'
+# definition = 'Fix your exact normalization here.'
+# katex_macro = ['\cO', '\mathcal{O}']
+
+[symbols]
