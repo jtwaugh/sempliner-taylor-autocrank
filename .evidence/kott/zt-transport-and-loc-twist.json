@@ -44,11 +44,11 @@
     }
   },
   "referee": {
-    "verdict": "PASS",
+    "verdict": "GAP",
     "claim_hash": "cc76957820b0fc9bd5dbf4f22ae6371b9abfb74f0b5e709dc27f0fd7c2c8c53c",
     "reviewer": "driver:claude-code",
-    "notes": "All load-bearing identities re-derived and confirmed: (^tβ)^{-1}=^{t^{-1}}(β^{-1}) giving loc_{^tα}=conj_{t^{-1}}∘loc_α; π_w(^tβ)=π_wβ·t_w/σt_w giving ι^{^tα}_w=conj_{t_w}∘ι^α_w (target side, placement-independent); φ∘conj_a=^{φ(a)}φ without H^1 hypotheses; stabilizer γ=(^b1,^{c^{-1}}1) so z_{abc}=^{ν(b)} on E^glob-built sets (incl. W_{E/F,D}) and ^{ν(c^{-1})} on E^loc-built sets; the erratum c∈E^loc is justified. Checks are non-degenerate with sign and placement controls. Non-blocking: dangling \"see Notes\" reference; c-reading for E^loc_S implicit; §6.2 and p.17/p.72 excerpts still draft and should be marked verified to clear the taints.",
-    "recorded_at": "2026-12-08T07:41:26.193052Z",
+    "notes": "Steps 0, (1), (2) (loc and ι_w, extension and cocycle level) and (4) are correct; I re-derived the signs of conj_{t^{-1}}, t_w/σt_w and ^{ν(t)} by hand. The erratum about c ∈ E^loc and the W_{E/F,D}-is-glob-built correction are sound. The checks are non-tautological, with working sign controls and a refutation of the printed variant. The only defect is the internally inconsistent sign in the sentence citing the stabilizer for the unique γ in (3); the conclusion is right. The draft-excerpt taints remain and are outside this audit.\nGaps: (3) The derivation of the unique stabilizer twist γ has a sign slip. The proof says [[h-torsor-stabilizer]] gives ^{γ^{-1}}(^tα)=α for γ=(^{a'}1,^{b'}1), with a'=b^{-1}, b'=c. In that card the stabilizer element satisfies ^{γ}(^tα)=α. Read literally, the sentence gives ^tα=^{γ}α with γ=(^{b^{-1}}1,^{c}1), the inverse of the γ=(^b1,^{c^{-1}}1) stated right after \"i.e.\". All signs in item 3 (ν(b) versus ν(b^{-1}), ν(c^{-1}) versus ν(c)) depend on this. The final γ is correct: ^γβ=β(b/σb)(c/σc)=^tβ, and torsor_model.py confirms it. Fix: replace \"^{γ^{-1}}\" with \"^{γ}\" (so ^tα=^{γ^{-1}}α), or state the one-line direct computation.",
+    "recorded_at": "2026-12-08T15:52:45.393948Z",
     "check_file_hashes": {
       "cor_twist_loc_twist": "e9717ba2a4d7af9c879cd76f80d00c5f63b4b881dd5901eecdf0980ee48bff84",
       "iota_w_twist": "4ef3de573988c374ffb4fd901f13411e07be345b9b8bb9e5d682bfec3197f2e1",

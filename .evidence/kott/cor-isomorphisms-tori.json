@@ -1,11 +1,29 @@
 {
-  "checks": {},
+  "checks": {
+    "cor_descent_indep": {
+      "check_id": "cor_descent_indep",
+      "kind": "falsification",
+      "claim_hash": "7c816ff6513576423f1fde7bf9570a7f608e865b23065932ed56585be2985d2e",
+      "file_hash": "04c8f367bb5718d3d8390d8941395cd9bba439625e9440c76e320583980a84b0",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 2733,
+      "ran_at": "2026-12-08T07:55:26.473518Z",
+      "stdout_tail": "S3, M=F3[3 pts], T=F3(sign): |E|=162 negative controls fired: {'N1': False, 'N2': False, 'N3': False}\nS3, M=F3[3 pts], T=F3[3 pts]: |E|=162 negative controls fired: {'N1': True, 'N2': True, 'N3': True}\nV4, M=F2[4 pts], T=F2^2: |E|=64 negative controls fired: {'N1': False, 'N2': True, 'N3': False}\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "f105fe72c91f17834fcf3fac34c318b2911765c12f88cd7fe93db4c47cf539ea",
+    "verdict": "PASS",
+    "claim_hash": "7c816ff6513576423f1fde7bf9570a7f608e865b23065932ed56585be2985d2e",
     "reviewer": "driver:claude-code",
-    "notes": "The statement matches kott5 §7.2 p.73 verbatim, and the cocycle-level warning is correctly sourced to Lemma 7.2. The proof is a citation sketch: bijectivity is outsourced to Kottwitz without the comparison steps that make his theorem apply to these specific extensions; descent to coinvariants is missing; the local reduction is unargued; independence of a/alpha uses an uncited torsor property and a misstated z_t step. Several load-bearing upstreams are untested or have referee gaps.\nGaps: (1) Descent of cor_alpha to Galois coinvariants (cor(^sigma chi) ~ cor(chi)) neither proved nor attributed to the quoted theorem. (2) Transfer of Kottwitz [K](9.1) from his extension (over F-bar, limit) to this paper's E_3(E/F)_a with T(E)-values needs ext-uniqueness (referee gap), halg-independent-of-extension and t2-t3-h1-vanishing (untested); none cited. (3) Local case \"reduces to local Tate-Nakayama\" is asserted with no argument: infinite product over V_E, Shapiro over Gal-orbits of places, restricted-product/integrality from algebraicity, archimedean Tate cohomology. (4) Independence of a assumes H(E/F) is a single T_{2,E}(A)-orbit (h-torsor-stabilizer, needs referee), not cited. (5) Independence within a class: not shown that the identification E_alpha ~ E_alpha' underlying E_a is i_g / i_l, nor how the beta-component is reconciled. (6) \"z_t acts trivially on cohomology\" is ill-typed (z_t goes between different H^1 sets); needed z_t∘cor_alpha ~ cor_{t.alpha} is not given by zt-transport-and-loc-twist. (7) loc compatibility depends on cor-cocycle-twist(3) (referee gap) and silently composes with Z[V_E]_0 -> Z[V_E] / T_2 -> T_3; \"loc∘cor^glob = cor^loc\" is a type mismatch without that map. (8) D suppressed: b lies in T(A_D) but target is T(A_E); D=E is implicit and should be stated.\nUnused hypotheses: \"T split by E\" used only implicitly (definability of Hom(T_{3,E},T) over E, T(E)-valued cocycles); never invoked by name; not redundant",
-    "recorded_at": "2026-12-08T01:19:29.366026Z"
+    "notes": "Steps 0-5 re-derived and correct: algebraicity/equivariance of cor cocycles; descent formula cor(^sigma nu)=^{B_sigma}cor(nu) (cocycle identity at (sigma^-1, sigma theta, tau) and reindexing verified); independence within a class via cor-cocycle-twist(2) applied separately to the glob and loc parts; independence of a via z_t being the identity on representatives plus zt-transport(4); loc compatibility via (P), restriction commuting with coboundary, and Lemma 7.2 with chi-tilde=chi∘p; cocycle-level inequality via b_{^t alpha}^{-1}=b^{-1}N(chi~(t))R(t)^{-1} and an explicit Q(i) example (R(t)=i, s(i)=-i). Bijectivity is explicitly imported from Kottwitz [K] via the verified p.18 excerpt; acceptable in informal mode. The check script exercises nonequivariant nu, non-coboundary beta, nontrivial S3/V4 modules and three negative controls; receipt passed (not re-run by referee). Nits: dangling reference \"h-torsor-stabilizer (iv)\" (fact holds by a trivial coboundary computation); Statement writes chi(beta) for chi~(beta).",
+    "recorded_at": "2026-12-08T07:56:53.378972Z",
+    "check_file_hashes": {
+      "cor_descent_indep": "04c8f367bb5718d3d8390d8941395cd9bba439625e9440c76e320583980a84b0"
+    }
   },
   "human_signoff": null
 }

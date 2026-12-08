@@ -5,6 +5,7 @@ deps = [
     "kottwitz-kappa-properties",
     "kernel-of-loc-is-ker1",
     "local-global-restriction",
+    "kottwitz-localization-comparison",
 ]
 conventions = [
     "kappa",

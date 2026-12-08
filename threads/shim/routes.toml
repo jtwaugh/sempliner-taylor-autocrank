@@ -82,6 +82,15 @@ claims = [
 ]
 updated_at = "2026-12-08T01:17:47.335359Z"
 
+[routes.gap-p13-lemma21-central-lift]
+title = "Gap p.13: Lemma 2.1 central lift needs G(E)->G^ad(E) onto"
+status = "parked"
+summary = "Lemma 2.1 (p.13) says 'by the Hasse principle for adjoint groups' every x in ker^1(Gal(E/Q),G(E)) lifts to H^1(Gal(E/Q),Z(G)(E)). Hasse for G^ad only gives x^ad = 1 in H^1(Gal(E/Q),G^ad(E)). H^1(Z(E)) -> H^1(G(E)) -> H^1(G^ad(E)) is exact only when G(E) -> G^ad(E) is onto. By acceptability (2) and Hilbert 90 this holds iff Z(G) is connected. Proved: (3) and Lemma 4.2(2) under (L_E) = every ker^1 class has trivial image in H^1(Gal(E/Q),G(E)/Z(E)), which holds for connected Z(G) and is equivalent to transitivity. The obstruction for x is the class of a with x^ad = a sigma(a)^-1 in (G^ad(E)/im G(E))^Gal modulo im G^ad(Q), inside H^1(E,Z)^Gal. Over Qbar the lift always exists (Hasse for G^ad plus exactness), so it vanishes after inflating to a large enough finite D. A finite toy (lemma21_central_lift_toy.py) shows non-exactness for A > Inn, but no ker^1 witness was found."
+obstacle = "No proof and no counterexample at fixed acceptable E when Z(G) is disconnected. A counterexample needs ker^1(G) != 1, a disconnected Z(G), and a ker^1 class whose Qbar central lift zeta cannot be made inflated from E modulo delta(G^ad(Q)). If ker^1(Q,Z) -> ker^1(Q,G) is onto (a Kottwitz-type statement, not verified here), the obstruction lies in ker^1(E,Z(G)), which is 0 unless Grunwald-Wang special (8 | exponent of pi_0 Z, E special)."
+revisit_when = "A reference proves ker^1(Q,Z(G)) ->> ker^1(Q,G) for disconnected Z(G), or the user accepts (L_E) or connected Z(G) as a hypothesis."
+claims = ["label-transitivity"]
+updated_at = "2026-12-08T08:05:55.284520Z"
+
 [routes.imported-st-milne]
 title = "Imported hypotheses from [ST]/Milne"
 status = "parked"

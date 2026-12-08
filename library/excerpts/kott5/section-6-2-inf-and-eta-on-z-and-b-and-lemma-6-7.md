@@ -1,0 +1,16 @@
++++
+title = "Section 6.2 inf and eta_* on Z and B and Lemma 6.7"
+pages = "54,55"
+status = "draft"
++++
+
+[p.54] If $C\supset D\supset E\supset F$ are finite Galois extensions of $F$, then there are maps
+$$\inf_{C/D}:\mathcal B(E/F)_D\to\mathcal B(E/F)_C,\ (\gamma^{\mathrm{glob}},\gamma^{\mathrm{loc}})\mapsto(\inf_{C/D}\gamma^{\mathrm{glob}},\inf_{C/D}\gamma^{\mathrm{loc}}),\qquad \inf_{C/D}:\mathcal Z(E/F)_D\to\mathcal Z(E/F)_C,\ (\alpha^{\mathrm{glob}},\alpha^{\mathrm{loc}},\beta)\mapsto(\inf_{C/D}\alpha^{\mathrm{glob}},\inf_{C/D}\alpha^{\mathrm{loc}},\inf_{C/D}\beta),$$
+which induce a map $\inf_{C/D}:\mathcal H(E/F)_D\to\mathcal H(E/F)_C$. These maps are compatible with the map $T_{2,E}(\mathbb A_D)\hookrightarrow T_{2,E}(\mathbb A_C)$ and the actions of these groups. There are also maps
+$$\eta_{D/E,*}:\mathcal B(D/F)_C\to\mathcal B(E/F)_C,\ (\gamma^{\mathrm{glob}},\gamma^{\mathrm{loc}})\mapsto(\eta_{D/E}\circ\gamma^{\mathrm{glob}},\eta_{D/E}\circ\gamma^{\mathrm{loc}}),\qquad \eta_{D/E,*}:\mathcal Z(D/F)_C\to\mathcal Z(E/F)_C,\ (\alpha^{\mathrm{glob}},\alpha^{\mathrm{loc}},\beta)\mapsto(\eta_{D/E}\circ\alpha^{\mathrm{glob}},\eta_{D/E}\circ\alpha^{\mathrm{loc}},\eta_{D/E}\circ\beta),$$
+which induce a map $\eta_{D/E,*}:\mathcal H(D/F)_C\to\mathcal H(E/F)_C$. These maps are compatible with the map $\eta_{D/E}:T_{2,D}(\mathbb A_C)\to T_{2,E}(\mathbb A_C)$ (printed with a hooked arrow) and the actions of these groups.
+[p.55] If $B\supset C\supset D\supset E\supset F$ are finite Galois extensions of $F$, then $\inf_{B/C}\circ\inf_{C/D}=\inf_{B/D}$ and $\eta_{D/E,*}\circ\eta_{C/D,*}=\eta_{C/E,*}$ and $\inf_{B/C}\circ\eta_{D/E,*}=\eta_{D/E,*}\circ\inf_{B/C}:\mathcal H(D/F)_C\to\mathcal H(E/F)_B$. The following lemma follows immediately:
+
+**Lemma 6.7.** Suppose that $C\supset D\supset E\supset F$ are finite Galois extensions of $F$. Suppose also that $\boldsymbol\alpha_C\in\mathcal Z(C/F)$ and $\boldsymbol\alpha_D\in\mathcal Z(D/F)$ and $\boldsymbol\alpha_E\in\mathcal Z(E/F)$ satisfy $\eta_{C/D,*}\boldsymbol\alpha_C={}^{t'}\inf_{C/D}\boldsymbol\alpha_D$ and $\eta_{D/E,*}\boldsymbol\alpha_D={}^t\inf_{D/E}\boldsymbol\alpha_E$ with $t'\in T_{2,D}(\mathbb A_{D'})$ and $t\in T_{2,E}(\mathbb A_D)$. Then $\eta_{C/E,*}\boldsymbol\alpha_C={}^{t\eta_{D/E}(t')}\inf_{C/E}\boldsymbol\alpha_E$.
+
+(Printed as "$t'\in T_{2,D}(\mathbb A_{D'})$"; the intended ring is $\mathbb A_C$, as in the p.72 statement of the composition rule.) [p.55 cont.] $\boldsymbol\alpha=(\alpha^{\mathrm{glob}},\alpha^{\mathrm{loc}},\beta)$ gives $\mathcal E^{\mathrm{glob}}(E/F)_{D,\boldsymbol\alpha}=\mathcal E^{\mathrm{glob}}(E/F)_{D,\alpha^{\mathrm{glob}}}$ and $\mathcal E^{\mathrm{loc}}(E/F)_{D,\boldsymbol\alpha}=\mathcal E^{\mathrm{loc}}(E/F)_{D,\alpha^{\mathrm{loc}}}$ (the extensions arising from $\alpha^{\mathrm{glob}},\alpha^{\mathrm{loc}}$), $\mathcal E_3,W_{E/F,D}$ pushouts of the glob one, $\mathcal E_2,\mathcal E^{\mathrm{loc}}_S,W_{E_w/F_v,D}$ pushouts of the loc one, and $\mathrm{loc}_{\boldsymbol\alpha}=\mathrm{loc}_\beta=i_{\beta^{-1}}:\mathcal E^{\mathrm{glob}}(E/F)_{D,\boldsymbol\alpha}\to\mathcal E_2(E/F)_{D,\boldsymbol\alpha}$, $e_{\alpha^{\mathrm{glob}}}(\sigma)\mapsto\beta(\sigma)^{-1}e_{\alpha^{\mathrm{loc}}}(\sigma)$, extending $\mathcal E^{\mathrm{glob}}(E/F)^0_D\hookrightarrow T_{2,E}(\mathbb A_D)$.

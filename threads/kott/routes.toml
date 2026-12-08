@@ -10,6 +10,15 @@ revisit_when = ""
 claims = ["b-element-transport"]
 updated_at = "2026-12-08T01:09:51.586309Z"
 
+[routes.eloc-z1-commuting-objection]
+title = "Z^1 place-by-place decomposition of E^loc cocycles: commuting objection resolved by N_S"
+status = "succeeded"
+summary = "Referee worried that assembling local cocycles needs pairwise-commuting nu_w across places (GL_2 counterexample) under the workspace zalg convention (nu: T_{2,E} -> G over A_D). kott5 §7.1(1) p.68 uses for E^loc_{D,S} the place-supported condition N_S = {(nu_w): nu_w in X_*(G)(D_w), almost all 1}; nu-bar(x)=prod_w nu_w(x_w) with nu_w(x_w) in the w-factor G(D_w) of G(A_{D,S}), so different places commute automatically and the Z^1 decomposition is TRUE at cocycle level. Even under a T_2-reading, nu_w extended by 1 off the w-factor commute. The objection applies only to the E_2/E^glob condition N (one D-rational nu up to conjugacy). checks/local_global_restriction.py block A (GL_2 pos/neg) and B (finite model; cross-place N' breaks res_v)."
+obstacle = "zalg convention summarises §2.2 and is silent on E^loc's N_S; cards using Z^1_alg(E^loc) should cite §7.1(1)."
+revisit_when = ""
+claims = ["local-global-restriction"]
+updated_at = "2026-12-08T07:59:06.113869Z"
+
 [routes.erratum-c-in-eloc]
 title = "Erratum: c should lie in E^loc in the z_abct / inf_abct formulas (p.17, p.70, p.72)"
 status = "succeeded"
@@ -90,6 +99,15 @@ obstacle = ""
 revisit_when = ""
 claims = ["nakayama-map"]
 updated_at = "2026-12-08T06:05:47.546217Z"
+
+[routes.erratum-res-dprime]
+title = "Errata in res_u / res_{D'_v/F_v} paragraph (p.15, p.70)"
+status = "succeeded"
+summary = "p.70: target of res_{D^0_v/F_v} printed H^1_alg(W_{E^0_v/F_v,D_u},G(D^0_v)), should be W_{E^0_v/F_v,D^0_v}; '(res_{D^0_u/F_v} does not depend...)' should be D^0_v; the middle term of res_u is printed Z^1_{X_*(G)(D_w)}(...|Gal(D/F)_u, G(A_{D,S})) but the condition must be N_S (restricted along Gal_u), only the u-part is used after functoriality C; 'res_{sigma u} = sigma_* res_u' holds on H^1 only (on cocycles up to the coboundary by pr_{sigma u} phi(e(sigma))). p.15: map named res_{E'_v/Q_v} though base is F_v, and res_w for res_u. PNG p.70 verified."
+obstacle = "Printed typos; harmless once corrected."
+revisit_when = ""
+claims = ["local-global-restriction"]
+updated_at = "2026-12-08T07:59:06.125298Z"
 
 [routes.erratum-w-glob-in-other-groups]
 title = "Erratum: W_{E/F,D,a} wrongly grouped with the E^loc-built cocycle sets in the abct twist (p.17, p.70-72)"

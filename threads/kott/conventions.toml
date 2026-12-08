@@ -73,6 +73,11 @@ symbol = '$\mathrm{loc}_{\mathfrak a}$'
 definition = "Map of extensions E^glob(E/F)_{D,a} -> E_2(E/F)_{D,a}, e_glob(sigma) -> beta(sigma)^{-1} e_loc(sigma) (= i_{beta^{-1}}); on algebraic cocycles loc_a = (loc_a^*)^{-1}."
 source_notation = "kott5 §1 p.2; §6.2 p.55; §7.1 p.69"
 
+[symbols.n_s_loc]
+symbol = '$\mathcal N_S$'
+definition = "Algebraicity condition for E^loc(E/F)_{D,S,a} with coefficients G(A_{D,S}): N_S = {(nu_w)_{w in S_E}: nu_w in X_*(G)(D_w), nu_w = 1 for almost all w}, D_w = D (x)_E E_w = prod_{u|w} D_u; nu-bar(x) = (nu_w(x_w))_w with nu_w(x_w) in the w-factor G(D_w) of G(A_{D,S}) (place supported, so components at different places commute); g acts by Int(g_w) on nu_w, sigma in Gal(D/F) by (^sigma nu)_{sigma w} = sigma o nu_w o sigma^{-1}. Basic: each nu_w factors through Z(G). NOT the T_{2,E}-type condition used for E_2/E^glob."
+source_notation = "kott5 §7.1(1) p.68"
+
 [symbols.nu]
 symbol = '$\boldsymbol\nu_\phi$'
 definition = "The (unique, Lemma 7.1) algebraic homomorphism with phi|_{E^0} = nu_phi."

@@ -1,11 +1,29 @@
 {
-  "checks": {},
+  "checks": {
+    "inflation_eta_tower": {
+      "check_id": "inflation_eta_tower",
+      "kind": "falsification",
+      "claim_hash": "3dba88e91b6f616a41537d3bacf530cb0fed30928c67a658b62cf5610184a48a",
+      "file_hash": "643482599e18e9578bfa11fb38689541ae419a658a5c36f66516e2bca3f182a8",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 256,
+      "ran_at": "2026-12-08T15:49:46.368345Z",
+      "stdout_tail": "fails: 0\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
   "referee": {
     "verdict": "GAP",
-    "claim_hash": "081aa84cd012cc6ab7585b7a9253a417342c9685c285d80ce6c5730b1ec8ae81",
+    "claim_hash": "3dba88e91b6f616a41537d3bacf530cb0fed30928c67a658b62cf5610184a48a",
     "reviewer": "driver:claude-code",
-    "notes": "The overall structure (define t by transitivity, compose inf, z_t, eta^*, then use the stabilizer twist rule and Lemma 6.7) is right, and the loc-rule and composition algebra check out once the commutation identities are granted. But the card rests on unproved, uncarded cross-tower facts: well-definedness of eta_* and inf on H, Lemma 6.7, and how z_t commutes with inf and eta^*. Injectivity of inf on H^1_alg is asserted by a generic inflation argument that does not apply here. Smaller omissions: products, the nu formula, and the E/E case. The excerpt's \"c in E^glob\" is a source typo for E^loc (per Cor 6.6 and upstream (3)). No checks exist for this card.\nGaps: (1) inf_{D/E}: H(E/F)->H(E/F)_D and eta_{D/E,*}: H(D/F)->H(E/F)_D never constructed; that eta_* of the D/F fundamental classes lands in [alpha_{E/F,D}] (norm/inflation compatibility of Nakayama-Tate and local classes) is assumed. (2) Lemma 6.7 (eta_{C/E,*}a_C = ^{t eta(t')} inf_{C/E} a_E) cited but not in the dependency DAG; its derivation needs transitivity of eta_*/inf and eta_* o inf = inf o eta_*, unstated. (3) Cross-tower identities z_t o eta^* = eta^* o z_{eta(t)}, z_t o inf = inf o z_t, inf_{C/D} o eta^*_{D/E} = eta^* o inf_{C/D}, and loc commuting with inf and eta^* asserted without proof; upstream zt-transport only covers a single tower. (4) Injectivity of inf_{D/E} on H^1_alg claimed via generic \"inflation is injective\", which does not apply (different kernels E^0_E vs E^0_D, coefficients G(A_E) vs G(A_D)); needs an argument moving the coboundary element into G(A_E) using algebraicity. (5) Injectivity of eta^* \"from definition\" silently needs eta^0: T_{2,D}->T_{2,E} to be an epimorphism of protori plus uniqueness of nu (Lemma 7.1). (6) Properties not proved: preservation of products; nu_{inf_t phi} = nu_phi o eta (needs nu_{inf phi}=nu_phi, nu_{eta^* psi}=nu_psi o eta; the first is also used silently in the loc rule); inf_{E/E,t}=z_t (needs inf_{E/E}=eta_{E/E}=id).\nUnused hypotheses: none (statement under-specifies G and the coefficient rings per ?, rather than over-assuming)",
-    "recorded_at": "2026-12-08T01:23:59.161166Z"
+    "notes": "Lemma P, the η^*/inf constructions, the explicit formula (*), the 3a–3f identities, independence of t/𝔞_D/𝔞_E, injectivity (Galois descent for inf; η^0 faithfully flat because the lattice map is injective; Lemma 7.1 cancellation), the loc rule and the composition law all check out at the level of pairs, with correct signs and errata (c∈E^loc, [D_u:E_w], A_C). One minor gap: pointwise products are not covered. Taints: six of seven cited excerpts are drafts. Check-script weaknesses (non-blocking): γ is always 1 because α_D is built through the section, so the ν(γ)^{-1} term of (*) is never exercised; the ν(t) twist in T5 is a central, Galois-fixed coboundary that acts trivially and S kills the t-term, so the loc-rule twist is untested; the η^* injectivity test is the trivial a↦ae on Z/3.\nGaps: \"Commutes with products\" is proved only as G1×G2 (componentwise, §4), but in this thread (zt-transport card, kott5 p.16) it means the pointwise product of cocycles (ψφ)(e)=ψ(e)φ(e). That version is not argued for inf_{D/E,t}. It follows from (*) when ψ is Z(G)-valued, but the card does not state the hypothesis, the one-line reordering argument, or the twisted-group compatibility.",
+    "recorded_at": "2026-12-08T15:52:41.618669Z",
+    "check_file_hashes": {
+      "inflation_eta_tower": "643482599e18e9578bfa11fb38689541ae419a658a5c36f66516e2bca3f182a8"
+    }
   },
   "human_signoff": null
 }
