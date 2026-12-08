@@ -16,11 +16,11 @@
     }
   },
   "referee": {
-    "verdict": "FAIL",
-    "claim_hash": "bda7a4eefa94375cdf699c64aab44b315b553969aa9cb3be8a0525dd8391ca98",
+    "verdict": "PASS",
+    "claim_hash": "a180561afbffe3211f331de6d6895711cc930b1d9805d2963a79d92bba265c39",
     "reviewer": "claude-opus-5-5 blind subagent",
-    "notes": "The two main isomorphisms (kott5 Lemma 6.2) are proved correctly: Shapiro + natural UCT (Tor term vanishes) + Chebotarev surjectivity onto H^ab. But the Statement carries an extra refinement that is false for an empty place set and unproved in general, with a dangling reference to Notes. Fix by restricting the refinement to nonempty S and proving it (the same argument works), or by deleting it.\nCritical errors: The Statement's \"More precisely\" refinement (\"for any Gal(D/F)-stable set of places, the kernel of the second map is coker(⊕_w Gal(D_{u(w)}/E_w)^ab⊗A → Gal(D/E)^ab⊗A)\") is false for the empty set: the kernel is 0 but the coker is H^ab⊗A ≠ 0 (e.g. H=A3, A=Z); the card's own check script exhibits this. It needs the hypothesis S nonempty.\nGaps: The refinement is asserted in the Statement but explicitly not proved (\"not used here; see Notes\"), and no Notes section exists. \"The second map\" for a general S and the index set of w are not defined. Order-only comparison in the check; fincoh helpers not inlined; card state Stale.\nUnused hypotheses: A finitely generated (redundant: works for any abelian A); E/F Galois (only D/E Galois is used); Gal(D/F)-stability is used only by the unproved refinement.",
-    "recorded_at": "2026-12-08T06:37:40.314589Z",
+    "notes": "Both isomorphisms are proved correctly. Coinvariants of induced modules give the first. The second uses the long exact homology sequence, Shapiro (alpha is the sum of corestrictions), the natural UCT isomorphism H_1(G,A)=G^ab⊗A (Tor term vanishes since H_0=Z), and Chebotarev for D/E, which makes the decomposition groups jointly generate H^ab; so alpha is onto and beta injective. The image is identified with Z[V_E]_0⊗A via degree compatibility. The proof is faithful to the kott5 sketch and the conventions match. The falsification script is non-trivial: Smith normal form coinvariants, an independently computed cokernel, and positive and negative controls over S3, V4, D4. Its only issue is a stale comment and control (lines 130-135) about a \"Gal-stable set\" refinement no longer in the Statement.\nUnused hypotheses: \"A finitely generated\" and \"E/F Galois\" are never used; both are genuinely redundant (the argument works for any abelian A with trivial action, and only D/E Galois, which follows from D/F Galois, is needed). They are inherited from kott5 Lemma 6.2, not signs of a missing argument.",
+    "recorded_at": "2026-12-08T06:46:19.088706Z",
     "check_file_hashes": {
       "coinvariants_place_lattices": "e3619e3e77bc8ad38bc29afeab280dcfa028bc02a432e2a69ce8b2e18550bc73"
     }
