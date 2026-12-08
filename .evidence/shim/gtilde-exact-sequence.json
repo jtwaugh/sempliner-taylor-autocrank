@@ -3,12 +3,12 @@
     "gtilde_labels": {
       "check_id": "gtilde_labels",
       "kind": "falsification",
-      "claim_hash": "1480e8af9f7e52040e7527d9fae6c395f87a67e739b909e711fbb77154a765ab",
+      "claim_hash": "5211f0f0d0e24f6f9695b040c0c07a425c15f12c890cec561b6abfc9d9bb6bb0",
       "file_hash": "84d87628f273a3b52a7b174512a279f8bfa827ce5067962d704264549d739a2c",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 75774,
-      "ran_at": "2026-12-08T06:07:28.922439Z",
+      "duration_ms": 70764,
+      "ran_at": "2026-12-08T07:14:41.670996Z",
       "stdout_tail": "== Galois action on G(E): transpose-inverse\npsi #0: |G~(A)|=768 |psiG(A)|=384 image=2/2\n   labels=2304 orbit=2304 |stab|=8 |phiG(Q)|=8\npsi #1: |G~(A)|=384 |psiG(A)|=192 image=2/2\n   labels=2304 orbit=2304 |stab|=4 |phiG(Q)|=4\npsi #2: |G~(A)|=384 |psiG(A)|=192 image=2/2\n   labels=2304 orbit=2304 |stab|=4 |phiG(Q)|=4\npsi #3: |G~(A)|=384 |psiG(A)|=192 image=2/2\n   labels=2304 orbit=2304 |stab|=4 |phiG(Q)|=4\n== Galois action on G(E): trivial\npsi #0: |G~(A)|=2304 |psiG(A)|=2304 image=1/2\n   labels=2304 orbit=2304 |stab|=48 |phiG(Q)|=48\npsi #1: |G~(A)|=384 |psiG(A)|=192 image=2/2\n   labels=2304 orbit=2304 |stab|=4 |phiG(Q)|=4\npsi #2: |G~(A)|=384 |psiG(A)|=192 image=2/2\n   labels=2304 orbit=2304 |stab|=4 |phiG(Q)|=4\npsi #3: |G~(A)|=384 |psiG(A)|=192 image=2/2\n   labels=2304 orbit=2304 |stab|=4 |phiG(Q)|=4\nOK: G~ is a group, exact sequence holds in the toy, label action transitive with the stated stabilizer.\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -17,12 +17,12 @@
     "gtilde_quotient": {
       "check_id": "gtilde_quotient",
       "kind": "falsification",
-      "claim_hash": "1480e8af9f7e52040e7527d9fae6c395f87a67e739b909e711fbb77154a765ab",
+      "claim_hash": "5211f0f0d0e24f6f9695b040c0c07a425c15f12c890cec561b6abfc9d9bb6bb0",
       "file_hash": "40ad6f1119c6cdf04a84a004a89702f3ae9ea03b969ada96adf0cb7a9e18a45b",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 608,
-      "ran_at": "2026-12-08T06:07:29.537656Z",
+      "duration_ms": 559,
+      "ran_at": "2026-12-08T07:14:42.237752Z",
       "stdout_tail": "== action: trivial on GL2(F3), inversion on Z/4\npsi#0: |G~(A)|=3538944 |N|=384 |psiG(A^inf)|=18432 image=2/8 finite-adelic kernel=2\npsi#1: |G~(A)|=294912 |N|=384 |psiG(A^inf)|=1536 image=2/8 finite-adelic kernel=4\npsi#2: |G~(A)|=3538944 |N|=384 |psiG(A^inf)|=18432 image=2/8 finite-adelic kernel=2\npsi#3: |G~(A)|=294912 |N|=32 |psiG(A^inf)|=18432 image=2/8 finite-adelic kernel=2\npsi#4: |G~(A)|=49152 |N|=32 |psiG(A^inf)|=1536 image=4/8 finite-adelic kernel=4\npsi#5: |G~(A)|=49152 |N|=32 |psiG(A^inf)|=1536 image=4/8 finite-adelic kernel=4\npsi#6: |G~(A)|=49152 |N|=32 |psiG(A^inf)|=1536 image=4/8 finite-adelic kernel=4\n== action: transpose-inverse on GL2(F3), inversion on Z/4\npsi#0: |G~(A)|=196608 |N|=64 |psiG(A^inf)|=3072 image=4/8 finite-adelic kernel=4\npsi#1: |G~(A)|=98304 |N|=64 |psiG(A^inf)|=1536 image=4/8 finite-adelic kernel=4\npsi#2: |G~(A)|=98304 |N|=32 |psiG(A^inf)|=3072 image=4/8 finite-adelic kernel=4\npsi#3: |G~(A)|=98304 |N|=32 |psiG(A^inf)|=3072 image=4/8 finite-adelic kernel=4\npsi#4: |G~(A)|=98304 |N|=64 |psiG(A^inf)|=1536 image=4/8 finite-adelic kernel=4\npsi#5: |G~(A)|=98304 |N|=32 |psiG(A^inf)|=3072 image=4/8 finite-adelic kernel=4\npsi#6: |G~(A)|=49152 |N|=32 |psiG(A^inf)|=1536 image=4/8 finite-adelic kernel=4\nOK: p.52 group, embeddings, image and quotient exact sequence confirmed in the toy; Z(G)(E)-quotient and finite-adelic image refuted.\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -30,11 +30,15 @@
     }
   },
   "referee": {
-    "verdict": "FAIL",
-    "claim_hash": "e0c80f9ad92c05ecb585831a6fd0b99164d2e9c1ff24a711ff0b2ef7d282a5bc",
+    "verdict": "PASS",
+    "claim_hash": "5211f0f0d0e24f6f9695b040c0c07a425c15f12c890cec561b6abfc9d9bb6bb0",
     "reviewer": "driver:claude-code",
-    "notes": "The group-closure and kernel/image computations for the unquotiented G~(A) are essentially right, and the toy check confirms them on finite places. The card's Statement departs from shim2 p.52: it uses a finite-adelic definition, mismatched with a full-adelic H^1, and a quotient by Z(G)(E) that makes zeta ill-defined instead of the paper's quotient by closure(Z(G)(Q) psiG(R)). The left term drops a closure. The card should be restated to match the paper's G~(A)/closure(Z(G)(Q) psiG(R)) formulation with the closure/continuity argument, and the check extended or scoped accordingly.\nCritical errors: (1) The stated sequence quotients G~ by Z(G)(E) via z -> (^z 1, z^{-1}), but zeta(^z1, z^{-1}) = ^z1 != 1 for z notin Z(G)(Q), so the map G~/Z(G)(E) -> ker(Z^1 -> H^1) is not well-defined; the paper (p.52) instead quotients G~(A) by closure(Z(G)(Q) psiG(R)), on which zeta is trivial. (2) The card defines G~(A^infty) with g in G(A^infty_E) and imposes the condition (loc zeta)^g psi = psi at finite places only, but states the image as ker(Z^1 -> H^1(Gal, psiG(A_E))), which involves the full adeles; this definition gives the image ker(Z^1 -> H^1(psiG(A^infty_E))) and drops the archimedean condition, so it differs from the paper's definition and from the card's own target.\nGaps: Closures ignored: the paper's left term is psiG(A^infty)/closure(Z(G)(Q)), and the identification of ker(zeta) on the quotient G~(A)/closure(Z(Q) psiG(R)) is not argued (needs Z^1 discrete, so zeta is continuous). The proof does not state that the psi-twisted action on G(A_E) factors through Gal(E/Q) (psi is an E^loc cocycle; needs basicness, so its restriction to the kernel is central) or that zeta is inflated. Inverses and identity in G~ are not checked. The embedding of Z(G)(E) is not verified (that it satisfies the defining condition and is an injective homomorphism). The image equivalence is asserted without the twisted-coboundary computation g(^psi sigma(g))^{-1}. The tainted upstream rsd-category-composition is cited but not used. Bound check gtilde_labels tests only finite-place G~(A), with no archimedean place, no closure quotient and no Z(G)(E) quotient, so it does not test the stated sequence.\nUnused hypotheses: The archimedean component of psi and the restriction of g to G(A^infty_E) play no role in the proof; the Z(G)(E)-quotient in the Statement is never justified.",
-    "recorded_at": "2026-12-08T01:26:05.486431Z"
+    "notes": "Hand-checked every manipulation: the twisted action is well defined via basicness; (†) sigma*g = zeta g is correct; closure, inverses, and the embeddings z -> (^z1, z^{-1}) and g -> (1,g) verified; image = {zeta : [loc zeta] = 1 in H^1(Gal, psiG(A_E))} via zeta^{-1} = dx and zeta = d(x^{-1}), archimedean place included; N is normal (conjugation preserves psiG(A) and acts place by place; closure of a normal subgroup is normal) and lies in the clopen ker zeta; ker/N is identified with psiG(A^inf)/closure(Z(G)(Q)) because the projection is open (p^{-1}(closure S) = closure(p^{-1}(S)), p^{-1}(S) = Z(G)(Q) psiG(R)). Matches the p.52 excerpt. Checks are non-degenerate (archimedean place, nontrivial Galois action on the centre, independent image computation, NEG2 shows the archimedean place matters, exactness by counting); closures are not exercised in the finite toys but are handled rigorously in prose.\nUnused hypotheses: C, L, compactness of res_{C/R}psi G^ad(R), and acceptability of E are unused; genuinely redundant (excerpt states G~ is independent of C and a).",
+    "recorded_at": "2026-12-08T07:16:30.836691Z",
+    "check_file_hashes": {
+      "gtilde_labels": "84d87628f273a3b52a7b174512a279f8bfa827ce5067962d704264549d739a2c",
+      "gtilde_quotient": "40ad6f1119c6cdf04a84a004a89702f3ae9ea03b969ada96adf0cb7a9e18a45b"
+    }
   },
   "human_signoff": null
 }

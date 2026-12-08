@@ -1,11 +1,29 @@
 {
-  "checks": {},
+  "checks": {
+    "halg_independent_model": {
+      "check_id": "halg_independent_model",
+      "kind": "falsification",
+      "claim_hash": "2110b04b5389b2182ba29383c432588ec4354d349fb4b5d073cc2b88c7d1c65e",
+      "file_hash": "9de4c220449cd5520ea361ff8b09cbfc83f5b41a1eb8809add8f8cd1690665f8",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 68,
+      "ran_at": "2026-12-08T07:13:25.292483Z",
+      "stdout_tail": "nontrivial (a,phi) pairs: 128 of 256\nRESULT: PASS\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "db9850b063d15b598b85dfd938756926fb46e13d19326c61c9e9eeb100629b00",
+    "verdict": "PASS",
+    "claim_hash": "2110b04b5389b2182ba29383c432588ec4354d349fb4b5d073cc2b88c7d1c65e",
     "reviewer": "driver:claude-code",
-    "notes": "Parts (1) and (2) are correct: G-stability gives stability of Z^1_alg, and the computation phi(a e a^{-1}) = phi(a) phi(e) (^e phi(a))^{-1} = ^{nu(a)}phi(e) is right because E^0 acts trivially. Part (3) is right in outline but rests on an upstream lemma whose hypotheses (finite group, abstract H^1) do not match this statement, skips the routine functoriality checks, and asserts non-triviality without an example. Two statement hypotheses are unused, one of them ill-typed. No Lean or Python checks are attached.\nGaps: (a) Step (3) invokes ext-uniqueness, which is stated for finite G, symbol extensions E_alpha and abstract cohomology; the statement does not assume Gamma finite or say which H^1 vanishes, and does not note that every extension is isomorphic to some E_alpha. (b) Unstated: pullback along an isomorphism of extensions preserves Z^1_alg (needs identity on E^0) and commutes with the G-action (needs compatibility over Gamma), so it descends to H^1_alg. (c) \"Non-trivial in general\" for the cocycle-level automorphisms is asserted without proof or example; it fails for abelian G with trivial action, though e.g. Gamma=Gal(C/R) acting on E^0=G=C^x with nu=id is a witness. (d) Upstream ext-uniqueness still has open Referee-gap status.\nUnused hypotheses: Gamma-stability of N (only G-stability is used); the condition \"^{nu(e)}nu = nu\" is never used and does not typecheck as written (nu(e) is undefined for e not in E^0).",
-    "recorded_at": "2026-12-08T01:22:33.884151Z"
+    "notes": "(1)-(3c) are all correct. (2) is verified line by line. (3b) shows from H^1=0 alone, with no finiteness, that every automorphism of the extension is conj_a, so any two isomorphisms induce the same map on H^1_alg. The C^x ⋊ Gal(C/R) witness (i sigma i^{-1} = -sigma) correctly shows the action on cocycles is non-trivial, and \"in general\" is honestly qualified. The finite check script has non-trivial content: Hilbert 90 model, full enumeration of cocycles and automorphisms, Aut equals inner, orbits preserved, explicit witness. Nit: its line-35 \"completeness\" check is tautological, and it only covers abelian G.\nUnused hypotheses: Gamma-stability of N and the clause ^{nu(e)}nu=nu are not used; the proof flags both and refers to Notes. They are genuinely redundant for this card.",
+    "recorded_at": "2026-12-08T07:16:11.632037Z",
+    "check_file_hashes": {
+      "halg_independent_model": "9de4c220449cd5520ea361ff8b09cbfc83f5b41a1eb8809add8f8cd1690665f8"
+    }
   },
   "human_signoff": null
 }

@@ -124,6 +124,31 @@ def run(name, md, expect_trans, expect_unique, test_z=True):
     g0 = ({s: P.rand(rng) for s in G}, {s: P.rand(rng) for s in G})
     nG = len(md.gammas(x, md.actB(g0, x)))
     check((nG == 1) == expect_unique, f"{name}: uniqueness of gamma: {nG} solutions, expected unique={expect_unique}")
+    # full stabilizer in B x T (Cor. 6.6, first sentence), brute force over ALL gamma in C^1 x C^1 (small models only)
+    if len(md.C1P) ** 2 * len(M.elements()) <= 1_000_000:
+        full = set()
+        for t in M.elements():
+            xt = md.actT(t, x)
+            for gg in md.C1P:
+                for gl in md.C1P:
+                    if md.actB((gg, gl), xt) == x:
+                        full.add((tuple(sorted(gg.items())), tuple(sorted(gl.items())), t))
+        # predicted: ((^a1, ^b1), b + c - a), a in Gl-source P, b in L-source P, c in M^G ; ^a1 = coboundary of a (additively -da... via delta on P)
+        pred_full = set()
+        for a_ in P.elements():
+            da = tuple(sorted(delta(P, a_).items()))
+            for b_ in P.elements():
+                db = tuple(sorted(delta(P, b_).items()))
+                for c_ in MG:
+                    tt = M.add(M.sub(lin(md.iL, b_, n), lin(md.iG, a_, n)), c_)
+                    pred_full.add((da, db, tt))
+        # sign conventions: (^a1)(g) = a/(ga) = delta; stab t = bc/a
+        check(full == pred_full, f"{name}: full Stab_(BxT) = {{((^a1,^b1), b+c-a)}} (|full|={len(full)}, |pred|={len(pred_full)})")
+    # uniqueness of gamma sampled repeatedly
+    for _ in range(4):
+        g1 = ({s: P.rand(rng) for s in G}, {s: P.rand(rng) for s in G})
+        if expect_unique:
+            check(len(md.gammas(x, md.actB(g1, x))) == 1, f"{name}: gamma unique (sample)")
     print(f"{name}: transitive={tr} |Stab|={len(St)} =|Gl+L+M^G| {len(St)==len(pred)} #gamma={nG}")
     if not test_z:
         return

@@ -112,3 +112,12 @@ obstacle = "Possible fix: adjust at a place where T is elliptic using ker(H^1(Q_
 revisit_when = "re-read of [ST]/kott5 definition of E^loc and G-basic local classes"
 claims = ["density-finite-orbit-points"]
 updated_at = "2026-12-08T05:57:18.587190Z"
+
+[routes.typo-p19-nu-product]
+title = "Possible typo p.19: nu_{psi phi}"
+status = "succeeded"
+summary = "p.19 prints nu_{psi phi} = nu_psi nu_psi; presumably nu_psi nu_phi. Not used by rsd-category-composition."
+obstacle = ""
+revisit_when = ""
+claims = ["rsd-category-composition"]
+updated_at = "2026-12-08T07:11:39.052199Z"

@@ -3,26 +3,41 @@
     "rsd_composition": {
       "check_id": "rsd_composition",
       "kind": "falsification",
-      "claim_hash": "ec7c5280c9779f2eb27d525830de6ebb7400875400f8634619eae54c820ec8ec",
+      "claim_hash": "e4a566e5c3e8bcb990fafe8156a755030f69ff80bbb6ab72b380e8419f0a66f1",
       "file_hash": "4b60032810cedcea0b81a70e781864171a516375f1060a8794b34331019be1a5",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 554,
-      "ran_at": "2026-12-08T01:14:49.488705Z",
+      "duration_ms": 566,
+      "ran_at": "2026-12-08T07:14:42.828322Z",
       "stdout_tail": "negative controls rejected: {'g-order': 39, 'intro-literal': 33, 'phi-order': 7}\nOK: RSD composition law (p.51) closes, is associative and unital; Label map is functorial and equivariant; reordered/intro-literal variants fail.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
+    "rsd_composition_twisted": {
+      "check_id": "rsd_composition_twisted",
+      "kind": "falsification",
+      "claim_hash": "e4a566e5c3e8bcb990fafe8156a755030f69ff80bbb6ab72b380e8419f0a66f1",
+      "file_hash": "6d3d8bb63efdd5ff4ca5fe0519ce9e0633dc52fe51cebb7bb5445e35e7b73729",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 101,
+      "ran_at": "2026-12-08T07:14:42.936058Z",
+      "stdout_tail": "negative controls rejected: {'phi-order': 4} of 60\nOK: twisted-product composition with non-trivial inner form, non-surjective non-central f2.\n",
       "stderr_tail": "",
       "lean_axioms": null,
       "lean_signature": null
     }
   },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "ec7c5280c9779f2eb27d525830de6ebb7400875400f8634619eae54c820ec8ec",
+    "verdict": "FAIL",
+    "claim_hash": "e4a566e5c3e8bcb990fafe8156a755030f69ff80bbb6ab72b380e8419f0a66f1",
     "reviewer": "driver:claude-code",
-    "notes": "The core cocycle identity f2 f1 psi1 = ^{(g2 f2(g1))^{-1}} psi3 (f2(phi1)phi2)^{-1} and associativity were checked by hand and are correct. The card does not prove the composite is a morphism: basicness of f2(phi1)phi2, Q-rationality of f2 o f1 into the right inner form, and the C/U conditions are missing, and the parenthetical conj_g o f claim is unproved. The Statement's f(C1)=C2 contradicts the source's inclusion. The falsification script only exercises trivial (coboundary) twists and inner automorphisms of one group, so it cannot detect the basicness or inner-form gaps.\nGaps: (G1) basicness/algebraicity of the composite cocycle f2(phi1)phi2 never argued; f2 need not map Z(G2) into Z(G3), so it is unclear that the composite lies in Z^1_alg(E_3,G3(E))_basic; (G2) no proof that f2(phi1) is a cocycle of phi2 G3, that ^{f2(phi1)}(phi2 G3) = (f2(phi1)phi2)G3, or that f2 o f1 : G1 -> (f2(phi1)phi2)G3 is defined over Q; (G3) composite C-condition (needs inner-twist identification of conjugacy classes) and U-condition (g2 f2(g1 f1(U1) g1^{-1}) g2^{-1} in U3) not checked; (G4) the Statement's claim that conj_g o f maps psi1 G1(A) into psi2 G2(A) is unproved; the \"combining\" step silently uses ^h_tw(chi phi^{-1}) = (^h chi) phi^{-1}; (G5) the unit (1,1,id) is never shown to be a morphism or two-sided unit; Statement misquotes the source: f(C1)=C2 instead of f(C1) subset C2, and drops alg/basic, acceptability and the psi G^ad(R)-compact condition; the toy check only has phi = +-coboundary (no genuine inner forms), f = inner automorphisms (centre to centre), Gamma = Z/2 with no gerb kernel, so basicness and non-trivial twists are untested\nUnused hypotheses: f(C1)=C2 (misquoted as equality; source has inclusion); conj_g f(U1) in U2; kappa-bar(psi)=lambda(C); compactness of res psi G^ad(R) / compactifying; minuscule C; basic condition on phi. C/U/basic are needed for the composite to be a morphism (gap); kappa-bar, compactness and minuscule are genuinely unneeded for the cocycle identity",
-    "recorded_at": "2026-12-08T06:30:15.552007Z",
+    "notes": "Cocycle/twisted-product algebra (Steps 1-cocycle, 2, 3, 4), the C/U conditions, unit and associativity are correct for the weakened category in the card's Statement. The claim that the composite stays alg/basic, needed for the paper's RSD, rests on a false general functoriality assertion and appears to fail for non-centre-preserving f2. Statement deviates from conventions; Step 3 depends on a draft excerpt; checks cannot detect the basicness issue.\nCritical errors: Step 1 (alg/basic branch) asserts Z^1_alg(.)_basic is functorial for arbitrary Q-homomorphisms and that \"no assumption that f2 maps Z(G2) into Z(G3) is ... needed\"; false in general since nu_{f(phi)} = f o nu_phi need not be central (e.g. G_m -> GL2, t -> diag(t,1)). Sketch inside RSD: m1=(phi1,1,id):(U(1),loc phi1^{-1},0,U)->(U(1),1,0,U), m2=(1,1,diag(t,1)):(U(1),1,0,U)->(U(2)_definite,1,0,U') gives composite cocycle f2(phi1) with nu=diag(nu_phi1,1) non-central, so not basic. Acceptability not checked. Either the source's composition needs an extra hypothesis or the source has an erratum; the card's reliance on p.3 \"functorial in G\" does not justify it.\nGaps: Statement silently weakens the rsd/rsd_morphism conventions (drops alg/basic on psi and phi, drops acceptability, uses f(C1)=C2 instead of f(C1) subset C2, omits U open compact), so the proved category is not the paper's RSD(E,a;L). Step 3 relies on loc commuting with f2 and with twisted products, cited only to a DRAFT excerpt (sec 2.3, which has the nu_{psi phi}=nu_psi nu_psi typo). Checks are finite Z/2 Galois toys with no band, nu, basic, kappa, or object conditions, so they cannot test the disputed basicness closure.\nUnused hypotheses: Object conditions (kappa-bar(psi)=lambda(C), minuscule C, compactness of res psi G^ad(R)); harmless for the weakened Statement, but possibly what the source category would need for basicness of f2(phi1)phi2, and never discussed.",
+    "recorded_at": "2026-12-08T07:17:50.259223Z",
     "check_file_hashes": {
-      "rsd_composition": "4b60032810cedcea0b81a70e781864171a516375f1060a8794b34331019be1a5"
+      "rsd_composition": "4b60032810cedcea0b81a70e781864171a516375f1060a8794b34331019be1a5",
+      "rsd_composition_twisted": "6d3d8bb63efdd5ff4ca5fe0519ce9e0633dc52fe51cebb7bb5445e35e7b73729"
     }
   },
   "human_signoff": null

@@ -1,14 +1,28 @@
 {
   "checks": {
+    "full_cocycle": {
+      "check_id": "full_cocycle",
+      "kind": "falsification",
+      "claim_hash": "d06c4ba2cc4454120c59e1e3ec3a8de73748b17cb783176b4b4e5f340093254d",
+      "file_hash": "3ec45640096e3def578ce0cb30d514eec1ee4b697b514240f7e97e72005f0db7",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 96,
+      "ran_at": "2026-12-08T07:15:08.279675Z",
+      "stdout_tail": "[GL2 elliptic]\n[PU(2,1)->U(2,1) diag(z,z,1)]\n[H^x diag(z,z^-1)]\n[U(3) diag(z,1,z^-1)]\n[GL2: plain product of two basic cocycles is not a cocycle]\n   K sigma(K) = [[(0.25-0j), -0j], [(-0-0j), (4+0j)]]\nOK: lambda-hat is a W_{C/R}-cocycle, G(R)-invariant; the plain-product difference class is not a cocycle.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
     "real_groups": {
       "check_id": "real_groups",
       "kind": "falsification",
-      "claim_hash": "815b357b6e9d702d5134e8e6fe00f6b242661c188680bb5c2e69d7c96f131b62",
+      "claim_hash": "d06c4ba2cc4454120c59e1e3ec3a8de73748b17cb783176b4b4e5f340093254d",
       "file_hash": "2e067602adb3d95fff0d1bdd35a05fe16c51bb2a952f9e1204a0d27348cdcd98",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 176,
-      "ran_at": "2026-12-08T06:06:13.123377Z",
+      "duration_ms": 167,
+      "ran_at": "2026-12-08T07:15:08.176342Z",
       "stdout_tail": "m Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, -1, -2): [U(3) diag(1, -1, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, -1, -1): [U(3) diag(1, -1, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (1, 0, -2): [U(3) diag(1, 0, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 0, -1): [U(3) diag(1, 0, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 0, 0): [U(3) diag(1, 0, 0)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 1, -2): [U(3) diag(1, 1, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 1, -1): [U(3) diag(1, 1, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (1, 1, 0): [U(3) diag(1, 1, 0)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (1, 1, 1): [U(3) diag(1, 1, 1)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, -2, -2): [U(3) diag(2, -2, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, -1, -2): [U(3) diag(2, -1, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, -1, -1): [U(3) diag(2, -1, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 0, -2): [U(3) diag(2, 0, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, 0, -1): [U(3) diag(2, 0, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 0, 0): [U(3) diag(2, 0, 0)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, 1, -2): [U(3) diag(2, 1, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 1, -1): [U(3) diag(2, 1, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 1, 0): [U(3) diag(2, 1, 0)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 1, 1): [U(3) diag(2, 1, 1)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 2, -2): [U(3) diag(2, 2, -2)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, 2, -1): [U(3) diag(2, 2, -1)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 2, 0): [U(3) diag(2, 2, 0)]\n   dim Lie G^ad(R) = 8; minuscule=False basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   U(3) weights (2, 2, 1): [U(3) diag(2, 2, 1)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=False (trace-form eigenvalues in [-1,1])\n   U(3) weights (2, 2, 2): [U(3) diag(2, 2, 2)]\n   dim Lie G^ad(R) = 8; minuscule=True basic=True compactifying=True (trace-form eigenvalues in [-1,-1])\n   non-central compactifying classes in U(3) with |weights|<=2: 9\nOK: all expected (non)properties confirmed; mu <-> h dictionary and lambda-hat cocycle condition hold.\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -16,12 +30,13 @@
     }
   },
   "referee": {
-    "verdict": "FAIL",
-    "claim_hash": "815b357b6e9d702d5134e8e6fe00f6b242661c188680bb5c2e69d7c96f131b62",
+    "verdict": "GAP",
+    "claim_hash": "d06c4ba2cc4454120c59e1e3ec3a8de73748b17cb783176b4b4e5f340093254d",
     "reviewer": "driver:claude-code",
-    "notes": "The basic cocycle identity J cJ = nu(-1) and the G(R)-invariance are correct (the commutation step is unjustified but true). The definition of the difference class is wrong: the plain product is not a cocycle and does not match the convention's twisted product. The kappa identity rests on a citation whose excerpt does not cover the real place. The numerical check covers only the cocycle identity.\nCritical errors: The Statement defines lambda-hat_G(Y-Y') as the class of the plain product lambda-hat(mu) lambda-hat(mu')^{-1} in G for basic mu, mu' with common central part. For non-abelian G this is not a cocycle. Counterexample: G=GL2/R, mu elliptic, mu'=g mu g^{-1}, g=diag(2,1); then K=JJ'^{-1} gives K cK = diag(1/4,4), not I. It also contradicts the lambda_hat_diff convention, which uses the twisted product lambda-hat_{phi G}(mu')^{-1}[phi] in the inner form phi G with no common-centre condition. The Proof does not address this clause.\nGaps: (1) The proof does not show that basic implies mu and c-mu commute (it follows from c-mu(z) = mu(z)^{-1} zeta(z)), and does not check nu in X_*(Z(G))(R) as the excerpt requires. (2) The Kottwitz identity is imported. The cited kott5 excerpt covers only the global and adelic kappa for totally complex E, not the real W_{C/R} map. No torus-case or sign normalization check is given. The target is written Lambda_G=pi_1(G) but means the coinvariants Lambda_{G,Gal(C/R)}. (3) The check script does not test G(R)-invariance of the class, the kappa identity, or the difference class.\nUnused hypotheses: The 'common central part' condition on mu, mu' is never used or justified; it is left over from the wrong definition.",
-    "recorded_at": "2026-12-08T06:14:49.004140Z",
+    "notes": "The cocycle part is correct and complete: nu central, a homomorphism, real; J cJ = nu(-1); both W_{C/R} relations checked directly; G(R)-invariance via the excerpt's coboundary criterion. The Kottwitz-invariant clause is imported from the paper being verified, with no independent derivation or sign check, and the E^loc equivalence is unsupported. Numerical checks are sound but light (nontrivial nu only for GL2) and one docstring claim is unimplemented.\nGaps: (1) The Statement's clause kappa_R(lambda-hat_G(mu)) = lambda_G(mu) in Lambda_{G,Gal(C/R)} is supported only by citing the shim2 sentence under audit (circular for a decompilation whose goal is to verify load-bearing steps); no archimedean kappa is available in any excerpt, and the sign/normalization (±mu^natural) is unverified. Viable route: reduce to an R-torus via upstream basic-compactifying-classes (a), use functoriality plus kappa_T = cor^{-1}, and compute cor for T/R explicitly. This needs an archimedean analogue of the kott5 §2.2 properties. (2) The parenthetical \"equivalently of E^loc(C/R)\" in the Statement is never justified; only W_{C/R,alpha^0} is treated. (3) The full_cocycle docstring item (5) (twisted-product check) is not implemented in the code; nontrivial nu is exercised only for GL2.\nUnused hypotheses: The upstream dependency basic-compactifying-classes is never used in the Proof. Its part (a) (basic mu factors through a maximal R-torus) is exactly what the missing kappa reduction would need.",
+    "recorded_at": "2026-12-08T07:16:39.886714Z",
     "check_file_hashes": {
+      "full_cocycle": "3ec45640096e3def578ce0cb30d514eec1ee4b697b514240f7e97e72005f0db7",
       "real_groups": "2e067602adb3d95fff0d1bdd35a05fe16c51bb2a952f9e1204a0d27348cdcd98"
     }
   },
