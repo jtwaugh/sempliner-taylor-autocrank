@@ -3,12 +3,12 @@
     "serre_torus": {
       "check_id": "serre_torus",
       "kind": "falsification",
-      "claim_hash": "69ca83ac185bbbfecf7237fe393bf16a4a92d5ea2f2a5dfab974003f82c4f383",
-      "file_hash": "6fb4d0c3262efac530e9ad284f50e04025dbe1324db738e4d667ed0f527625f2",
+      "claim_hash": "ce07c2a5bc66b88c07e85d7a6dba2bf8c9e652b83888c411d39dd01eebf8c6db",
+      "file_hash": "9e250db49fcfcd6c3f83249f7b78dc8f0c1a8f70f407d9732f2a866e06e60b9b",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 59,
-      "ran_at": "2026-12-08T06:36:33.069224Z",
+      "duration_ms": 50,
+      "ran_at": "2026-12-08T06:44:32.801040Z",
       "stdout_tail": "imag. quadratic: |G|=2 rank X^*(S_E)=2 [E0:Q]=2 c central mod N: True N_E/E0 iso: True\nQ(2^(1/3), zeta3): S3, c transposition (E0 = Q(sqrt-3)): |G|=6 rank X^*(S_E)=2 [E0:Q]=2 c central mod N: True N_E/E0 iso: True\ncyclic quartic CM: C4, c = r^2: |G|=4 rank X^*(S_E)=3 [E0:Q]=4 c central mod N: True N_E/E0 iso: True\nQ(2^(1/4), i): D4, c reflection (E0 = Q(zeta8), CM quartic): |G|=8 rank X^*(S_E)=3 [E0:Q]=4 c central mod N: True N_E/E0 iso: True\nD4 CM octic: c = r^2 central: |G|=8 rank X^*(S_E)=5 [E0:Q]=8 c central mod N: True N_E/E0 iso: True\ntotally real: c = 1: |G|=6 rank X^*(S_E)=1 [E0:Q]=6 c central mod N: True N_E/E0 iso: True\nRESULT: PASS\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -16,13 +16,13 @@
     }
   },
   "referee": {
-    "verdict": "PASS",
-    "claim_hash": "69ca83ac185bbbfecf7237fe393bf16a4a92d5ea2f2a5dfab974003f82c4f383",
-    "reviewer": "claude-opus-5-5 blind subagent",
-    "notes": "All three parts check out. (1) the formulas preserve the lattice (via reformulation (*)) and the composition law follows from contravariance; (2) the pairing computations are correct with the character-group convention (the excerpt's \"cocharacter\" is the recorded erratum), and the Galois action on cocharacters is handled correctly; (3a) N is normal and E^H is CM/TR iff N<=H, proved correctly including the check that c normalizes H; (3b) the norm on characters is pullback along G->G/N, and N-invariance of phi gives a lattice bijection. Non-blocking remarks: the proof does not check that [tau] is defined over Q, which is trivial and not claimed; the script's sigma-mu^can check (line 91) is close to tautological; and fincoh's multiplication order is not shown but does not affect the checks.",
-    "recorded_at": "2026-12-08T06:38:19.239458Z",
+    "verdict": "GAP",
+    "claim_hash": "ce07c2a5bc66b88c07e85d7a6dba2bf8c9e652b83888c411d39dd01eebf8c6db",
+    "reviewer": "driver:claude-code",
+    "notes": "All three claims are true and the core calculations check out: translation-invariance of the conjugate-stable condition, the contravariant composition law, the pairing <[tau]mu^can,chi> = phi(tau^{-1}), wt as an instance of the condition with c' = tau^{-1} c tau, and N-invariance via phi(c'c''y) = phi(y). The proof leaves wt undefined, never computes the norm map on characters, and does not prove maximality of E0. One check in the script is tautological.\nGaps: (a) wt is used in Statement (2) but never defined; the proof silently assumes <wt,(phi,w)> = w (source p.100: X^*(wt)(phi,w)=w). (b) Part (3) never states X^*(N_{E/E0})(phi0,w) = (phi0∘pr, w), nor checks that pulled-back functions satisfy the S_{E0} condition with the image of c, that the pullback is injective, or that N is normal so E0/Q is Galois and N_{E/E0} is defined; \"which is the condition defining X^*(S_{E0})\" is asserted without proof. (c) The identification \"maximal CM (or totally real) subfield = fixed field of N\" is proved in one direction only (c central mod N => CM or totally real); maximality (any CM/TR subfield E^H has N ⊆ H) is not argued. (d) Check script: the sigma mu^can = [sigma^{-1}] mu^can test (lines 78-82) compares v[s] with v[s] and so tests nothing; part (4) checks only rational rank and N-invariance, not the integral lattice map induced by the norm.",
+    "recorded_at": "2026-12-08T06:44:32.892168Z",
     "check_file_hashes": {
-      "serre_torus": "6fb4d0c3262efac530e9ad284f50e04025dbe1324db738e4d667ed0f527625f2"
+      "serre_torus": "9e250db49fcfcd6c3f83249f7b78dc8f0c1a8f70f407d9732f2a866e06e60b9b"
     }
   },
   "human_signoff": null

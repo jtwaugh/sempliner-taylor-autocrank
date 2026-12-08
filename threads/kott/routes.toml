@@ -52,15 +52,6 @@ revisit_when = ""
 claims = ["loc-onto-ker-kappabar"]
 updated_at = "2026-12-08T01:09:51.569102Z"
 
-[routes.erratum-lemma61-decomposition-group]
-title = "Erratum: Lemma 6.1 proof cites H^1(Gal(D/E)_{w(v)},-) instead of Gal(D/F)_{w(v)} (p.49)"
-status = "succeeded"
-summary = "Shapiro reduces parts 2-3 of Lemma 6.1 to H^1(Gal(D/F)_{w(v)}, A_D^x) and H^1(Gal(D/F)_{w(v)}, A_D^x/D^x), i.e. H^1 over the decomposition field K_v=D^{Gal(D/F)_{w(v)}}. Printed proof says Gal(D/E)_{w(v)}; vanishing on that subgroup does not imply vanishing on Gal(D/F)_{w(v)} (inflation-restriction). Correct inputs: idelic Hilbert 90 and Tate's H^1(Gal(D/K),C_D)=0, valid for every K with D/K Galois. Also p.50 prints 'pi_w(a) mod E^x' in the description of E^glob; the fibre-product definition gives 'mod D^x'."
-obstacle = "Printed typo, verified on rendered PNG p.49-50; harmless once corrected."
-revisit_when = ""
-claims = ["t2-t3-h1-vanishing"]
-updated_at = "2026-12-08T06:32:51.364823Z"
-
 [routes.erratum-minor-b]
 title = "Minor slips in §2.3/§8.4/§9"
 status = "succeeded"

@@ -1,11 +1,11 @@
 {
   "checks": {},
   "referee": {
-    "verdict": "PASS",
-    "claim_hash": "a629359c300540ede030e367dba726d3826f030e823c42b8d110919c280693e2",
-    "reviewer": "claude-opus-5-5 blind subagent",
-    "notes": "(1) is correct. Choose a place u0 of D lying above neither w1 nor w2; then d=a/b in D^x is 1 at u0, so d=1, and a=b=1 because every place of D misses w1 or w2. The glob/loc intersection is trivial because V_E has at least two places. The Galois-stability argument is correct (sigma: D_u -> D_{sigma u}, u|w iff sigma u|sigma w). (2) is correct: sigma(t)/t = s/sigma(s) lies in the glob/loc intersection, which is trivial, and fixed points equal A_F-points. This avoids the source's Hilbert 90 step. The statement and conventions match kott5 Lemma 6.4. There are no attached checks to audit.",
-    "recorded_at": "2026-12-08T06:37:31.255569Z"
+    "verdict": "GAP",
+    "claim_hash": "87db6097ad2be13da09c49804b784df652a57de69ea101b884282883134a62b0",
+    "reviewer": "driver:claude-code",
+    "notes": "The statement is faithful to kott5 Lemma 6.4 and true. Part (1) is correct, with the last step skipped. Part (2) is correct in outline but uses Hilbert 90 without saying so, leaves the Galois-stability of the local kernel implicit, and misindexes the components in the key identity. No checks are attached. Downgrade to GAP; repair by stating the stability facts and either citing Hilbert 90 or replacing the detour with the direct argument via (1).\nGaps: (a) Part (2) asserts \"bar t in (A_D^x/D^x)^Gal, i.e. bar t in A_F^x/F^x\" and lifts to t_0 in A_F^x without justification; this needs surjectivity A_F^x -> C_D^{Gal(D/F)}, i.e. Hilbert 90 H^1(Gal(D/F),D^x)=0, which is neither cited nor proved. (b) Galois-stability of E^loc(E/F)^0_D (sigma(D_{sigma^{-1}w}) = D_w), needed to get \"sigma t_{sigma^{-1}w} ≡ t_w mod D_w^x\", is used but never stated. (c) Component-index slip: \"^sigma(t'_w)/(t'_w) = (s_w)/^sigma(s_w)\" should read sigma(t'_{sigma^{-1}w})/t'_w = s_w/sigma(s_{sigma^{-1}w}) under the convention sigma((x_w)) = (sigma x_{sigma^{-1}w}). (d) Part (1)'s \"hence\" skips the final step x_w in D^x ∩ D_w^x = {1}, and never defines D_w = D ⊗_E E_w. Note: once E^glob,0 and E^loc,0 are shown Galois-stable, (2) follows in one line from (1), since ^sigma t/t = s/^sigma s lies in their trivial intersection; the gaps are in the write-up, not the result.",
+    "recorded_at": "2026-12-08T06:44:32.837376Z"
   },
   "human_signoff": null
 }
