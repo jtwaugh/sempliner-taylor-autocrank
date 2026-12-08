@@ -1,0 +1,33 @@
+fixer,card,role,model,verdict,included,note,agent_id,requests,tool_calls,input_uncached,cache_write,cache_read,output,usd,wall_s
+opus,ext-uniqueness,fix,claude-opus-5-5,,True,,a75e6b45aaac9abae,9,9,18,70613,454226,14809,0.7402,123.6
+opus,glob-loc-intersection,fix,claude-opus-5-5,,True,,a2daddf69b2e5bf40,6,6,12,64732,255299,7061,0.516,60.6
+opus,t2-t3-h1-vanishing,fix,claude-opus-5-5,,True,,a99a9b77d4207e1ad,15,18,30,97106,978194,23092,1.1431,187.8
+opus,place-lattice-coinvariants,fix,claude-opus-5-5,,True,,a46ef4a489c701912,7,7,14,59680,311474,6676,0.4943,57.4
+opus,serre-torus-structure,fix,claude-opus-5-5,,True,,ae9a7a9e2ef0eefa4,8,8,16,68437,391464,12552,0.6716,107.2
+opus,ext-uniqueness,referee,claude-opus-5-5,PASS,True,,a120e20dea91b0595,3,3,6,53553,111139,7883,0.4477,66.4
+opus,glob-loc-intersection,referee,claude-opus-5-5,PASS,True,,a1f86ff862bb304ea,3,3,6,42040,103584,3757,0.3061,33.5
+opus,t2-t3-h1-vanishing,referee,claude-opus-5-5,PASS,True,,a0b046d0777479633,3,3,6,52367,109877,7949,0.4428,66.2
+opus,place-lattice-coinvariants,referee,claude-opus-5-5,FAIL,False,excluded: before approved statement deletion,a4a287153553d692e,3,3,6,45460,105956,5025,0.349,43.7
+opus,place-lattice-coinvariants,referee,claude-opus-5-5,PASS,True,after approved statement deletion,a63d6acf538a137a4,3,3,6,60025,92155,5698,0.4325,49.1
+opus,serre-torus-structure,referee,claude-opus-5-5,PASS,True,,a38edfd571e5c6463,3,3,6,54894,110952,9266,0.482,81.3
+sonnet,ext-uniqueness,fix,claude-sonnet-5-5,,True,,ae0be7d0ee190d368,7,7,14,66449,326822,13431,0.3331,96.7
+sonnet,glob-loc-intersection,fix,claude-sonnet-5-5,,True,,af7ef5e56521143ef,5,6,12,56218,183280,4712,0.206,41.5
+sonnet,t2-t3-h1-vanishing,fix,claude-sonnet-5-5,,False,excluded: baseline leaked Opus excerpts (setup error),ab2cf2874a84c4c54,6,6,12,69138,266553,11636,0.3159,86.1
+sonnet,t2-t3-h1-vanishing,fix,claude-sonnet-5-5,,True,clean rerun,abf4f4d165cd9549b,14,16,30,73867,924330,19056,0.4677,130.6
+sonnet,place-lattice-coinvariants,fix,claude-sonnet-5-5,,True,,a6c6a5eb6750e7506,5,5,10,51650,185671,4303,0.1907,31.2
+sonnet,serre-torus-structure,fix,claude-sonnet-5-5,,True,,af3625d2e8c7cd6f4,8,13,18,60394,352383,8546,0.2717,71.2
+sonnet,ext-uniqueness,referee,claude-opus-5-5,PASS,True,,a98d349eb91c63270,3,3,6,52607,111142,7219,0.4297,61.1
+sonnet,glob-loc-intersection,referee,claude-opus-5-5,PASS,True,,ad260991f49dce444,3,3,6,42184,103554,4263,0.3169,37.6
+sonnet,t2-t3-h1-vanishing,referee,claude-opus-5-5,PASS,True,,a5048dca37279b77b,3,3,6,50092,106820,9323,0.4583,78.7
+sonnet,place-lattice-coinvariants,referee,claude-opus-5-5,PASS,True,,a78a1865635114758,3,3,6,45349,105554,5650,0.3609,49.0
+sonnet,serre-torus-structure,referee,claude-opus-5-5,GAP,True,,aa4833e3bc13aa23e,3,3,6,50351,108902,7413,0.4218,67.0
+haiku,ext-uniqueness,fix,claude-haiku-5-5,,True,,acf1007418277876d,10,10,20,89896,626354,33451,0.0311,141.0
+haiku,glob-loc-intersection,fix,claude-haiku-5-5,,True,,a8b1200cf17d9c3dd,7,7,14,71922,363949,20453,0.021,90.4
+haiku,t2-t3-h1-vanishing,fix,claude-haiku-5-5,,True,,ae75ba6afa07aabb1,16,20,32,106196,1193986,35783,0.0663,158.8
+haiku,place-lattice-coinvariants,fix,claude-haiku-5-5,,True,,a81b2a504cf5fcc5b,9,10,18,75675,492877,19250,0.0216,91.0
+haiku,serre-torus-structure,fix,claude-haiku-5-5,,True,,a20f3792103e0b57c,10,10,20,108122,753527,48447,0.0696,210.1
+haiku,ext-uniqueness,referee,claude-opus-5-5,PASS,True,,a0cfd32c3895666f2,3,3,6,53608,110779,8555,0.4613,71.6
+haiku,glob-loc-intersection,referee,claude-opus-5-5,GAP,True,,ab346ae18409e792e,3,3,6,43242,104052,5037,0.3378,42.5
+haiku,t2-t3-h1-vanishing,referee,claude-opus-5-5,GAP,True,,afa798f7b928650c1,3,3,6,46726,105101,7828,0.4112,68.8
+haiku,place-lattice-coinvariants,referee,claude-opus-5-5,PASS,True,,add82af3840b4aff6,3,3,6,45602,106319,5070,0.3507,43.4
+haiku,serre-torus-structure,referee,claude-opus-5-5,GAP,True,,a42fe054ae6a16b03,3,3,6,53962,111793,8057,0.4533,69.5
