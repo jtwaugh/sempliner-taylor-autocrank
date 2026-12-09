@@ -1,6 +1,6 @@
 +++
 title = "Milne's conjugation theorem for Shimura varieties without compact factors (imported)"
-lifecycle = "active"
+lifecycle = "superseded"
 deps = []
 conventions = ["shimura_datum"]
 sources = ["shim2#theorem-3-2-milne-conjugation-of-ncf-shimura"]
@@ -18,3 +18,4 @@ Not proved here: Milne's theorem (Langlands' conjugation conjecture), cited on p
 ## Notes
 
 Imported hypothesis; faithful paraphrase of the verified excerpt. Not machine-checked.
+Superseded 2026-12-09 by the imported definition card [[milne-conjugation-ncf-import]], because the pre-edit hook does not allow a claim to be changed to a definition in place. Dependents were relinked there.

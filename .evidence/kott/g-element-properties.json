@@ -1,11 +1,32 @@
 {
-  "checks": {},
+  "checks": {
+    "g_element_continuity": {
+      "check_id": "g_element_continuity",
+      "kind": "falsification",
+      "claim_hash": "349e6ed3cf74d2ab9d84f3a6e4a6a4bd0e60ec7ce49743586630fd353acba69d",
+      "file_hash": "a22ee2a39fff48c3721dd205c2f6646ebecedee8aae93cb90d527c9517e9ed49",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 2695,
+      "ran_at": "2026-12-09T06:23:25.852646Z",
+      "stdout_tail": "Block A: printed Lemma 8.9(2) refuted for non-Weil continuous tau; Weil case trivial.\n  untwisted relation holds on sample: False | eta1-twisted holds: False\nBlock B: twisted relation and propagation verified on S3 model.\nBlock B negative control: non-G_w-stable N breaks propagation: True\nBlock C: twisted relation and propagation verified on non-split Z/4 model.\nALL CHECKS PASSED\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
   "referee": {
-    "verdict": "FAIL",
-    "claim_hash": "5bf40bc61fc2415ae9d2a7f87317029aa918f618da96070d57d877af4a953a85",
+    "verdict": "PASS",
+    "claim_hash": "349e6ed3cf74d2ab9d84f3a6e4a6a4bd0e60ec7ce49743586630fd353acba69d",
     "reviewer": "driver:claude-code",
-    "notes": "Formula (H), well-definedness (0) incl. Lemma 6.9, and parts (1),(2),(3),(4),(5),(6),(8) were recomputed and are correct (all component/place bookkeeping and the 6.9 instance in (8) match). Part (7) fails: continuity of tau does not put tau^rho in the Weil-group image, and part (6) yields explicit continuous tau with gbar != 1 in the stated non-closed quotient. Same issue propagates to Lemma 8.12(3).\nCritical errors: Part (7) (Lemma 8.9(2)) is false as stated: the proof's step \"x=tau^rho is the image of some tilde-tau in W_{Fbar_v/F_v}\" does not follow from continuity (Weil image is only dense in the decomposition group), and the target A_D^x/D^x Delta_E D_v^x is non-Hausdorff (D_v^x not closed). Counterexample via the card's own part (6): F=E=D=Q, v=p, continuous tau with Frobenius exponent nu in Zhat\\Z gives gbar = class of (p^{-nu})_{l!=p} in prod_{l!=p}Z_l^x/p^Z, nontrivial for all but countably many nu. Needs restriction to tau in the Weil-group image, or quotient by the closure.\nGaps: (7) \"multiplicative up to D_v^x factors\" is really a twisted relation f(s1s2)=x2^{-1}(f(s1))f(s2) mod a Galois-stable subgroup; the propagation from generators should be stated. No falsification checks attached.",
-    "recorded_at": "2026-12-08T17:14:27.556807Z"
+    "driver": "claude-code",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "notes": "Re-derived Formula H and each of parts (0)-(8), including all component and place bookkeeping under the t2/rho_mu conventions, the p.79 Gamma^{sigma,alpha} lift in (1), loc_{t a}=conj_{t^{-1}} loc_a in (2), the beta-ratio computation in (5), and the Lemma 6.9 cancellation in (8); all are correct. Part (7) correctly replaces the paper's \"by continuity\" step with a crossed-homomorphism propagation from generators of W_w modulo the Gal(D/F)_w-stable subgroup N; the generator computations give exactly 1. The reading of theta_rho~(tau~) in (7)(i) is an interpretation the paper leaves implicit, but it is natural and explicit. Part (7') is a valid counterexample to printed Lemma 8.9(2) for continuous non-Weil tau, since D^x Delta_E D_v^x is not closed (injectivity of nu -> p^nu from Zhat into prod_{l!=p} Z_l^x); downstream printed Lemma 8.12(3) likely needs the same correction. Check script: Block A tests the (7') separation non-trivially; Blocks B and C test the twisted relation and propagation on split S3 and non-split Z/4 models with a necessary-stability negative control. Minor weaknesses (trivially true order assertion, untwisted-failure control only on trial 0, parts (1),(2),(5),(8) not modelled) are not disqualifying.",
+    "recorded_at": "2026-12-09T06:27:32.265541Z",
+    "check_file_hashes": {
+      "g_element_continuity": "a22ee2a39fff48c3721dd205c2f6646ebecedee8aae93cb90d527c9517e9ed49"
+    }
   },
   "human_signoff": null
 }

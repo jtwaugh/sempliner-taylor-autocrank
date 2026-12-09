@@ -99,7 +99,7 @@ obstacle = ""
 revisit_when = ""
 claims = [
     "phi-gytau-class",
-    "milne-conjugation-ncf",
+    "milne-conjugation-ncf-import",
     "thm35-conjugation-isomorphisms",
 ]
 updated_at = "2026-12-08T01:17:47.342409Z"
@@ -112,6 +112,15 @@ obstacle = ""
 revisit_when = ""
 claims = ["label-transitivity"]
 updated_at = "2026-12-08T05:50:11.984122Z"
+
+[routes.lemma-3-3-3-false-under-the-paper-s-g-ad-only]
+title = "Lemma 3.3(3) false under the paper's G^ad-only sufficiently-small definition"
+status = "dead_end"
+summary = "Reading 'sufficiently small' in shim2 Lemma 3.3 as the §3.3 p.38 definition does not give (3)."
+obstacle = "G=H x T, T the norm-one torus of Q(i), U=U_H x T(Zhat): §3.3-small but T(Q) cap T(Zhat)={±1,±i}. Card proves (3)-(5) for U inside an explicit U_0 built from a torsion-free K_ell; downstream cards must take U in U_0."
+revisit_when = ""
+claims = ["reduction-normal-subgroup"]
+updated_at = "2026-12-09T05:50:46.676876Z"
 
 [routes.pel-sign-mu-h]
 title = "Section 5 sign: C=[mu_h] (p.78) vs [mu_h^{-1}] (Thm 5.1, Cor 5.4)"

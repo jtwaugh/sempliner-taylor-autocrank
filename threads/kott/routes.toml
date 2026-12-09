@@ -61,6 +61,18 @@ revisit_when = ""
 claims = ["loc-onto-ker-kappabar"]
 updated_at = "2026-12-08T01:09:51.569102Z"
 
+[routes.erratum-lemma-8-9-2-continuity]
+title = "Erratum: Lemma 8.9(2)/8.12(3) need tau in the Weil image, not just continuous"
+status = "succeeded"
+summary = '''kott5 p.91 Lemma 8.9(2) claims gbar(tau)=1 for every continuous tau. False: for F=E=D=Q, v=p, continuous tau with Frobenius exponent nu in Zhat\Z, Lemma 8.9(1) gives gbar = class of (p^{+-nu})_{l!=p} in prod_{l!=p} Z_l^x/p^Z, nontrivial (reduce mod p^m-1). The proof's 'by continuity we may suppose tau is the image of tilde-tau in W_{Fbar_v/F_v}' only holds up to closure; D^x Delta_E D_v^x is not closed. Fixed in g-element-properties: (7) assumes tau in the Weil image; (7') records the counterexample; checks/g_element_continuity.py block A. Same counterexample (T=G_m) refutes 8.12(3) as printed (b-element-properties (3)).'''
+obstacle = "Printed claim false; downstream 8.12(3) in b-element-properties needs the same hypothesis change; whether kott5 later uses 8.9(2)/8.12(3) beyond the Weil image is open."
+revisit_when = ""
+claims = [
+    "g-element-properties",
+    "b-element-properties",
+]
+updated_at = "2026-12-09T05:45:05.878209Z"
+
 [routes.erratum-lemma61-decomposition-group]
 title = "Erratum: Lemma 6.1 proof cites H^1(Gal(D/E)_{w(v)},-) instead of Gal(D/F)_{w(v)} (p.49)"
 status = "succeeded"
@@ -130,14 +142,32 @@ revisit_when = ""
 claims = ["h-torsor-stabilizer"]
 updated_at = "2026-12-08T01:09:51.536883Z"
 
+[routes.eta-c-level-absorb-archimedean]
+title = "Absorb archimedean ambiguity into connected components"
+status = "dead_end"
+summary = "Route (2). Let the possibly nontrivial chi in (D_u^x)^0 (roots of unity at complex u) survive and absorb the resulting error epsilon_sigma in (E_w^x)^0 or C_w^x."
+obstacle = "When w is not the only place over v, absorbing epsilon needs epsilon_sigma in (E_w^x)^0, and at a real w this forces epsilon = 1. A dihedral real-quadratic setup gives epsilon_sigma = chi(sigma)^{-2}, which looks like an obstruction. Not needed: route (1) shows chi = 1 in exactly the cases where w is not unique over v."
+revisit_when = ""
+claims = ["rigidified-eta-composition"]
+updated_at = "2026-12-09T05:50:27.936929Z"
+
+[routes.eta-c-level-support-argument]
+title = "Support argument: Gal(C/D)-invariant decomposition of c_u"
+status = "succeeded"
+summary = "Route (1). If c_u = d x with d in C_u^x and x in X_{D,C}, then chi(tau) = tau d/d in C_u^x satisfies sigma chi(tau) = chi(sigma tau sigma^{-1}) in C_C, using sigma x/x in Delta_D, which Gal(C/D) fixes. The two sides are supported at sigma u and u, so chi = 1 unless Gal(C/F) fixes u, in which case c_u is itself invariant and d = 1 works. So d can be taken in D_u^x, and the D-level norm argument N_{D/E} Delta_D in Delta_E then covers all sigma in Gal(C/F)."
+obstacle = ""
+revisit_when = ""
+claims = ["rigidified-eta-composition"]
+updated_at = "2026-12-09T05:50:27.925091Z"
+
 [routes.gap-eta-hplus-c-level]
 title = "Gap: well-definedness of C-level eta_{D/E,*} on H^+ (kott5 p.87)"
-status = "parked"
-summary = "kott5 p.87 shows eta_{D/E}(stab) lands in the E-level set only for tau in Gal(C/D), and ignores the C_u^x factor; need c_u=d_u x_u with x_u Gal-controlled."
-obstacle = "C_u^x ∩ Delta_D nontrivial at archimedean u; decomposition of c_u not Galois-equivariant."
-revisit_when = "Direct definition of eta_{D/E,rho,*} at C-level, or authors' clarification."
+status = "succeeded"
+summary = "Closed 2026-12-09 by the support argument (route eta-c-level-support-argument). kott5 p.87 is right in substance, but its proof is incomplete."
+obstacle = ""
+revisit_when = ""
 claims = ["rigidified-eta-composition"]
-updated_at = "2026-12-08T16:36:48.424202Z"
+updated_at = "2026-12-09T05:50:27.947646Z"
 
 [routes.gap-eta-injective]
 title = "Gap: injectivity of eta^*_{D/E} on cohomology asserted 'from its definition' (p.72)"

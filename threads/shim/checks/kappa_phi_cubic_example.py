@@ -145,6 +145,79 @@ for conv in ("A", "B"):
         # reported only to show the tests are sensitive to the action convention.
         print("   (convention B = right action on places; informational only, expected to fail)")
 
+# ---- the honest target group (Lambda (x) Z[V_E]_0)_Gal of (i).  The element of (i) is supported at
+# infinite places, but coinvariants of the degree-zero lattice see the finite places too: on V_inf
+# alone, (Lambda (x) Z[V_inf]_0)_Gal = Z^2 + Z/2 and the tau's fixing the reflex field give the
+# NON-zero 2-torsion class (found 2026-12-09).  By Chebotarev every cyclic subgroup D of Gal is the
+# decomposition group of (infinitely many) unramified finite places, so we model a finite Gal-stable
+# set of places V = V_inf + one orbit Gal/D for every cyclic D.  Since enlarging V only adds relations,
+# (Lambda (x) Z[V]_0)_Gal surjects onto the image in (Lambda (x) Z[V_E]_0)_Gal; equalities (IND, COC,
+# and kappa = 0) proven here therefore hold in the true target, and non-vanishing holds there because
+# j : (. . . Z[V_E]_0)_Gal -> (. . . Z[V_E])_Gal and the V_inf-summand computation above already show it.
+def gen_sub(gs):
+    H = {e}; frontier = [e]
+    while frontier:
+        h = frontier.pop()
+        for g in gs:
+            k = gmul(h, g)
+            if k not in H:
+                H.add(k); frontier.append(k)
+    return frozenset(H)
+cyclic = sorted({gen_sub([g]) for g in Gal}, key=lambda H: (len(H), sorted(H)))
+allplaces = [("inf", i) for i in range(nV)]
+for di, D in enumerate(cyclic):
+    for cos in sorted({frozenset(gmul(g, d) for d in D) for g in Gal}, key=lambda S: sorted(S)):
+        allplaces.append((di, cos))
+apidx = {P: k for k, P in enumerate(allplaces)}
+NP = len(allplaces)
+def act_ap(sig, k):
+    kind, data = allplaces[k]
+    if kind == "inf":
+        return apidx[("inf", act_place(sig, data, "A"))]
+    return apidx[(kind, frozenset(gmul(sig, g) for g in data))]
+nD = NP - 1
+def deg0_vec(coeffs):
+    v = [0] * (nL * nD)
+    for (j, i), a_ in coeffs.items():
+        if i != 0:
+            v[j * nD + (i - 1)] += a_
+    return vector(ZZ, v)
+def coinv0():
+    rows = []
+    for sig in [((1, 0, 2), 0), ((1, 2, 0), 0), c]:
+        for j in range(nL):
+            for i in range(1, NP):
+                sj = act_lam(sig, j)
+                img = {(sj, act_ap(sig, i)): 1}
+                k0 = (sj, act_ap(sig, 0)); img[k0] = img.get(k0, 0) - 1
+                rows.append(deg0_vec(img) - deg0_vec({(j, i): 1, (j, 0): -1}))
+    M = ZZ**(nL * nD)
+    return M / M.span(rows)
+Q0 = coinv0()
+print(f"V = V_inf + {len(cyclic)} cyclic orbits ({NP} places); (Lambda (x) Z[V]_0)_Gal ~", Q0.invariants())
+def kappa0(lam_j, rho_g, t):
+    iota = ginv(rho_g)[0][lam_j]
+    a_, b_ = apidx[("inf", pidx[rho_g])], apidx[("inf", pidx[gmul(t, rho_g)])]
+    d = {(iota, a_): 1}; d[(iota, b_)] = d.get((iota, b_), 0) - 1
+    return Q0(deg0_vec(d))
+ok0_ind = ok0_zero = ok0_coc = True
+for lam_j in range(3):
+    stab = [g for g in Gal if g[0][lam_j] == lam_j]
+    for t in Gal:
+        cl = {kappa0(lam_j, g, t) for g in Gal}
+        if len(cl) != 1:
+            ok0_ind = False
+        if t in stab and cl.pop() != 0:
+            ok0_zero = False
+    for t1 in Gal:
+        for t2 in Gal:
+            if kappa0(lam_j, e, gmul(t1, t2)) != kappa0(t2[0][lam_j], e, t1) + kappa0(lam_j, e, t2):
+                ok0_coc = False
+print(f"   degree-zero target: IND={ok0_ind} ZERO-on-stabiliser={ok0_zero} COC={ok0_coc}")
+check("[A] IND in (Lambda (x) Z[V]_0)_Gal", ok0_ind)
+check("[A] kappa=0 for tau fixing reflex field, in (Lambda (x) Z[V]_0)_Gal", ok0_zero)
+check("[A] COC in (Lambda (x) Z[V]_0)_Gal", ok0_coc)
+
 # reflex fields tau_i(F) are three distinct subfields of the closure (stabilisers distinct)
 stabs = [frozenset(g for g in Gal if g[0][j] == j) for j in range(3)]
 check("three distinct reflex fields", len(set(stabs)) == 3)

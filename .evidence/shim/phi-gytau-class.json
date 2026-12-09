@@ -3,18 +3,30 @@
     "kappa_cubic": {
       "check_id": "kappa_cubic",
       "kind": "falsification",
-      "claim_hash": "05dc24e2e82b06f00f6ba0616a810a17acdfe1d07674358cbe8e057733c3440f",
-      "file_hash": "9b1a713bfa714c90fec62e30fb870437b652ad551b65a2d6c1d419fc707b073b",
+      "claim_hash": "3ac5a981d63c42d2fb954ce64594b0a6b84501a1b48a67e665efcae368c1e5c8",
+      "file_hash": "309a69ca08ebe9d7c163e3d9cf36d5872bd0bdeb0190c11dea6bca475def9fc4",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 3201,
-      "ran_at": "2026-12-08T01:14:48.839297Z",
-      "stdout_tail": "F = Q[x]/(x^3-4x+1): signature (3, 0)  |Gal(closure)| = 6\nconvention A: coinvariants (Lambda (x) Z[V_inf])_Gal ~ (0, 0, 0)\n   IND=True REF=True COC=True INF=True NEG(variant breaks COC)=True\nconvention B: coinvariants (Lambda (x) Z[V_inf])_Gal ~ (0, 0, 0)\n   IND=False REF=False COC=False INF=False NEG(variant breaks COC)=True\n   (convention B = right action on places; informational only, expected to fail)\nOK: kappa(phi_{G_i,Y_i,tau}) is rho-independent, vanishes exactly for tau fixing E(G_i,X_i)=tau_i F, is a cocycle in tau, and matches lambda-hat(Y - tau[Y]) at infinity (convention A).\n",
+      "duration_ms": 6389,
+      "ran_at": "2026-12-09T05:43:50.038027Z",
+      "stdout_tail": "F = Q[x]/(x^3-4x+1): signature (3, 0)  |Gal(closure)| = 6\nconvention A: coinvariants (Lambda (x) Z[V_inf])_Gal ~ (0, 0, 0)\n   IND=True REF=True COC=True INF=True NEG(variant breaks COC)=True\nconvention B: coinvariants (Lambda (x) Z[V_inf])_Gal ~ (0, 0, 0)\n   IND=False REF=False COC=False INF=False NEG(variant breaks COC)=True\n   (convention B = right action on places; informational only, expected to fail)\nV = V_inf + 10 cyclic orbits (66 places); (Lambda (x) Z[V]_0)_Gal ~ (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)\n   degree-zero target: IND=True ZERO-on-stabiliser=True COC=True\nOK: kappa(phi_{G_i,Y_i,tau}) is rho-independent, vanishes exactly for tau fixing E(G_i,X_i)=tau_i F, is a cocycle in tau, and matches lambda-hat(Y - tau[Y]) at infinity (convention A).\n",
       "stderr_tail": "",
       "lean_axioms": null,
       "lean_signature": null
     }
   },
-  "referee": null,
+  "referee": {
+    "verdict": "PASS",
+    "claim_hash": "3ac5a981d63c42d2fb954ce64594b0a6b84501a1b48a67e665efcae368c1e5c8",
+    "reviewer": "driver:claude-code",
+    "driver": "claude-code",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "notes": "Steps 0-7 verified: rho-independence via diagonal left action; beta-coset computation (second coset Gamma_w tau_rho, contribution -tau_rho x; degenerate case tau_rho in Gamma_w) and transport rho_* give lambda(Y)-lambda(tau[Y]); Step 3 correctly derives kappa_R lambda-hat(Y-C) via Lemma 2.2 on the compact twist H and Lemma 5.1 with the right product order; existence/uniqueness via (B4) at the single real place, descent via acceptability plus injective inflation; (c) via (7) at level E; (d) via iota_h with phi=1. All rest on explicitly imported Kottwitz facts. Minor: the kott5 §5.2 bijection and the shim2 pp.18-19 twisting/loc compatibility are not in inlined excerpts (the card argues the latter directly); \"splits G\" is explicitly read as the torus condition. Check is non-degenerate (S3xC2, honest Z-coinvariants, degree-zero model, NEG control), but c acts trivially on Lambda so Gamma_w-coinvariant subtleties are untested, and INF takes Step 3's value as input.",
+    "recorded_at": "2026-12-09T05:47:03.689083Z",
+    "check_file_hashes": {
+      "kappa_cubic": "309a69ca08ebe9d7c163e3d9cf36d5872bd0bdeb0190c11dea6bca475def9fc4"
+    }
+  },
   "human_signoff": null
 }

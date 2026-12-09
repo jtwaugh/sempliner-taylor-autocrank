@@ -1,11 +1,32 @@
 {
-  "checks": {},
+  "checks": {
+    "reduction_normal_subgroup_toy": {
+      "check_id": "reduction_normal_subgroup_toy",
+      "kind": "falsification",
+      "claim_hash": "b990480fd162d25dcc59ad638bda17c2591b7923280320c5c7dcf9020e8835d9",
+      "file_hash": "8f841237dd929996fdad41ea8e24a8a9b8b1d833d2e8c54e70382a293f464e1e",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 4125,
+      "ran_at": "2026-12-09T05:48:15.682294Z",
+      "stdout_tail": "{'pos': 684, 'pos_fail': 0, 'neg': 36, 'info': 10, 'other': 270}\nPASS: POS (3') => (4) bijective in 684 cases; NEG non-uniform (3) breaks injectivity in 36 cases\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "6703ca7fd5f6d00a530fca26c2f4b8bdd93ca2f41b0208d031c774bf5f8e378f",
+    "verdict": "PASS",
+    "claim_hash": "b990480fd162d25dcc59ad638bda17c2591b7923280320c5c7dcf9020e8835d9",
     "reviewer": "driver:claude-code",
-    "notes": "The statement matches the verified excerpt and is plausibly true, but the proof is a sketch. Each of (1), (2) and (4)-(5) omits a non-formal step: real points of an isogeny product with a compact factor, non-surjectivity of G(Q)->(G/H)(Q) in the class-number argument, and conjugation-uniform smallness of U. The upstream dependency on milne-conjugation-ncf is not used and looks spurious. The card has no computational or Lean checks.\nGaps: (1) \"G(R)=H(R)·(compact)\" asserted without constructing the complementary normal subgroup H' or showing G(R)=H(R)H'(R); this needs H'(R) compact to kill the H^1(R,H∩H') obstruction, since otherwise H^ad(R)-elements outside Im H(R) can split Y into several H(R)-orbits (cf. U(1,1) vs PU(1,1)). The factorization of mu through H_C and the check that (H,Y) is minuscule and compactifying are omitted. (2) Finiteness argued only for (G/H)(Q)\\(G/H)(A^inf)/U-bar; it ignores that G(A^inf)->(G/H)(A^inf) is not surjective and that pi(G(Q)) can have infinite index in (G/H)(Q) (cokernel in ker H^1(Q,H)->H^1(Q,G)), so a Sha-finiteness or H'-based argument is missing. (4) The stabilizer step needs (G/H)(Q) ∩ pi(hUh^{-1}) = {1}, but (3) gives this only for U; for non-abelian G/H this does not transfer, and shrinking U per h is circular. A neatness argument is missing. (5) The passage from the set bijection (4) to an algebraic open-closed immersion via Sh(h^{-1},i) is unargued (matching stabilizers, local analytic iso, algebraicity).\nUnused hypotheses: none genuinely unused; compactness of (G/H)(R) is needed in (1) but not invoked there, and \"U sufficiently small\" is used in a form too weak for (4).",
-    "recorded_at": "2026-12-08T06:12:30.722645Z"
+    "driver": "claude-code",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "notes": "The disclosed deviation is correct: the §3.3 definition of sufficiently small only constrains images in G^ad, and the G=H×T (T = norm-one torus of Q(i)) example breaks source (3). Restricting (3)-(5) to U inside U_0 is valid, and such U are cofinal. Step 0 (commuting complement H', Z(H)=H∩Z(G), G^ad=H^ad×H'^ad), (1) (surjectivity of H'(R) onto connected compact Q(R); minuscule, basic and compactifying checks), (2) (Borel finiteness), (3) (finite discrete group meeting a conjugate of torsion-free K_ℓ, uniform in x), (4) (fibre decomposition, injectivity via uniform (3) at x=π(h)) and (5) (U_h sufficiently small for H, Sh(h^{-1},i) realizes φ_h, Osgood plus SGA1 XII 3.1) are all sound. Non-blocking remarks: the refinement of Borel finiteness to arbitrary open compact K, the containment H^der⊂G^der, and finiteness of the coproduct in (5) via (2) are left implicit but are standard. The toy check's S4×S2 family yields only degenerate POS cases, and the script does not assert a count of non-degenerate POS cases, although the S3×S3 family supplies many in practice.",
+    "recorded_at": "2026-12-09T05:50:40.415078Z",
+    "check_file_hashes": {
+      "reduction_normal_subgroup_toy": "8f841237dd929996fdad41ea8e24a8a9b8b1d833d2e8c54e70382a293f464e1e"
+    }
   },
   "human_signoff": null
 }
