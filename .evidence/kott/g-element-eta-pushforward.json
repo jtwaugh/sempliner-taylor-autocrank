@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "GAP",
+    "claim_hash": "bdb5fe84058366014b550537234ed5e36efe3a619e3fe79552ea24887cf98db5",
+    "reviewer": "driver:claude-code",
+    "notes": "Second equality's algebra (via 8.8(1) with σ=ζ⁻¹, places ζu(ρ̃), ζu(τρ̃)) is correct but only modulo Δ_D, so the stated target quotient mod Δ_E is wrong for the right-most expression. First equality is an unverified transcription depending on an unquoted Lemma 8.2(10)/γ map, with ill-typed norm and α^glob terms and an unshown p.91 index manipulation; the inner identity relating Y⁻¹e^glob(x) to ḡ was independently confirmed. No checks attached.\nGaps: (1) Second equality: each ḡ_{𝔞⁺,v,ρ̃ζ⁻¹}(τ) and each use of g-element-properties(1) is only defined/valid mod D^×Δ_D D_v^×, and Δ_D ⊄ Δ_E D^×D_v^× in general, so ∏_ζ ḡ_{ρ̃ζ⁻¹} is not well defined in 𝔸_D^×/D^×Δ_E D_v^× as the Statement claims; the parenthetical (N_{D/E}Δ_D ⊂ Δ_E) only covers the norm term; proven equality holds only mod D^×Δ_D D_v^× unless coherent lifts are fixed. (2) First equality is transcription only: relies on kott5 Lemma 8.2(10) and the map γ_{E,u,𝛂}, neither defined in the card nor present in any inlined excerpt. (3) Expanded formula is ill-typed/ambiguous: \"N_{D/E}(k)\" for k∈T_{2,D}(𝔸_D) (η_{D/E}(k) vs field norm ∏ζ(k_u), which differ by ∏ζ(k_u)/k_{ζu}); α^glob(ζ,x), α^glob(x,ζ) lack place subscripts. (4) p.91 rewriting (use of ^βα^loc=α^glob, reindexing ζ↦xζx⁻¹, cancellation of α^glob terms, component bookkeeping u vs x^{±1}u) asserted, not shown. (5) Dangling citation \"[[g-element-properties]] (H)\" (no such item; identity itself checks out). (6) Restriction-independence of η_{D/E,ρ̂,*}[Γ_ρ̂] to ρ̂|_{E^{ab}D} used without justification. Upstream g-element-properties is Untested.",
+    "recorded_at": "2026-12-08T17:13:28.149476Z"
+  },
+  "human_signoff": null
+}

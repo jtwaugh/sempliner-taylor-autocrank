@@ -130,6 +130,15 @@ revisit_when = ""
 claims = ["h-torsor-stabilizer"]
 updated_at = "2026-12-08T01:09:51.536883Z"
 
+[routes.gap-eta-hplus-c-level]
+title = "Gap: well-definedness of C-level eta_{D/E,*} on H^+ (kott5 p.87)"
+status = "parked"
+summary = "kott5 p.87 shows eta_{D/E}(stab) lands in the E-level set only for tau in Gal(C/D), and ignores the C_u^x factor; need c_u=d_u x_u with x_u Gal-controlled."
+obstacle = "C_u^x ∩ Delta_D nontrivial at archimedean u; decomposition of c_u not Galois-equivariant."
+revisit_when = "Direct definition of eta_{D/E,rho,*} at C-level, or authors' clarification."
+claims = ["rigidified-eta-composition"]
+updated_at = "2026-12-08T16:36:48.424202Z"
+
 [routes.gap-eta-injective]
 title = "Gap: injectivity of eta^*_{D/E} on cohomology asserted 'from its definition' (p.72)"
 status = "parked"
@@ -141,12 +150,12 @@ updated_at = "2026-12-08T01:09:51.560955Z"
 
 [routes.gap-hplus-stabilizer]
 title = "Gap: stabilizer of H(E/F)+_D stated in §2.3 vs Lemma 8.5"
-status = "parked"
-summary = "p.20 asserts stabilizer = E^loc E^glob T_{2,F}(A_F) prod_w closure(E^x(E_inf^x)^0) (E totally imaginary). Lemma 8.5 (p.86) only proves the inclusion stabilizer ⊂ E^loc E^glob T_{2,F}(A_F) (T_{2,E}(A_F) ∩ prod_w Delta_E). The bare product prod_w Delta_E is not inside T_{2,E}(A_F); equality and the intersection should be stated."
+status = "succeeded"
+summary = "Resolved 2026-12-08: rigidified-h-plus-torsor(3) now states the exact stabilizer {abc : c in T_{2,E}(A_F), c_w in D_w^x X_{E,D}} with X_{E,D}={x: sigma x/x in Delta_E}, proved in both directions via the p.77 conjugation criterion; the Lemma 8.5 / p.20 forms are not used."
 obstacle = "Need reverse inclusion: elements of T_{2,E}(A_F) ∩ prod Delta_E fix complete rigidification data."
 revisit_when = "A referee or the authors confirm the intended formula."
 claims = ["rigidified-h-plus-torsor"]
-updated_at = "2026-12-08T01:09:51.553545Z"
+updated_at = "2026-12-08T16:36:43.757320Z"
 
 [routes.note-lemma-6-2-chebotarev]
 title = "Lemma 6.2 needs Chebotarev (implicit)"

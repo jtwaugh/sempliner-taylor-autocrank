@@ -3,12 +3,12 @@
     "cor_descent_indep": {
       "check_id": "cor_descent_indep",
       "kind": "falsification",
-      "claim_hash": "7c816ff6513576423f1fde7bf9570a7f608e865b23065932ed56585be2985d2e",
+      "claim_hash": "e9876fb7b2baca1d0a1520bc8d01555bdee6cdeeef36d1c6e4e917bca481fab7",
       "file_hash": "04c8f367bb5718d3d8390d8941395cd9bba439625e9440c76e320583980a84b0",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 2733,
-      "ran_at": "2026-12-08T07:55:26.473518Z",
+      "duration_ms": 2641,
+      "ran_at": "2026-12-08T16:26:43.106054Z",
       "stdout_tail": "S3, M=F3[3 pts], T=F3(sign): |E|=162 negative controls fired: {'N1': False, 'N2': False, 'N3': False}\nS3, M=F3[3 pts], T=F3[3 pts]: |E|=162 negative controls fired: {'N1': True, 'N2': True, 'N3': True}\nV4, M=F2[4 pts], T=F2^2: |E|=64 negative controls fired: {'N1': False, 'N2': True, 'N3': False}\nRESULT: PASS\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -17,10 +17,10 @@
   },
   "referee": {
     "verdict": "PASS",
-    "claim_hash": "7c816ff6513576423f1fde7bf9570a7f608e865b23065932ed56585be2985d2e",
+    "claim_hash": "e9876fb7b2baca1d0a1520bc8d01555bdee6cdeeef36d1c6e4e917bca481fab7",
     "reviewer": "driver:claude-code",
-    "notes": "Steps 0-5 re-derived and correct: algebraicity/equivariance of cor cocycles; descent formula cor(^sigma nu)=^{B_sigma}cor(nu) (cocycle identity at (sigma^-1, sigma theta, tau) and reindexing verified); independence within a class via cor-cocycle-twist(2) applied separately to the glob and loc parts; independence of a via z_t being the identity on representatives plus zt-transport(4); loc compatibility via (P), restriction commuting with coboundary, and Lemma 7.2 with chi-tilde=chi∘p; cocycle-level inequality via b_{^t alpha}^{-1}=b^{-1}N(chi~(t))R(t)^{-1} and an explicit Q(i) example (R(t)=i, s(i)=-i). Bijectivity is explicitly imported from Kottwitz [K] via the verified p.18 excerpt; acceptable in informal mode. The check script exercises nonequivariant nu, non-coboundary beta, nontrivial S3/V4 modules and three negative controls; receipt passed (not re-run by referee). Nits: dangling reference \"h-torsor-stabilizer (iv)\" (fact holds by a trivial coboundary computation); Statement writes chi(beta) for chi~(beta).",
-    "recorded_at": "2026-12-08T07:56:53.378972Z",
+    "notes": "Re-derived Step 1 (2-cocycle identity at (σ^{-1},σθ,τ), giving c_{σν}(τ)=B_σ c_ν(τ) τB_σ^{-1}), Step 0 equivariance and its match with the N_S algebraicity convention for E^loc, Step 2's componentwise twist with coboundaries in the right groups (T(E) for glob, T(A_E) for loc), Step 4's (P)+Lemma 7.2 argument, and Step 5's formula b_{tα}^{-1}=b_α^{-1}N(χ̃(t))R(t)^{-1}, which agrees with zt(2). The Q(i) example (places over 5 and 13, R(t)=i not Γ-fixed) is correct. Bijectivity is explicitly imported from a verified excerpt and Kottwitz [K]. Nits only: Step 4 leaves out the inflation step E^glob→E_3; the citation 'h-torsor-stabilizer (iv)' should point to the t-action in the upstream setup; upstream (3) writes χ for χ̃. Remaining taints are draft excerpts (§4(E), §5.2, §1) and the tainted upstream card zt-transport-and-loc-twist, used in Steps 2–3. The check script was not re-run here (permission was not granted); its source tests non-trivial identities with negative controls, and Steps 4–5 are not numerically checked.",
+    "recorded_at": "2026-12-08T16:28:26.344458Z",
     "check_file_hashes": {
       "cor_descent_indep": "04c8f367bb5718d3d8390d8941395cd9bba439625e9440c76e320583980a84b0"
     }

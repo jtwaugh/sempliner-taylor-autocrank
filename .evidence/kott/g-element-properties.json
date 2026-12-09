@@ -1,0 +1,11 @@
+{
+  "checks": {},
+  "referee": {
+    "verdict": "FAIL",
+    "claim_hash": "5bf40bc61fc2415ae9d2a7f87317029aa918f618da96070d57d877af4a953a85",
+    "reviewer": "driver:claude-code",
+    "notes": "Formula (H), well-definedness (0) incl. Lemma 6.9, and parts (1),(2),(3),(4),(5),(6),(8) were recomputed and are correct (all component/place bookkeeping and the 6.9 instance in (8) match). Part (7) fails: continuity of tau does not put tau^rho in the Weil-group image, and part (6) yields explicit continuous tau with gbar != 1 in the stated non-closed quotient. Same issue propagates to Lemma 8.12(3).\nCritical errors: Part (7) (Lemma 8.9(2)) is false as stated: the proof's step \"x=tau^rho is the image of some tilde-tau in W_{Fbar_v/F_v}\" does not follow from continuity (Weil image is only dense in the decomposition group), and the target A_D^x/D^x Delta_E D_v^x is non-Hausdorff (D_v^x not closed). Counterexample via the card's own part (6): F=E=D=Q, v=p, continuous tau with Frobenius exponent nu in Zhat\\Z gives gbar = class of (p^{-nu})_{l!=p} in prod_{l!=p}Z_l^x/p^Z, nontrivial for all but countably many nu. Needs restriction to tau in the Weil-group image, or quotient by the closure.\nGaps: (7) \"multiplicative up to D_v^x factors\" is really a twisted relation f(s1s2)=x2^{-1}(f(s1))f(s2) mod a Galois-stable subgroup; the propagation from generators should be stated. No falsification checks attached.",
+    "recorded_at": "2026-12-08T17:14:27.556807Z"
+  },
+  "human_signoff": null
+}

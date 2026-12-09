@@ -1,11 +1,29 @@
 {
-  "checks": {},
+  "checks": {
+    "kappa_bar_exactness": {
+      "check_id": "kappa_bar_exactness",
+      "kind": "falsification",
+      "claim_hash": "c086239693bac8b0c6275b7b034e6c18ff0e51ca2fdddc453c904c2623e32909",
+      "file_hash": "ad70b480601beab641e8017374d1e9b29a639531c6d0a93b1e715c62178d58e4",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 74,
+      "ran_at": "2026-12-08T16:55:48.405570Z",
+      "stdout_tail": "S3/perm-Z3/V=S3/C2+S3/C3+pt: |V|=6 coker(j_G)=[0] Lambda_G=[0]\nS3/Z3mod111: |V|=10 coker(j_G)=[3] Lambda_G=[3]\nS3/sign-Z: |V|=5 coker(j_G)=[2] Lambda_G=[2]\nS3/sign-Z/3: |V|=11 coker(j_G)=[] Lambda_G=[]\nS3/sign-Z/2: |V|=3 coker(j_G)=[2] Lambda_G=[2]\nD4/rot-Z2: |V|=9 coker(j_G)=[2] Lambda_G=[2]\nD4/rot-Z2-mod2: |V|=12 coker(j_G)=[2] Lambda_G=[2]\nFAILS: 0\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "5e2f284e1a37559cb989e679f977865c5df91e1aadb230381232f9d6451bd6b6",
+    "verdict": "PASS",
+    "claim_hash": "c086239693bac8b0c6275b7b034e6c18ff0e51ca2fdddc453c904c2623e32909",
     "reviewer": "driver:claude-code",
-    "notes": "The only proven content — Σ∘j=0 hence κ̄∘loc=0, and im j = ker Σ via right exactness of coinvariants on a Z-split exact sequence — is correct. Everything substantive (existence, uniqueness, functoriality, κ=cor^{-1} on tori, inflation and loc compatibility) is cited to Kottwitz without an excerpt and without verifying that ST's extensions, sign conventions and finite-level setup match Kottwitz's; several upstream dependencies carry referee-gap/untested taints. No checks or Lean test this claim.\nGaps: (a) Existence/uniqueness and properties (1)-(4) of kappa are delegated wholesale to [K] §9,§11 with no verified excerpt of [K]; transport of Kottwitz's theorem to ST's E_3(E/F)_{D,a}/E^loc(E/F)_{D,a} relies on unverified identification of extension classes (ext-uniqueness, halg-independent-of-extension both referee-gap); (b) sign/normalization compatibility between ST's local/global fundamental classes and Kottwitz's (needed for kappa = cor^{-1}, not -cor^{-1}) unchecked; (c) \"unique\" is ambiguous at fixed E: uniqueness is only for the compatible family over all D⊃E via (3), since not every class comes from an E-split torus at level E; (d) local construction omits Shapiro identification (Z[V_E]⊗Λ)_Γ ≅ ⊕_v Λ_{Γ_w} and global/local kappa compatibility for (4), and depends on untested local-global-restriction; (e) property (3) silently needs trivial Gal(D/E)-action on Λ_G (true since T splits over E) for place-lattice-coinvariants, and isomorphism direction unstated.\nUnused hypotheses: E totally complex (never used/explained; content delegated to [K]); G reductive containing a maximal F-torus split by E (not invoked in proof; needed for Kottwitz's construction, trivial Gal(D/E)-action on Λ_G, and direct-sum decomposition).",
-    "recorded_at": "2026-12-08T01:26:21.679681Z"
+    "notes": "(2) follows correctly: the augmentation is Gamma-equivariant, 0->Z[V_E]_0->Z[V_E]->Z->0 splits over Z so it stays exact after tensoring with Lambda (torsion allowed), and coinvariants are right exact. (1) follows from Sigma∘j=0 before coinvariants together with (K4) of kottwitz-kappa-import. The totally-complex and split-maximal-torus hypotheses are used only through the import card's assertion that kappa exists, which is legitimate. The source defines kappa-bar on E^loc_S rather than E^loc; this matches the import card and is harmless. The check script correctly builds the coinvariant relations, uses absolute-value Smith invariants and a valid Hopfian argument, and covers non-trivial S3/D4 actions with fixed points and torsion Lambda. The result is conditional on the unverified kottwitz-kappa-import card and on draft excerpts, which are upstream taints rather than errors in this card.",
+    "recorded_at": "2026-12-08T16:56:29.074804Z",
+    "check_file_hashes": {
+      "kappa_bar_exactness": "ad70b480601beab641e8017374d1e9b29a639531c6d0a93b1e715c62178d58e4"
+    }
   },
   "human_signoff": null
 }
