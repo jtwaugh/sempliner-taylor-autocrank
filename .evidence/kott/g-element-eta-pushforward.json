@@ -1,14 +1,32 @@
 {
-  "checks": {},
+  "checks": {
+    "g_element_eta_pushforward": {
+      "check_id": "g_element_eta_pushforward",
+      "kind": "falsification",
+      "claim_hash": "1df7201c6dbb8f43021b2ee83ae662243e29583bcca6f4c9946bd6f2ae17799c",
+      "file_hash": "59285f6d73387c62468ed362b3d113bc912b0125fb8fcbd00124cad9f1e38023",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 1664,
+      "ran_at": "2026-12-09T18:30:46.282882Z",
+      "stdout_tail": "[S3/A3] |G|=6 |H|=3 tests=54 failures=0 negatives={'N1': True, 'N2': True, 'N3': True, 'N4': True}\n[S3/S3 (E=F)] |G|=6 |H|=6 tests=36 failures=0 negatives={'N1': True, 'N2': True, 'N3': True, 'N4': True}\n[S3/1 (D=E)] |G|=6 |H|=1 tests=18 failures=0 negatives={'N1': False, 'N2': False, 'N3': False, 'N4': False}\n[D4/C2] |G|=8 |H|=2 tests=64 failures=0 negatives={'N1': True, 'N2': True, 'N3': True, 'N4': True}\n[D4/V4] |G|=8 |H|=4 tests=32 failures=0 negatives={'N1': True, 'N2': True, 'N3': True, 'N4': True}\n[S4/V4] |G|=24 |H|=4 tests=96 failures=0 negatives={'N1': True, 'N2': True, 'N3': True, 'N4': True}\nPASS: first equality mod D^x Delta_E D_v^x; consistent-lift second equality; independent-lift product only mod D^x Delta_D D_v^x (printed form ill-posed mod Delta_E).\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
   "referee": {
-    "verdict": "FAIL",
-    "claim_hash": "2bf289397757dcbf12ac74e2f051d5fb2a1a57c511445d368aaabc31eb413218",
+    "verdict": "PASS",
+    "claim_hash": "1df7201c6dbb8f43021b2ee83ae662243e29583bcca6f4c9946bd6f2ae17799c",
     "reviewer": "driver:claude-code",
     "driver": "claude-code",
     "model": "claude-opus-5-5",
     "effort": "high",
-    "notes": "Sub-checks: PROOF_AUDIT=FAIL, CHECK_AUDIT=N/A, EXCERPT_COVERAGE=FAIL\nThe second equality is correctly derived from upstream (1) only modulo Delta_D; stated modulo Delta_E its RHS is multivalued, so the statement is ill-posed. The first equality rests on unexcerpted pp.90-91 and Lemma 8.2(10), an undefined gamma, type-confused and index-free alpha terms, and a dangling upstream label (H). No bound checks.\nCritical errors: The second equality's RHS prod_zeta gbar_{a+,v,rho~ zeta^{-1}}(tau) is asserted in A_D^x/D^x Delta_E D_v^x, but each factor (a+ in H(D/F)+_D) is only defined mod D^x Delta_D D_v^x, and independent Delta_D-ambiguities do not multiply into Delta_E (e.g. E=Q, D=Q(i), v=p: S^1 ⊂ Delta_D is not contained in D^x Delta_E D_p^x). The stated well-definedness justification (N_{D/E}Delta_D ⊂ Delta_E) covers only the N_{D/E} term, so the second equality is ill-posed as stated.\nGaps: (a) First equality is an admitted non-re-derived transcription of kott5 pp.90-91; the gamma_{E,u,alpha} expansion and the p.91 cocycle rewriting/reindexing are not verifiable: gamma is undefined, alpha^glob terms lack component indices, N_{D/E}(k) is applied to a T_{2,D}-valued k (should be eta_{D/E}), and index mismatches such as beta(x)_{zeta u} vs beta(x)_{x zeta u} are unaddressed. (b) The proof cites \"[[g-element-properties]] (H)\", which does not exist upstream (items 0-8, 7' only); the identity is correct but unsourced. (c) kott5 Lemma 8.2(10) (p.78) is invoked without an inlined excerpt; the transport of the index rho^ -> rho^|_{E^ab D} under eta_* is not specified upstream. (d) Independence of the beta-product from the choice of alpha in a mod D^x D_v^x is not argued. (e) The second equality extends sigma to \"E^ab D\" where D^ab is meant.",
-    "recorded_at": "2026-12-09T06:29:25.148880Z"
+    "notes": "All steps re-derived. (R) matches the twist_beta/zbh/loc_a conventions. Step 0 conjugation and component indexing are correct and agree with kott5 p.90. The pushout bookkeeping in Steps 1-2 is correct, including that componentwise D^x ambiguity is an admissible change of lift. Step 3 correctly uses normality of Gal(D/E) and N(D^x Delta_D D_v^x) ⊂ D^x Delta_E D_v^x. The Step 4 re-indexing and componentwise use of (R) are valid, and the alpha^loc factors lie in D_v^x. This yields the printed beta-product with the correct orientation u(rho), u(tau rho). Part 2 correctly applies upstream (1) with sigma lifting zeta^{-1} and correctly repairs the ill-posed printed second equality. Minor, non-load-bearing: the preamble's \"Since Delta_E ⊂ Delta_D\" does not itself justify N Delta_D ⊂ Delta_E (true by continuity of the norm; p.87). The identification of tau^{rho-hat|E^ab D} with [(1,x)] in Lemma 8.2(10)'s pair description is implicit, as in the paper. The check script is a non-degenerate end-to-end F_p model over non-abelian G with randomized lifts, a non-trivial beta coboundary term, an independent D-level computation, and effective negative controls N1-N4. Its final ~280 bytes (exit path) are truncated in the packet.",
+    "recorded_at": "2026-12-09T18:33:10.934426Z",
+    "check_file_hashes": {
+      "g_element_eta_pushforward": "59285f6d73387c62468ed362b3d113bc912b0125fb8fcbd00124cad9f1e38023"
+    }
   },
   "human_signoff": null
 }

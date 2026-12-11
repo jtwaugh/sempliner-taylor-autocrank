@@ -255,6 +255,7 @@ assert sols == [comp12]
 print("[A-v] item 3: Phi(beta_1) o Phi(beta_2) is the unique normalized map for beta_1 beta_2")
 
 # ---------------------------------------------------------------- Part B
+np.random.seed(1)  # reproducible Part B
 # T = Res_{K/Q} G_m, K = Q(2^{1/3}), embedded in GL_3 by the regular representation
 # on the basis 1, th, th^2.  This T is defined over Q.  Over C it is diagonalised by
 # the Vandermonde matrix of the three roots of x^3 - 2.  mu = the cocharacter with

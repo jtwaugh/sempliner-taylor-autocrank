@@ -140,6 +140,24 @@ revisit_when = "re-read of [ST]/kott5 definition of E^loc and G-basic local clas
 claims = ["density-finite-orbit-points"]
 updated_at = "2026-12-08T05:57:18.587190Z"
 
+[routes.shim2-p19-nu-typo]
+title = "shim2 p.19 typo: nu_{psi phi} = nu_psi nu_psi should read nu_psi nu_phi"
+status = "dead_end"
+summary = "Source erratum, not a route: in the twisted-product paragraph of shim2 §2.3 p.19 the identity for the algebraic part is printed as nu_{psi phi} = nu_psi nu_psi; the correct statement (and the one used) is nu_{psi phi} = nu_psi nu_phi."
+obstacle = "typo only"
+revisit_when = ""
+claims = ["conjugation-data-groupoid"]
+updated_at = "2026-12-10T17:11:17.279586Z"
+
+[routes.shim2-thm35-proof-typos]
+title = "shim2 Thm 3.5 proof typos: b_K for b_E (p.45-46), f(b)b for f(b) (p.47), p.37(5) phi-tilde_{mu2} on both sides"
+status = "dead_end"
+summary = "Source errata, not a route: p.45 and p.46 write b-tilde_{K,a+,tau,alpha,mu} for b-tilde_{E,...}; p.47 second display writes Phi(tau, f o phi, f(b)b) for f(b); p.37 item (5) prints phi-tilde_{E,a+,tau,alpha,mu_2} = ^gamma phi-tilde_{E,a+,tau,alpha,mu_2}, where the right side must be mu_1."
+obstacle = "typos only"
+revisit_when = ""
+claims = ["thm35-conjugation-isomorphisms"]
+updated_at = "2026-12-10T17:52:38.398087Z"
+
 [routes.typo-p19-nu-product]
 title = "Possible typo p.19: nu_{psi phi}"
 status = "succeeded"

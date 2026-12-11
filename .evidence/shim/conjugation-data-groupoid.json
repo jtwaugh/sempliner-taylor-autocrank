@@ -1,14 +1,28 @@
 {
   "checks": {
+    "conj_data_toy": {
+      "check_id": "conj_data_toy",
+      "kind": "falsification",
+      "claim_hash": "f116abf929dbf1943a4f2a7fb8b59a8954ee1e71b0f80cbeb970e307976fd9e6",
+      "file_hash": "097ddc241cb2e1f6f7b9e52808f3f1590af36a56d3a9da586fc52f49393e4962",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 11973,
+      "ran_at": "2026-12-10T17:30:11.698050Z",
+      "stdout_tail": "H^1(Z/2, GL2(F3)) class sizes: [6, 12]\n(1) trivial: |Conj| = 288, |Stab| = 8 = |phiG(Q)| = 8, |G(E)||G(A)|/|Stab| = 288\n(1) nontrivial: |Conj| = 576, |Stab| = 4 = |phiG(Q)| = 4, |G(E)||G(A)|/|Stab| = 576\n(2) pairs (x1,x2) tested: 324; with x2 nontrivial and x1 nontrivial in the twisted group: 72\nNEG1 hits: 14360; NEG2 hits: 176\n(3) chains tested: 324\nNEG3: inert place — trivial class locally trivial: True; nontrivial cocycles with no b: 12/12\nOK: (1) on both classes, (2A),(2B),(iii),(3) hold; negative controls NEG1-NEG3 fire.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
     "thm35_toy": {
       "check_id": "thm35_toy",
       "kind": "falsification",
-      "claim_hash": "8d37208f1ac5c3c4de72e99cbaab0893f42bac450d18a94642edd08403fed52e",
+      "claim_hash": "376894cf84d83b640aaea39c00acf971754e425381debe55b5bef5e9ec6ff7e4",
       "file_hash": "5d661187f5a1ab868ce9809a5240d6b65b8264a0515199e813a4e745856bfd3d",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 6178,
-      "ran_at": "2026-12-08T01:14:58.061368Z",
+      "duration_ms": 6240,
+      "ran_at": "2026-12-10T16:53:10.051203Z",
       "stdout_tail": "|G(Q)| = 8  |G(A)| = 384\nConj_1 size 2304 = |G(E)||G(A)|/|Stab| = 2304\nP4 instances tested: 192  negative-control failures detected: {'b2b1': 192, 'phi2phi1': 48}\nOK: Thm 3.5 toy (tau=1) properties W,T,P1,P3,C,P4 hold; mis-ordered variants are rejected.\n",
       "stderr_tail": "",
       "lean_axioms": null,
@@ -16,11 +30,14 @@
     }
   },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "8d37208f1ac5c3c4de72e99cbaab0893f42bac450d18a94642edd08403fed52e",
-    "reviewer": "driver:claude-code",
-    "notes": "The local closure (b1 b2), the cocycle algebra and the transitivity/stabilizer calculations are right and match the source p.25-26; the toy check confirms this bookkeeping only for tau = 1. The key step, that the composite cocycle lies in phi_{G,Y,tau1tau2}, cites \"uniqueness + kappa additivity\" but never checks the archimedean local condition and does not justify kappa on twisted products. Associativity is asserted without proof or the needed Y-compatibility. There are minor action-convention slips. No false claim found, but the proof is incomplete.\nGaps: (a) Class identification [phi1 phi2] = phi_{G,Y,tau1tau2} is only asserted. It needs the non-abelian twisting identity kappa_G(phi1 phi2) = kappa_{phi2 G}(phi1) + kappa_G(phi2), which is not cited; the upstream COC is only a numerical check of the kappa-formula. The bridge lambda(^{tau2,phi2}Y) = tau2 lambda(Y) with the re-choice rho1 = tau2 rho is unstated. (b) The archimedean condition res_{C/R} loc[phi1 phi2] = lambda-hat_G(Y - tau1tau2[Y]) is never verified, but uniqueness needs both kappa and loc_infty; it rests on the falsified basic-compactifying-classes. (c) Associativity is claimed but not proved, and is ill-typed without the omitted identity ^{tau2,phi2}(^{tau3,phi3}Y) = ^{tau2tau3,phi2phi3}Y (stated in the source p.26, missing from the card). (d) Missing checks: the twisted product is algebraic and basic on the gerb kernel; _{phi1phi2}G = _{phi1}(_{phi2}G); the action preserves Conj; b^{-1}delta b lies in G(A^infty). (e) In (1), \"twisted local action\" should be the untwisted action; G(A_E^infty)^Gal = G(A^infty) is used silently; the stabilizer step silently uses that phi|_D is central. (f) Acceptability of E for phi2 G is never addressed.\nUnused hypotheses: basic (used only implicitly in the stabilizer and closure steps); E acceptable, including for the inner form phi2 G (never invoked); (phi2 G, ^{tau2,phi2}Y) being a Shimura datum (implicit, upstream Untested)",
-    "recorded_at": "2026-12-08T01:23:23.154018Z"
+    "verdict": "PASS",
+    "claim_hash": "f116abf929dbf1943a4f2a7fb8b59a8954ee1e71b0f80cbeb970e307976fd9e6",
+    "reviewer": "claude-code blind subagent (fable-5.1)",
+    "notes": "All steps verified, including the real-place cancellation in Step D (checked on the nose: hat-lambda_{psi H_0}(mu') = psi^{-1}, so [(psi_{C3} psi_{C2}^{-1})(psi_{C2} phi_0)] = [psi_{C3} phi_0]) and the Kottwitz-invariant bookkeeping in Step C. One transcription slip in (1): \"gamma^{-1}\" should read \"sigma(gamma)^{-1}\" twice in the coboundary computation (conclusion unaffected). Imported fact (i) \"twist commutes with loc\" has no direct pinned excerpt but is covered by phi-gytau-class (d). Statement (2) treats Y' as canonical while the proof fixes an admissible choice and proves the result for every choice; the target set has no choices so the claim is unambiguous. Check script re-run: exit 0, nontrivial H^1 (classes of size 6 and 12), 324 pairs/72 nontrivial, negative controls fire; Steps C-D are outside the finite model by declared scope.\nUnused hypotheses: none (minuscule, totally imaginary, and the B(Q,G)_{{infty},basic} clause enter only through the cited dependencies)",
+    "recorded_at": "2026-12-10T17:43:04.137370Z",
+    "check_file_hashes": {
+      "conj_data_toy": "097ddc241cb2e1f6f7b9e52808f3f1590af36a56d3a9da586fc52f49393e4962"
+    }
   },
   "human_signoff": null
 }

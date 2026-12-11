@@ -1,11 +1,32 @@
 {
-  "checks": {},
+  "checks": {
+    "b_element_eta_invariance": {
+      "check_id": "b_element_eta_invariance",
+      "kind": "falsification",
+      "claim_hash": "2bee58fddb99ac2199569c8dbd84ca6b8e03fff6921ff71811918a3f2d674a27",
+      "file_hash": "f1e4310dbdc16168bc2b7f2b22b936d27fb756ceefea6d674fe0106b94ded9b6",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 1845,
+      "ran_at": "2026-12-09T18:40:07.184921Z",
+      "stdout_tail": "[S3/A3] |G|=6 |H|=3 tests=36 failures=0 negatives={'N1': True, 'N2': True, 'N3': True}\n[S3/S3 (E=F)] |G|=6 |H|=6 tests=18 failures=0 negatives={'N1': True, 'N2': True, 'N3': True}\n[S3/1 (D=E)] |G|=6 |H|=1 tests=18 failures=0 negatives={'N1': False, 'N2': False, 'N3': True}\n[D4/C2] |G|=8 |H|=2 tests=64 failures=0 negatives={'N1': True, 'N2': True, 'N3': True}\n[D4/V4] |G|=8 |H|=4 tests=32 failures=0 negatives={'N1': True, 'N2': True, 'N3': True}\n[S4/V4] |G|=24 |H|=4 tests=96 failures=0 negatives={'N1': True, 'N2': True, 'N3': True}\nPASS: Lemma 8.10(3) (C = D) holds in Q_D(T) with arbitrary lifts; consistent-lift route and level-D regrouping verified; independent Delta_D-lifts are NOT killed in Q_D(T).\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    }
+  },
   "referee": {
-    "verdict": "GAP",
-    "claim_hash": "3887d2a2e34740156b39025d6ec40d1ea07b6acc6474d7dbdd9bbcc0a4d03f7a",
+    "verdict": "PASS",
+    "claim_hash": "2bee58fddb99ac2199569c8dbd84ca6b8e03fff6921ff71811918a3f2d674a27",
     "reviewer": "driver:claude-code",
-    "notes": "All algebraic steps check out: Lemma 6.9 instantiation (iv); independence of α, of the lifts η̃ (via the standard-lift congruence of 8.8(5)) and of ρ (sign of X^{ρσ}(σ̃^{-1})^{-1} verified); (1) matches cor-cocycle-twist (3) with c∈T(A_F) invisible; (2), (3), (4) correct; (5c) reconciles with the first equality of g-element-eta-pushforward, so the coupled choice g_ζ=ζ^{-1}(g_0)X^{-1} absorbs the Δ_D vs Δ_E issue, and the level-D regrouping is correct; (6) reindexing and the bijection ρ'↦τρ' are correct. The only defect is the unproved topological identification of the preimage of Δ_E with D^×·\\hat Δ_E used for g-independence. Upstream g-element cards remain untested.\nGaps: (0) independence of the lift g: the claim \"two lifts differ by d·δ·d_v with δ ∈ \\hat Δ_E (⊂ A_E^×)\" is unjustified. Δ_E is defined as the closure in A_D^×/D^× of the image of E^×(E_∞^×)^0, so one needs that the image of \\hat Δ_E = closure in A_E^× is closed in A_D^×/D^× (e.g. A_E^×/E^× → A_D^×/D^× is an injective proper map: A_E^×∩D^×=E^×, A_E^1/E^× compact, norm compatibility). Without this, fact (ii) does not apply to an arbitrary difference of lifts. This is a one-line fix; all other steps verified.",
-    "recorded_at": "2026-12-08T17:14:12.528601Z"
+    "driver": "claude-code",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "notes": "All items (0)-(6) verified step by step. (0) correctly upgrades kott5's lift-independence to D≠E by proving the preimage of Δ_E is D^×Δ̂_E (closed-embedding argument checked); η̃-independence correctly uses the refined mod-D^×D_v^× Lemma 8.8(5); ρ-independence reindexing checked. (1) b' matches Lemma 7.2's b, and c∈T(A_F) is inert. (3)/(3′) correction is consistent (Q(G_m)=∏_{ℓ≠p}Z_ℓ^×/p^Z, p^ν∉p^Z for ν∉Z). (5)(c) consistent single-lift construction and the level-D Lemma 6.9 regrouping verified; (6) reindexing and τ-bijection verified, and the RHS is α-independent. Minor wording only: β implicit in (6); \"fixing ρ̂(E)\" means pointwise; η_* on β uses the kott5 p.96 convention. The check meaningfully tests (5)(c) with nontrivial groups and three effective negative controls; its ḡ computations live in an imported module not inlined here, and the other items are unchecked (acceptable in informal mode).",
+    "recorded_at": "2026-12-09T18:44:23.033865Z",
+    "check_file_hashes": {
+      "b_element_eta_invariance": "f1e4310dbdc16168bc2b7f2b22b936d27fb756ceefea6d674fe0106b94ded9b6"
+    }
   },
   "human_signoff": null
 }

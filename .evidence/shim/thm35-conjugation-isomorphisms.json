@@ -3,18 +3,41 @@
     "thm35_toy": {
       "check_id": "thm35_toy",
       "kind": "falsification",
-      "claim_hash": "adbebbada68debef0304c10ceb325bdae690dc19dd7a225c67892a37eba6219a",
+      "claim_hash": "08da399ae722e7b721c836d1af186e7c7e90a744576bfa750812b38cdb309759",
       "file_hash": "5d661187f5a1ab868ce9809a5240d6b65b8264a0515199e813a4e745856bfd3d",
       "passed": true,
       "exit_code": 0,
-      "duration_ms": 6244,
-      "ran_at": "2026-12-08T01:15:04.321946Z",
+      "duration_ms": 6472,
+      "ran_at": "2026-12-10T17:43:48.147550Z",
       "stdout_tail": "|G(Q)| = 8  |G(A)| = 384\nConj_1 size 2304 = |G(E)||G(A)|/|Stab| = 2304\nP4 instances tested: 192  negative-control failures detected: {'b2b1': 192, 'phi2phi1': 48}\nOK: Thm 3.5 toy (tau=1) properties W,T,P1,P3,C,P4 hold; mis-ordered variants are rejected.\n",
+      "stderr_tail": "",
+      "lean_axioms": null,
+      "lean_signature": null
+    },
+    "thm35_toy_selfcontained": {
+      "check_id": "thm35_toy_selfcontained",
+      "kind": "falsification",
+      "claim_hash": "8c4e487dec0b86821a27d1385fbdc78cb4102b973c1d7ab8810dc51418710218",
+      "file_hash": "5103c295224e30959f5b0d5fba0d265d2b8b39e016c6bd05070a15742088180d",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 1448,
+      "ran_at": "2026-12-10T19:26:48.805536Z",
+      "stdout_tail": "W: non-central stabiliser pairs seen: 240\nNEG1 hits: 180  NEG2 hits: 258  NEG3 hits: 2372\nOK: W, B, I, P1, P2, P3 hold in the tau=1 shadow; negative controls NEG1-NEG3 fire.\n",
       "stderr_tail": "",
       "lean_axioms": null,
       "lean_signature": null
     }
   },
-  "referee": null,
+  "referee": {
+    "verdict": "PASS",
+    "claim_hash": "8c4e487dec0b86821a27d1385fbdc78cb4102b973c1d7ab8810dc51418710218",
+    "reviewer": "claude-code blind subagent (fable-5.1)",
+    "notes": "Steps 2-9 are a correct formal derivation of Thm 3.5 (1)-(3) from the pinned Langlands data (p.28/34/35-37), Milne's maps (M1)-(M4) via milne-without-ncf and milne-consequences-deduction, and the Sh(g,f) rules (C),(Z); every (C)/(Z) manipulation, re-parametrisation, sign and direction (incl. the corrected p.37(5) misprint and the gamma->gamma^{-1} use of (M2)) checks out. The added torus hypothesis is explicit and used only in Step 1; the Statement should say that for (G',Y') in (2) the E-special point f o mu plays its role (Step 9 does this implicitly). Compressed but correct: Step 1 surjectivity, global conj_delta on twisted Y, k in G(A^infty) in Step 6. Check script is a legitimate tau=1 finite shadow with non-central stabilisers/levels and firing negative controls; sub-tests B and P2 are redundant/vacuous (Phi = id makes (M3),(M4) contentless) and NEG1 partly counts level mismatch. All load-bearing citations pinned; sec.2.6 universal property cited by section only but its use is covered by p.47.",
+    "recorded_at": "2026-12-11T01:25:06.958277Z",
+    "check_file_hashes": {
+      "thm35_toy_selfcontained": "5103c295224e30959f5b0d5fba0d265d2b8b39e016c6bd05070a15742088180d"
+    }
+  },
   "human_signoff": null
 }

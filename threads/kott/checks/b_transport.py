@@ -15,8 +15,7 @@ Checks (all exact integer arithmetic):
      = sum_rho (rho^{-1}mu)(t_w(rho) - t_w(tau rho))
      = sum_rho rho^{-1}(mu - tau mu)(t_w(rho));
      and independence of the auxiliary rho.
- (2) consistency of Cor 8.11 with 8.10(4)+(2)+(3): b_E - b_D must equal -c(t); both printed
-     expressions of Cor 8.11 are checked against -c(t)  (and the p.6 intro formula against +c(t)).
+ (2) Cor 8.11 is the inverse of c(t) in either form of (1); no separate check (it was tautological).
  (3) the correction term c(mu,tau,t) satisfies the same cocycle rule as b (8.12(4)):
        c(mu, tau1 tau2) = c(tau2 mu, tau1) + c(mu, tau2);  and c = 0 for continuous tau (8.12(3)).
  (4) the reindexing step in the proof of 8.12(5).
@@ -88,19 +87,6 @@ def run(name, G, Dv):
         for g in G:
             tot = tadd(tot, tensor(actZG(pinv(g), diff), t[place_of(g)]))
         return tot
-    def cor811_a(muL, tb, t):  # sum_rho (rho^{-1} mu)(t_w(tau rho) / t_w(rho))
-        tot = {}
-        for g in G:
-            tot = tadd(tot, tensor(actZG(pinv(g), muL), vsub(t[place_of(pmul(tb, g))], t[place_of(g)])))
-        return tot
-    def cor811_b(muL, tb, t):  # sum_rho rho^{-1}(tau mu / mu)(t_w(rho))
-        tot = {}
-        diff = vsub(actZG(tb, muL), muL)
-        for g in G:
-            tot = tadd(tot, tensor(actZG(pinv(g), diff), t[place_of(g)]))
-        return tot
-    def intro_p6(muL, tb, t):  # p.6: b_D = b_E prod (rho^{-1}mu)(t_w(rho)/t_w(tau rho))
-        return c_sum(muL, tb, t)
     ncont = 0
     for trial in range(6):
         muL = [rng.randint(-3, 3) for _ in range(n)]
@@ -113,11 +99,8 @@ def run(name, G, Dv):
         check(c1 == c2, f"{name}: 8.10(4) chain step (Galois average -> sum over rho)")
         check(c2 == c3, f"{name}: 8.10(4) last reindexing (t_w(tau rho) -> tau mu)")
         check(c1 == c1b, f"{name}: independence of auxiliary rho")
-        # (2) Cor 8.11: b_E - b_D = -c
-        negc = {k: -v for k, v in c2.items()}
-        check(cor811_a(muL, tb, t) == negc, f"{name}: Cor 8.11 first expression = -c(t)")
-        check(cor811_b(muL, tb, t) == negc, f"{name}: Cor 8.11 second expression = -c(t)")
-        check(intro_p6(muL, tb, t) == c2, f"{name}: p.6 intro formula (b_D = b_E * ...) = +c(t)")
+        # (2) Cor 8.11 is c(t)^{-1} written in the two forms of (1); it is not re-checked separately
+        #     (an earlier version compared literally identical expressions here).
         # (3) cocycle rule and continuity
         tb1, tb2 = rng.choice(G), rng.choice(G)
         lhs = c_sum(muL, pmul(tb1, tb2), t)
@@ -140,7 +123,9 @@ def run(name, G, Dv):
         for g in G:
             rhs5 = tadd(rhs5, tensor(actZG(pinv(g), muL), vsub(x[place_of(pmul(tb, g))], x[place_of(g)])))
         check(lhs5 == rhs5, f"{name}: 8.12(5) reindexing")
-    # negative control: using w(rho o eta) = eta w(rho) (wrong convention) must break (1) somewhere
+    check(ncont > 0, f"{name}: all sampled corrections were zero (degenerate sample)")
+    # negative control: the WRONG Galois action on T_{2,E}(A), (sigma t)_w = sigma(t_{sigma w}) instead of
+    # sigma(t_{sigma^{-1} w}), must break the chain (1) somewhere
     broke = False
     for _ in range(6):
         muL = [rng.randint(-3, 3) for _ in range(n)]
@@ -155,7 +140,7 @@ def run(name, G, Dv):
             tot = tadd(tot, tact(pinv(eta), tensor(lam, vsub(et[place_of(e)], et[place_of(tb)]))))
         if tot != c_sum(muL, tb, t):
             broke = True
-    print(f"{name}: |G|={n} |Dv|={len(Dv)} places={W}; nonzero corrections seen {ncont}/6; wrong Galois-action convention detected: {broke}")
+    print(f"{name}: |G|={n} |Dv|={len(Dv)} places={W}; nonzero corrections seen {ncont}/6; wrong (sigma t)_w = sigma(t_[sigma w]) convention detected: {broke}")
     return broke
 
 S3 = gen_group([(1, 0, 2), (1, 2, 0)])

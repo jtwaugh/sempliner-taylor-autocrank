@@ -195,3 +195,21 @@ obstacle = "Not an error, an implicit input."
 revisit_when = ""
 claims = ["place-lattice-coinvariants"]
 updated_at = "2026-12-08T01:09:51.595583Z"
+
+[routes.printed-second-equality-of-kott5-lemma-8-8-6]
+title = "Printed second equality of kott5 Lemma 8.8(6) read mod Delta_E"
+status = "dead_end"
+summary = "kott5 p.88 asserts gbar_{eta_* a+,v,rho}(tau) = prod_zeta gbar_{a+,v,rho zeta^-1}(tau) in A_D^x/D^x Delta_E D_v^x."
+obstacle = "Each factor (a+ in H(D/F)+) is only defined mod D^x Delta_D D_v^x; independently lifted Delta_D-ambiguities do not multiply into Delta_E (e.g. E=Q, D=Q(i)). Repaired: consistent lifts zeta(g~) beta(zeta)_{zeta u}/beta(zeta)_{zeta u'} (product = N_{D/E}(g~) B) lift gbar_{eta_* a+} mod Delta_E; independent lifts only mod Delta_D. Finite-model negative control N1 in checks/g_element_eta_pushforward.py."
+revisit_when = ""
+claims = ["g-element-eta-pushforward"]
+updated_at = "2026-12-09T18:30:53.709819Z"
+
+[routes.taniyama-gamma0-normalization]
+title = "Taniyama comparison: normalization of alpha_0 against Langlands' lifts w_eta"
+status = "parked"
+summary = "Lemma 9.3 (p.104) says 'we may take Gamma_{0,rho0}(w_eta^{rho0}) = e^glob_{alpha0}(eta^{rho0})'. This needs alpha_0 in Z(E/Q), normalized as in §6.4, whose global 2-cocycle equals on the nose the 2-cocycle of Langlands' normalized lifts w_eta (w_1 = 1, w_{eta c} = w_eta theta(j) on H). Normalizations match (alpha(1,1)=1; alpha(eta,c)=1 on H_infty; alpha_{w(infty)}(c,c)=-1), but existence of the matching beta (local conditions of §6.4) is not re-verified in taniyama-b-relation; imported from the source."
+obstacle = "Requires unwinding §6.4's construction of Z(E/Q) elements with prescribed alpha^glob; not attempted."
+revisit_when = "if the Taniyama comparison is needed for a main theorem (kott5 p.99 says it is not)"
+claims = ["taniyama-b-relation"]
+updated_at = "2026-12-10T17:31:08.996620Z"
